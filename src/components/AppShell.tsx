@@ -1,0 +1,143 @@
+import { useEffect, useRef, useState } from 'react';
+import type { MouseEvent } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { BrandMark } from './BrandMark';
+import { cx } from '../lib/cx';
+
+const navigation = [
+  { to: '/', label: 'Games', end: true },
+  { to: '/research', label: 'Research', end: false },
+  { to: '/about', label: 'About', end: false },
+] as const;
+
+function skipToMain(event: MouseEvent<HTMLAnchorElement>): void {
+  const main = document.getElementById('main-content');
+  if (main === null) {
+    return;
+  }
+
+  event.preventDefault();
+  main.focus();
+  main.scrollIntoView?.({ block: 'start' });
+}
+
+export function AppShell() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const previousPathname = useRef(location.pathname);
+
+  useEffect(() => {
+    if (previousPathname.current === location.pathname) {
+      return;
+    }
+
+    previousPathname.current = location.pathname;
+    setMenuOpen(false);
+    const main = document.getElementById('main-content');
+    main?.focus({ preventScroll: true });
+    main?.scrollIntoView?.({ block: 'start' });
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return;
+    }
+
+    const closeOnEscape = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
+
+  return (
+    <div className="site">
+      <a className="skip-link" href="#main-content" onClick={skipToMain}>
+        Skip to main content
+      </a>
+
+      <header className="site-header" data-nav-open={menuOpen ? 'true' : 'false'}>
+        <div className="site-header__inner container">
+          <Link className="brand" to="/" aria-label="Ethiopian Traditional Games — home">
+            <BrandMark />
+            <span className="brand__text">
+              <span className="brand__name">Ethiopian Games</span>
+              <span className="brand__subtitle">A traditional games collection</span>
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+            data-testid="nav-toggle"
+          >
+            <span className="nav-toggle__icon" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span>{menuOpen ? 'Close menu' : 'Menu'}</span>
+          </button>
+
+          <nav
+            className="site-nav"
+            id="primary-navigation"
+            aria-label="Primary navigation"
+            data-testid="primary-nav"
+          >
+            <ul>
+              {navigation.map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    end={item.end}
+                    className={({ isActive }) =>
+                      cx('site-nav__link', isActive && 'site-nav__link--active')
+                    }
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main className="site-main container" id="main-content" tabIndex={-1}>
+        <Outlet />
+      </main>
+
+      <footer className="site-footer">
+        <div className="site-footer__inner container">
+          <div className="site-footer__statement">
+            <p className="site-footer__brand">Ethiopian Traditional Games</p>
+            <p>
+              A research-led collection. Games appear only after their documented rules,
+              regional variants and sources have been reviewed and tested.
+            </p>
+          </div>
+          <nav className="site-footer__nav" aria-label="Footer navigation">
+            <Link to="/">Game catalog</Link>
+            <Link to="/research">Research archive</Link>
+            <Link to="/about">Accuracy policy</Link>
+          </nav>
+          <p className="site-footer__note">
+            No invented rules under traditional names. Research dossiers are stored in the
+            repository under <code>research/</code>.
+          </p>
+          <p className="site-footer__copyright">
+            © {new Date().getFullYear()} Ethiopian Traditional Games Platform
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}

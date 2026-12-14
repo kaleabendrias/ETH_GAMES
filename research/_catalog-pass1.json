@@ -1,0 +1,757 @@
+[
+  {
+    "proposedId": "gebeta",
+    "name": "Gebeta (ገበጣ)",
+    "altNames": [
+      "Gabata",
+      "Gäbäṭa",
+      "Gebeta"
+    ],
+    "regions": [
+      "Amhara",
+      "Tigray",
+      "Oromia",
+      "Addis Ababa",
+      "Ethiopian highlands (nationwide)"
+    ],
+    "languages": [
+      "Amharic",
+      "Tigrinya",
+      "Afaan Oromoo"
+    ],
+    "communities": [
+      "Highland Ethiopian communities",
+      "schoolchildren",
+      "organised competitive players"
+    ],
+    "category": "mancala / count-and-sow",
+    "summary": "Gebeta is Ethiopia's best-known mancala board game, normally played on two rows of six pits with 48 counters. Players sow counters anti-clockwise and capture according to local custom: the popular modern ruleset captures fours, while the rules Pankhurst recorded in Shoa and Adigrat use a stylised opening, hole capture (weg) and multi-round play for holes. It is played casually, used in schools for early numeracy, and appears in organised competition.",
+    "sources": [
+      {
+        "url": "https://gebeta.net/gebeta-ethiopian-board-game/",
+        "title": "Gebeta — Ethiopian board game (rules and variants)",
+        "supports": "Modern two-row rules, 48 counters, anti-clockwise sowing, capture-fours, named competition formats, regional variant table, board dimensions."
+      },
+      {
+        "url": "https://www.edgepedia.org/gabata-shoa-and-adegrat",
+        "title": "Gabata (Shoa and Adegrat) — Edgepedia",
+        "supports": "Pankhurst 1971 rules for the Shoa/Adigrat version: stylised opening, weg hole capture, rounds, hole-ownership win condition; notes related Gabata versions."
+      },
+      {
+        "url": "https://www.mdpi.com/2227-7102/15/10/1365",
+        "title": "Playing Gebeta in Preschool (Education Sciences, 2025)",
+        "supports": "Use of gebeta in early-childhood numeracy education; directionality and bundling learning outcomes."
+      },
+      {
+        "url": "https://en.sewasew.com/p/games-(ጨዋታዎች)",
+        "title": "Games — Encyclopaedia Aethiopica (via Sewasew)",
+        "supports": "Classification of Ethiopian games and the place of board games within them."
+      },
+      {
+        "url": "https://www.thereporterethiopia.com/3680/",
+        "title": "The Reporter — Ethiopian traditional sports coverage",
+        "supports": "Public and institutional recognition of gebeta as a traditional Ethiopian sport."
+      }
+    ],
+    "evidenceStrength": "strong",
+    "digitalAdaptation": "Build one sowing engine with two explicitly selectable rule profiles: a modern 'capture-fours' profile and a Pankhurst 'weg/hole-capture' profile. The UI must state which tradition is being played and must not blend the two. Add pass-and-play, an AI opponent, and a rules glossary; treat the four named competition formats as unimplemented until their definitions are re-verified.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "senterej",
+    "name": "Senterej (ሰንጠረዥ)",
+    "altNames": [
+      "Sänṭäräž",
+      "Senteřej",
+      "Ethiopian chess"
+    ],
+    "regions": [
+      "Historic Ethiopian highlands (Amhara, Tigray, Shewa courts)"
+    ],
+    "languages": [
+      "Amharic",
+      "Ge'ez (literary)"
+    ],
+    "communities": [
+      "Historic court and church scholars",
+      "modern chess enthusiasts"
+    ],
+    "category": "chess / abstract strategy",
+    "summary": "Senterej is the historical Ethiopian form of chess, played on an 8x8 board with partly different piece names and powers. Its defining feature is werera, an opening phase in which both sides move without waiting for the opponent until the first capture. There is no castling or en passant, pawns promote only to fers, and a bare king is treated as a draw; the game declined after the 1930s and survives mainly through reconstructed rules.",
+    "sources": [
+      {
+        "url": "https://senterej.com/rules/",
+        "title": "Senterej — rules",
+        "supports": "Complete reconstructed rules: board, pieces, werera opening, promotion to fers, absence of castling/en passant, draw and seven-move rules."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Senterej",
+        "title": "Senterej — Wikipedia",
+        "supports": "History, piece names, werera, decline in the 20th century, difference from international chess."
+      },
+      {
+        "url": "https://www.habeshahistory.com/games/senterej",
+        "title": "Senterej — Habesha History",
+        "supports": "Cultural and historical context; Ethiopian provenance and transmission."
+      }
+    ],
+    "evidenceStrength": "strong",
+    "digitalAdaptation": "Implement a chess-variant engine with an explicit werera phase: both clocks run and both players may move until the first capture, then normal alternating turns begin. Disable castling and en passant, restrict promotion to fers, and implement the bare-king draw and seven-move rule. A tutorial must explain why the game feels different from international chess.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "genna",
+    "name": "Genna (ገና)",
+    "altNames": [
+      "Gänna",
+      "Yägena chäwata",
+      "Ethiopian Christmas hockey",
+      "Genna hockey"
+    ],
+    "regions": [
+      "Amhara",
+      "Shewa",
+      "Ethiopian highlands (Christmas season, nationwide)"
+    ],
+    "languages": [
+      "Amharic"
+    ],
+    "communities": [
+      "Village men and boys",
+      "Christmas-season teams"
+    ],
+    "category": "field ball game / folk hockey",
+    "summary": "Genna is a traditional Ethiopian stick-and-ball game played outdoors around Christmas (Genna) and through Timket. Two teams, commonly of ten, use curved wooden sticks to drive a wooden, leather or cloth ball toward a goal, and matches are tied to village rivalry and festive visiting. Rules were never fully codified; modern exhibitions use a 90x45 m field, 60-minute matches, a 10-minute half-time, 20-minute overtime and penalty shots.",
+    "sources": [
+      {
+        "url": "https://www.habeshahistory.com/encyclopedia/ganna-p0723-a-y0978-v2",
+        "title": "Gänna — Encyclopaedia Aethiopica (via Habesha History)",
+        "supports": "Definition, Christmas-season timing, team play, equipment, social context."
+      },
+      {
+        "url": "https://hockeymuseum.org/genna-hockey-ethiopia/",
+        "title": "Genna hockey, Ethiopia — Hockey Museum",
+        "supports": "Field dimensions, team size, match duration, overtime and penalty procedure in modern exhibition play."
+      },
+      {
+        "url": "https://addisfortune.news/ethiopian-christmas-hockey-yegena-chewata-still-alive",
+        "title": "Ethiopian Christmas hockey: Yegena Chewata still alive — Addis Fortune",
+        "supports": "Contemporary practice, naming, festive setting, team organisation."
+      },
+      {
+        "url": "https://www.kas.de/de/web/aethiopien/statische-inhalte-detail/-/content/ye-gena-chewata-1",
+        "title": "Ye Gena Chewata — Konrad-Adenauer-Stiftung Ethiopia",
+        "supports": "Description of the game and its Christmas role."
+      },
+      {
+        "url": "https://www.horniman.ac.uk/object/23.2.65/37/",
+        "title": "Genna stick — Horniman Museum collection",
+        "supports": "Material culture: curved wooden genna stick held in a museum collection."
+      }
+    ],
+    "evidenceStrength": "strong",
+    "digitalAdaptation": "Ship a simplified arcade hockey mode with a clearly labelled 'traditional' profile (no offside, no codified fouls, agreed target score or timed halves) and a separate 'exhibition' profile for the 90x45 m, 60-minute, penalty-shootout format. The game must not present an invented foul or offside system as traditional.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "gugs",
+    "name": "Gugs (ጉግስ)",
+    "altNames": [
+      "Gugis",
+      "Feres Gugs",
+      "Horse gugs",
+      "Gugs (Awi)"
+    ],
+    "regions": [
+      "Amhara (Awi Zone, Gojjam)",
+      "Oromia (Bale, Arsi)",
+      "Addis Ababa"
+    ],
+    "languages": [
+      "Amharic",
+      "Afaan Oromoo"
+    ],
+    "communities": [
+      "Awi Agew horsemen",
+      "Oromo horsemen",
+      "wedding and feast participants"
+    ],
+    "category": "equestrian / mock cavalry contest",
+    "summary": "Gugs is a mock-cavalry performance and contest in which mounted riders, each carrying throwing wands or spears and a round shield, charge and try to capture or unhorse opponents. It is staged at weddings, Mäsqäl and Timqät, and in Awi and Oromo horse culture it is a competitive spectacle with local scoring customs. Rules differ by locality and no single national code has been documented.",
+    "sources": [
+      {
+        "url": "https://www.habeshahistory.com/encyclopedia/gugs-p0938-b-y4919-v2",
+        "title": "Gugs — Encyclopaedia Aethiopica (via Habesha History)",
+        "supports": "Definition, equipment (three wands/spears and round shield), team structure, occasions, capture by surrounding."
+      },
+      {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/23311886.2020.1735116",
+        "title": "Awi gugs/gugis study (Cogent Arts & Humanities, 2020)",
+        "supports": "Awi variant, rider pairs, gasha shield and zeng wand, cultural and ritual context."
+      },
+      {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/23311983.2023.2231705",
+        "title": "Awi Agew horse culture study (2023)",
+        "supports": "Horse culture, gugs as heritage, 2022 national heritage recognition context."
+      },
+      {
+        "url": "https://www.ena.et/web/eng/w/en_5529",
+        "title": "Ethiopian News Agency — Timket feres gugs",
+        "supports": "Contemporary Timket horse-gugs celebrations in Addis Ababa."
+      },
+      {
+        "url": "https://www.farasproject.com/journal/gugs-rain-and-irreecha-on-a-mountain",
+        "title": "FARAS Project — Gugs, rain and irreecha",
+        "supports": "Oromo equestrian gugs context and its relation to Irreecha."
+      },
+      {
+        "url": "https://en.sewasew.com/p/games-(ጨዋታዎች)",
+        "title": "Games — Encyclopaedia Aethiopica (via Sewasew)",
+        "supports": "Gugs as a prominent fighting/military-training game in the Ethiopian game taxonomy."
+      }
+    ],
+    "evidenceStrength": "strong",
+    "digitalAdaptation": "A horseback charge game should focus on timing, aim and shield deflection rather than on violence: riders pick a target, release a wand at the right moment, and score by striking the opposing shield or by cutting off a rider. Regional profiles (Awi pairs vs. team gugs) should be separate presets, and every reconstructed rule must be labelled as a reconstruction.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "lamlameta",
+    "name": "Lamlameta",
+    "altNames": [
+      "Lamlaleta (variant spelling)",
+      "Konso mancala"
+    ],
+    "regions": [
+      "Konso (Olanta area), South Ethiopia"
+    ],
+    "languages": [
+      "Konso (Cushitic)"
+    ],
+    "communities": [
+      "Konso men"
+    ],
+    "category": "mancala / count-and-sow",
+    "summary": "Lamlameta is a Konso mancala game played on two rows of twelve pits with two seeds in every pit. Sowing is anti-clockwise, pits holding exactly two seeds are skipped after the opening move, and a sowing that ends in one's own empty pit opposite a two-seed opponent pit triggers a capture of all two-seed pits. The player who captures the most seeds wins.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Lamlameta",
+        "title": "Lamlameta — Wikipedia",
+        "supports": "Board (2x12), two seeds per pit, anti-clockwise relay sowing, skip-two rule, capture rule, end and scoring; cites Pankhurst 1971:187-188."
+      },
+      {
+        "url": "https://www.africabib.org/rec.php?RID=P00045254",
+        "title": "Pankhurst 1971, Gabata and Related Board Games (bibliographic record)",
+        "supports": "Original documentation of the game family and the 103 recorded variants."
+      },
+      {
+        "url": "https://doi.org/10.1080/00672708209511298",
+        "title": "Pankhurst 1982, Azania 17:27-42",
+        "supports": "Regional comparative analysis of Ethiopian and Horn of Africa board games."
+      }
+    ],
+    "evidenceStrength": "moderate",
+    "digitalAdaptation": "Implement the 2x12 board with two-seed start, the skip-any-opponent-two rule, and the unusual 'capture every two-seed pit' payoff. Because that capture wording is unusual, the rules screen should quote the source description and let players toggle a stricter 'capture opposite pit only' variant for comparison.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "tapata",
+    "name": "Tapata",
+    "altNames": [
+      "Tagéga",
+      "Tagega"
+    ],
+    "regions": [
+      "Konso, South Ethiopia"
+    ],
+    "languages": [
+      "Konso (Cushitic)"
+    ],
+    "communities": [
+      "Konso men and adolescents"
+    ],
+    "category": "mancala / count-and-sow",
+    "summary": "Tapata (also recorded as Tagéga) is a Konso two-row mancala game played on twelve pits per row with an alternating opening layout of empty and three-counter holes. Its distinctive rules redirect a final counter out of the sower's own row and allow sowing to continue from occupied holes, with captures taken from opposite holes. Players typically aim for five consecutive wins.",
+    "sources": [
+      {
+        "url": "https://www.edgepedia.org/tapata",
+        "title": "Tapata — Edgepedia",
+        "supports": "Full rules: 2x12 board, alternating opening, first-move restriction, anti-clockwise sowing with final-counter redirection, continuation and capture rules, five-win match convention; cites Pankhurst 1971:187."
+      },
+      {
+        "url": "https://www.africabib.org/rec.php?RID=P00045254",
+        "title": "Pankhurst 1971 (bibliographic record)",
+        "supports": "Primary documentation of the Konso game within the 103-variant survey."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Latho",
+        "title": "Latho — Wikipedia (see also: Tagega)",
+        "supports": "Shows that 'Tagega' is also listed as a Konso solitaire, indicating a naming conflict that needs resolution."
+      }
+    ],
+    "evidenceStrength": "moderate",
+    "digitalAdaptation": "Implement the documented two-player 2x12 rules with the final-counter redirection as the core mechanic and a five-win match default. Keep the Konso solitaire also called Tagega out of scope until its rules are separately verified, and show a naming disclaimer in the game info panel.",
+    "possibleDuplicateOf": "lamlameta"
+  },
+  {
+    "proposedId": "leyla",
+    "name": "Leyla",
+    "altNames": [
+      "Wegi",
+      "Leyla (Wegi)"
+    ],
+    "regions": [
+      "Somali Region (near Jigjiga), eastern Ethiopia"
+    ],
+    "languages": [
+      "Somali"
+    ],
+    "communities": [
+      "Somali players near Jigjiga"
+    ],
+    "category": "mancala / count-and-sow",
+    "summary": "Leyla, also called Wegi, is a two-row mancala game played near Jigjiga on six pits per row with four counters in each. Sowing runs clockwise, and the game is unusual in capturing whole holes: a sowing that brings an opponent's hole to exactly four captures that hole and the one opposite it, and captured holes cannot be sown from. Rounds continue with a refill economy until one player cannot fill any holes.",
+    "sources": [
+      {
+        "url": "https://www.edgepedia.org/leyla",
+        "title": "Leyla — Edgepedia",
+        "supports": "Full rules: 2x6 board, clockwise sowing, four-counter hole capture, captured-hole restrictions, refill/loan rules, match end; cites Pankhurst 1971."
+      },
+      {
+        "url": "https://www.africabib.org/rec.php?RID=P00045254",
+        "title": "Pankhurst 1971 (bibliographic record)",
+        "supports": "Primary documentation of the Leyla/Wegi ruleset."
+      }
+    ],
+    "evidenceStrength": "moderate",
+    "digitalAdaptation": "Model captured holes as persistent board state, since the game is about territory rather than loose counters. Provide a round-summary screen showing hole ownership, loans and surplus counters, because the refill rules are otherwise hard to follow. A rules citation panel should link the Pankhurst-derived description.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "dabuda",
+    "name": "Dabuda",
+    "altNames": [
+      "Dabuda (Afar)"
+    ],
+    "regions": [
+      "Afar Region (Asaita)",
+      "Djibouti (Jibuti)",
+      "Thio"
+    ],
+    "languages": [
+      "Afar (Qafar af)"
+    ],
+    "communities": [
+      "Afar men"
+    ],
+    "category": "mancala / count-and-sow",
+    "summary": "Dabuda is an Afar two-row mancala game played on ten holes per row with four counters in each. Play begins from one of the four rightmost holes, sowing is anti-clockwise with multi-lap continuation, and a capture is made when the final counter lands in an empty hole on the player's own side, taking the opposite hole's contents. The player with the most counters wins.",
+    "sources": [
+      {
+        "url": "https://www.edgepedia.org/dabuda",
+        "title": "Dabuda — Edgepedia",
+        "supports": "Full rules: 2x10 board, four-counter start, four-rightmost-holes opening, anti-clockwise multi-lap sowing, opposite-capture, end and counting; Afar and Damohoita rulesets; cites Pankhurst 1971."
+      },
+      {
+        "url": "https://www.africabib.org/rec.php?RID=P00045254",
+        "title": "Pankhurst 1971 (bibliographic record)",
+        "supports": "Primary documentation of Dabuda within the regional survey."
+      }
+    ],
+    "evidenceStrength": "moderate",
+    "digitalAdaptation": "Implement a 2x10 board with the own-empty-hole opposite capture and count-four scoring, plus a preset switch between the Afar and Damohoita opening restrictions. Because the Afar ruleset is documented from men in three towns, the game info should name the recorded localities rather than imply a single pan-Afar code.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "shax",
+    "name": "Shax",
+    "altNames": [
+      "Somali shax",
+      "Somali morris (12 pieces per player)"
+    ],
+    "regions": [
+      "Somali Region",
+      "Somalia",
+      "Djibouti",
+      "Somali diaspora"
+    ],
+    "languages": [
+      "Somali"
+    ],
+    "communities": [
+      "Somali communities in the Horn of Africa and abroad"
+    ],
+    "category": "morris / alignment strategy",
+    "summary": "Shax is a Somali morris game played on three concentric squares connected by lines. Each player places twelve pieces, filling all 24 points, then moves them to form mills of three. Mills formed during placement do not allow an immediate capture; the first mill triggers a removal sequence at the transition to movement. A blocked player loses, and there is no flying phase.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Shax_(board_game)",
+        "title": "Shax (board game) — Wikipedia",
+        "supports": "Board layout, nine pieces per player, placement and movement phases, mill capture, and the placement-phase capture restriction."
+      },
+      {
+        "url": "https://mogadishuimages.files.wordpress.com/2016/05/an-introduction-to-shax-a-somali-game2.pdf",
+        "title": "Rick Davies, An Introduction to Shax: A Somali Game (1988, reformatted 2013)",
+        "supports": "Twelve pieces per player; placement and movement; mills; delayed captures; transition sequence; blocked-player rule; no flying; regional names; social and literary context."
+      },
+      {
+        "url": "https://games.porg.es/games/shax/",
+        "title": "Ways to Play, “Shax” (updated 2025)",
+        "supports": "Independent rules summary; all 24 points full after placement; blocked-player phrase; consecutive-win scoring; history."
+      }
+    ],
+    "evidenceStrength": "strong",
+    "digitalAdaptation": "Use a standard morris engine with a Shax preset: three concentric squares, twelve pieces per player, no flying phase, a blocked-player loss, and a toggle for the documented placement-phase capture restriction. Default to Davies' transition sequence and offer the Ways to Play variant as a selectable alternative. Display a source panel listing Davies and Ways to Play; do not present the game as nine men's morris.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "latho",
+    "name": "Latho",
+    "altNames": [
+      "Latho (Dorzé solitaire)"
+    ],
+    "regions": [
+      "Dorzé country, Gamo Zone, South Ethiopia"
+    ],
+    "languages": [
+      "Dorzé (Gamo)"
+    ],
+    "communities": [
+      "Dorzé people"
+    ],
+    "category": "solitaire / memory",
+    "summary": "Latho is a Dorzé solitaire played on a two-by-six board with thirty seeds arranged in a fixed pattern. A blindfolded player declares aloud the number of seeds in each pit while a dealer checks the call and removes one seed for every correct declaration. Emptying the board wins; a single wrong declaration ends the attempt.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Latho",
+        "title": "Latho — Wikipedia",
+        "supports": "Setup layout (2/3/1/3/2/4 per row), dealer role, blindfold procedure, declaration vocabulary, removal on correct call, win/loss condition; cites Pankhurst 1971."
+      },
+      {
+        "url": "https://www.africabib.org/rec.php?RID=P00045254",
+        "title": "Pankhurst 1971 (bibliographic record)",
+        "supports": "Primary documentation of Latho."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Mancala",
+        "title": "Mancala — Wikipedia",
+        "supports": "General mancala board conventions used to interpret the 2x6 equipment."
+      }
+    ],
+    "evidenceStrength": "moderate",
+    "digitalAdaptation": "Make this an audio-first memory game: the board is hidden, the player speaks or taps a declaration for each pit, and the dealer voice confirms or ends the run. Offer a practice mode with the board visible and a 'recorded layout' mode using the documented 2/3/1/3/2/4 setup.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "qarsa",
+    "name": "Qarsa",
+    "altNames": [
+      "Qillee",
+      "Oromo hockey"
+    ],
+    "regions": [
+      "Oromia (Bale, Arsi, Shewa)",
+      "Oromo countryside"
+    ],
+    "languages": [
+      "Afaan Oromoo"
+    ],
+    "communities": [
+      "Oromo youth and men"
+    ],
+    "category": "field ball game / folk hockey",
+    "summary": "Qarsa is a name recorded by allaboutethio as an alternate name for genna, the Ethiopian Christmas stick-and-ball game. BBC Afaan Oromoo separately documents a related Oromo game called qillee in Kuyyu district, Oromia: two teams, wooden sticks (ulee qillee), a wooden ball (burii), goals counted, no compensation for injury, and a prohibition on deliberately striking an opponent. The identity qarsa = qillee is plausible but unproven; the catalogue keeps qarsa as the entry ID and documents the qillee ruleset as the best-evidenced account.",
+    "sources": [
+      {
+        "url": "https://www.bbc.com/afaanoromoo/oduu-46786650",
+        "title": "BBC Afaan Oromoo — qillee",
+        "supports": "Oromo stick-and-ball game; young men's play; physical roughness; no compensation for injuries; local vocabulary."
+      },
+      {
+        "url": "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html",
+        "title": "10 Best Ethiopian Traditional Sports and Games",
+        "supports": "Lists qarsa among Ethiopian traditional sports and links it to the genna hockey family."
+      },
+      {
+        "url": "https://oromocultures.org/oromo-sport",
+        "title": "Oromo sport — Oromo culture resource",
+        "supports": "General context for Oromo traditional sports and physical contests."
+      }
+    ],
+    "evidenceStrength": "moderate",
+    "digitalAdaptation": "Keep qarsa/qillee as a separate entry from genna, with Afaan Oromoo terminology (ulee qillee, burii) and an explicit note that the names are not proven synonyms. Build the documented qillee profile: two teams, wooden sticks and ball, goals counted, no deliberate striking, and no injury compensation. Any foul, card or offside system belongs only to a clearly labelled modern adaptation. A qarsa/genna profile may be offered only as a separate preset sourced to allaboutethio.",
+    "possibleDuplicateOf": "genna"
+  },
+  {
+    "proposedId": "korbo",
+    "name": "Korbo",
+    "altNames": [],
+    "regions": [
+      "Oromia"
+    ],
+    "languages": [
+      "Afaan Oromoo"
+    ],
+    "communities": [
+      "Oromo boys"
+    ],
+    "category": "target throwing",
+    "summary": "Korbo is an Oromo boys' target game described in one Encyclopaedia Aethiopica entry based on a personal communication. A circle is drawn on the ground; boys throw sharpened sticks from a distance set by a “master” on higher ground; boys who miss must carry the winners, and the best thrower becomes master for the next round. The entry does not give the circle size, throwing distance, number of throws, team structure, or a full scoring and winning system. NOT PLAYABLE as a complete traditional ruleset.",
+    "sources": [
+      {
+        "url": "https://en.sewasew.com/p/games-(ጨዋታዎች)",
+        "title": "Games — Encyclopaedia Aethiopica (via Sewasew)",
+        "supports": "Korbo rules sketch, circle target, sharpened sticks, master role, carrying penalty, master succession; personal communication with Kebede Hordofa."
+      }
+    ],
+    "evidenceStrength": "weak",
+    "digitalAdaptation": "Show an evidence card only. A target-throwing prototype would have to invent the target size, distance, number of throws, round structure and definition of “best”, and those inventions would dominate the experience. The carrying consequence must not be simulated as physical humiliation. If a future source supplies the missing rules, a safe wooden-stick aim-and-power game with a master role could be considered.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "akukulu",
+    "name": "Akukulu",
+    "altNames": [
+      "Acoocoolu",
+      "Coocoolu"
+    ],
+    "regions": [
+      "Amharic-speaking areas (nationwide)"
+    ],
+    "languages": [
+      "Amharic"
+    ],
+    "communities": [
+      "Children aged roughly 6-15"
+    ],
+    "category": "hide and seek",
+    "summary": "Akukulu is a hide-and-seek game built around a wall that serves as 'home'. The seeker faces the wall and calls 'coocoolu'; hidden children answer 'alnegam' until they are ready, then 'nega'. Hiders become safe by reaching the wall and kissing their own hand, while the seeker must name them and reach the wall first to take them prisoner.",
+    "sources": [
+      {
+        "url": "https://online.flipbuilder.com/vqoc/ydji/files/basic-html/page59.html",
+        "title": "Dinq magazine / The Ethiopian Herald, Dec 2020, p.59",
+        "supports": "Detailed rules, 6-15 players, wall as home/Mariam, call-and-response, safe touch, capture, prisoner mechanic, restart conditions."
+      },
+      {
+        "url": "http://ethioorigins.blogspot.com/2012/12/ethiopian-childrens-games-time-to-time.html",
+        "title": "Ethiopian Children's Games (ORIGINS blog)",
+        "supports": "Independent description of Acoocoolu with the same call-and-response and wall-touch mechanic."
+      }
+    ],
+    "evidenceStrength": "moderate",
+    "digitalAdaptation": "A small top-down real-time map with a wall base, line-of-sight hiding spots, and the call-and-response countdown would capture the distinctive rhythm. The prisoner mechanic and 'kiss your hand' safe touch can be represented by an animation and a tag-back rule, with child-safe chat disabled.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "kebeto",
+    "name": "Kebeto",
+    "altNames": [
+      "Mehareben Yayachiw",
+      "Kebeto (Mehareben Yayachiw)"
+    ],
+    "regions": [
+      "Amharic-speaking areas (nationwide)"
+    ],
+    "languages": [
+      "Amharic"
+    ],
+    "communities": [
+      "Children (5 or more players)"
+    ],
+    "category": "circle game / chase game",
+    "summary": "Kebeto, also called Mehareben Yayachiw, is a children's circle game described as a close Ethiopian variant of duck-duck-goose. Four or more children sit in a circle (Dinq says five or more) while one player secretly drops a belt or handkerchief behind someone; if the target notices, they chase the passer around the circle, and the passer is safe only on reaching the vacant spot.",
+    "sources": [
+      {
+        "url": "https://online.flipbuilder.com/vqoc/ydji/files/basic-html/page59.html",
+        "title": "Dinq magazine / The Ethiopian Herald, Dec 2020, p.59",
+        "supports": "Rules: circle, belt/handkerchief passer, secret placement, chase, safe return to the open spot; described as a duck-duck-goose variant."
+      },
+      {
+        "url": "https://online.flipbuilder.com/vqoc/ydji/files/basic-html/page57.html",
+        "title": "Dinq magazine / The Ethiopian Herald, Dec 2020, p.57",
+        "supports": "Lists Kebeto (Mehareben Yayachiw) among the most popular Ethiopian children's games."
+      },
+      {
+        "url": "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html",
+        "title": "allaboutethio, “10 of the Best Ethiopian Traditional Sports and Games”",
+        "supports": "Kebeto with at least four players, a circle, a belt/handkerchief, secret placement, chase and safe return to the open spot."
+      }
+    ],
+    "evidenceStrength": "moderate",
+    "digitalAdaptation": "This works best as a local pass-and-play party game: players sit around a device or room, one player secretly selects a target, and a chase timer resolves whether the target catches the passer before they reach the vacant seat. No online strangers, no voice chat.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "sagno-maksegno",
+    "name": "Sagno Maksegno (ሰኞ ማክሰኞ)",
+    "altNames": [
+      "Segno Makisegno",
+      "Säño Maksäño",
+      "Weekday hopscotch",
+      "Montag bis Sonntag (German descriptive title)"
+    ],
+    "regions": [
+      "Amharic-speaking areas (nationwide)",
+      "Ethiopian school playgrounds"
+    ],
+    "languages": [
+      "Amharic"
+    ],
+    "communities": [
+      "Children"
+    ],
+    "category": "hopscotch",
+    "summary": "Sagno Maksegno is a hopscotch game played in Amharic-speaking areas and Ethiopian school playgrounds. Two documented profiles exist. In the seven-day profile (EJW), the board is a row of seven day-named squares, Thursday and Sunday are split for two-foot landings, the stone is thrown from Monday through Sunday, and there is no buying and no fixed end. In the house-buying profile (ORIGINS/allaboutethio), a successful run lets a player claim and mark a home, and the game ends when all homes are owned or no jump is possible. The profiles must not be blended.",
+    "sources": [
+      {
+        "url": "http://ethioorigins.blogspot.com/2012/12/ethiopian-childrens-games-time-to-time.html",
+        "title": "Ethiopian Children's Games (ORIGINS blog)",
+        "supports": "Rules: grid of day-named squares, stone throw, one-foot/two-foot hopping, return trip, buying houses, marking ownership, losing a turn, end condition."
+      },
+      {
+        "url": "https://www.ejwue.de/wp-content/uploads/2023/09/Aethiopische_Spiele.pdf",
+        "title": "Äthiopische (Kinder-)Spiele — EJW Weltdienst",
+        "supports": "Seven-field weekday board, Thursday and Sunday split in half, one-foot rule for other days, turn at Sunday, stone collection on return, no fixed end, optional time-based winner."
+      },
+      {
+        "url": "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html",
+        "title": "allaboutethio, “10 of the Best Ethiopian Traditional Sports and Games”",
+        "supports": "House-buying hopscotch variant with 40 cm homes, ownership marks, both-feet split squares and a fixed end."
+      }
+    ],
+    "evidenceStrength": "moderate",
+    "digitalAdaptation": "Build two explicitly selectable profiles. The seven-day profile uses the EJW board and sequence, with no buying and an optional timed session; the house-buying profile uses the ORIGINS/allaboutethio grid, ownership marks, and a fixed end. Do not present a 'generic parts grid' that is not in the sources. A 2D side-view hopscotch with a throw-accuracy step and timing-based hops can reproduce the physical challenge.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "kelebosh",
+    "name": "Kelebosh",
+    "altNames": [
+      "Kiliblibosh",
+      "Kilibosh",
+      "Handaie",
+      "Five-stone jackstones"
+    ],
+    "regions": [
+      "Amharic-speaking areas (nationwide)"
+    ],
+    "languages": [
+      "Amharic"
+    ],
+    "communities": [
+      "Children, especially girls"
+    ],
+    "category": "jackstones / dexterity",
+    "summary": "Kelebosh is a five-stone jackstones game played with small rounded pebbles that fit in one hand. The player tosses the stones, keeps one in the air, and picks up the fallen stones one at a time, then in pairs, before finishing with a back-of-hand catch. Dropping a stone or missing the airborne catch ends the turn.",
+    "sources": [
+      {
+        "url": "https://www.ejwue.de/wp-content/uploads/2023/09/Aethiopische_Spiele.pdf",
+        "title": "Äthiopische (Kinder-)Spiele — EJW Weltdienst",
+        "supports": "Detailed five-stone sequence: toss and keep one, pick singles, then pairs, then back-of-hand catch, turn ends on a drop."
+      },
+      {
+        "url": "https://online.flipbuilder.com/vqoc/ydji/files/basic-html/page57.html",
+        "title": "Dinq magazine / The Ethiopian Herald, Dec 2020, p.57",
+        "supports": "Lists Kiliblibosh among the most popular Ethiopian children's games."
+      }
+    ],
+    "evidenceStrength": "moderate",
+    "digitalAdaptation": "A touch-timing game with a clear one-hand/one-throw rhythm: tap falling stones in the correct sequence, then swipe to catch. Include an accessibility mode that slows the toss and replaces the back-of-hand catch with a tap-and-hold gesture. Do not add stones or rules beyond the five-stone sequence without a source.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "marbles-ethiopia",
+    "name": "Ethiopian marble game (circle knock-out)",
+    "altNames": [
+      "Keste",
+      "Arrow game",
+      "Marble knock-out"
+    ],
+    "regions": [
+      "Debre Zeit / Bishoftu",
+      "Ethiopian towns (nationwide)"
+    ],
+    "languages": [
+      "Amharic"
+    ],
+    "communities": [
+      "Children",
+      "schoolboys"
+    ],
+    "category": "marbles",
+    "summary": "Ethiopian children play at least two marble games: a circle knock-out game in which marbles are arranged around a ring and players flick their marble to knock them out, and a 'Keste' or arrow game in which marbles are thrown at a target line. In the circle game players first roll to see who goes first, and eliminating other players' marbles is part of the strategy. The winner is the player with the most marbles at the end.",
+    "sources": [
+      {
+        "url": "https://debrezeitmajic.com/marble/",
+        "title": "Marble — Debre Zeit/Bishoftu Magic",
+        "supports": "Two game types, circle layout, order-of-play roll, thumb-and-index flick, elimination of other players, capture until the circle is empty, winner by most marbles."
+      }
+    ],
+    "evidenceStrength": "weak",
+    "digitalAdaptation": "A flick-physics game is feasible, but the local name and the full rules of the 'Keste/arrow' variant are not documented. Prototype only the circle knock-out game, keep it out of the main catalogue until a second source is found, and label it 'marble game (name unrecorded)'.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "tigel",
+    "name": "Tigel (ትግል)",
+    "altNames": [
+      "Tégél",
+      "Ethiopian traditional wrestling"
+    ],
+    "regions": [
+      "Amhara",
+      "Ethiopian highlands (nationwide)"
+    ],
+    "languages": [
+      "Amharic"
+    ],
+    "communities": [
+      "Young men",
+      "village and festive competitors"
+    ],
+    "category": "wrestling",
+    "summary": "Tigel is the Amharic term for traditional Ethiopian wrestling, described in the Encyclopaedia Aethiopica as existing in many local variants alongside gugs. A detailed first-hand account of a January 2012 traditional-sports festival in Addis Ababa documents a specific competition ruleset: shoulder-to-shoulder contact, upper-body-only attacks, leg trips, 1 point for a buttock/side fall and 2 for a back fall, no pins, 3×3-minute rounds, five fouls = disqualification, and a towel can end a bout. This is one regional/tournament variant, not a single national code.",
+    "sources": [
+      {
+        "url": "https://en.sewasew.com/p/games-(ጨዋታዎች)",
+        "title": "Games — Encyclopaedia Aethiopica (via Sewasew)",
+        "supports": "Confirms tégél as Amharic wrestling with many variants; places it among fighting games and military training."
+      },
+      {
+        "url": "https://web.archive.org/web/20121221203742/http://wrestlingroots.org/shaking-hands-mark-wrestles-tigel-in-ethiopia/",
+        "title": "Wrestling Roots, “Shaking Hands: Mark Wrestles Tigel in Ethiopia” (3 Jan 2012)",
+        "supports": "First-hand rules: shoulder contact; bear-hug grip; upper-body attacks; leg trips; 1/2-point falls; no pins; 3×3-minute rounds; fourth round and draw by lots; fouls; five fouls = disqualification; towel; weight classes; women's competition."
+      }
+    ],
+    "evidenceStrength": "moderate",
+    "digitalAdaptation": "Implement the documented Addis Ababa festival variant as a timing-and-balance grappling game: shoulder contact, upper-body attacks, leg trips, 1/2-point falls, 3×3-minute rounds, fouls and a towel. Label it as one regional/tournament ruleset, not a national code. Do not add sumo-style pushes, strikes or a generic grappling system. A cultural reviewer and a source panel are required.",
+    "possibleDuplicateOf": null
+  },
+  {
+    "proposedId": "awers",
+    "name": "Awérs",
+    "altNames": [
+      "Awers (Tigrinya)"
+    ],
+    "regions": [
+      "Tigray"
+    ],
+    "languages": [
+      "Tigrinya"
+    ],
+    "communities": [
+      "Tigrayan youth"
+    ],
+    "category": "dance play / courtship game",
+    "summary": "Awérs is a Tigrayan playful dance in which a young man and woman move parallel to each other along the two sides of a line drawn on the ground, almost touching and performing figures. If they end up face to face, the young man is allowed to kiss his partner. It is documented as a game of the male-female interplay rather than a competitive sport.",
+    "sources": [
+      {
+        "url": "https://en.sewasew.com/p/games-(ጨዋታዎች)",
+        "title": "Games — Encyclopaedia Aethiopica (via Sewasew)",
+        "supports": "Description of awérs in Tigray, line-based parallel dance, face-to-face kiss rule; attributes the record to Griaule 1935."
+      }
+    ],
+    "evidenceStrength": "weak",
+    "digitalAdaptation": "Not a competitive game. If included at all, it should be a short non-scored rhythm vignette with cultural review, an age-appropriate framing of the kiss, and a clear note that it is a dance custom rather than a game with winners.",
+    "possibleDuplicateOf": null
+  }
+]

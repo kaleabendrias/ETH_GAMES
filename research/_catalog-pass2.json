@@ -1,0 +1,642 @@
+{
+  "pass": 2,
+  "generated": "2026-12-13",
+  "scope": "Resume interrupted pass-1 catalog: complete missing dossiers, expand regional and local-language discovery, and deduplicate candidates.",
+  "newCandidates": [
+    {
+      "proposedId": "anywoli",
+      "name": "Anywoli",
+      "altNames": [
+        "Anuak mancala"
+      ],
+      "regions": [
+        "Gambela (Anuak areas)",
+        "Ethiopia–South Sudan border (Akobo, Pochalla, Jokau)"
+      ],
+      "languages": [
+        "Anuak (Dha Anywaa)"
+      ],
+      "communities": [
+        "Anuak"
+      ],
+      "category": "mancala / count-and-sow",
+      "summary": "Anywoli is an Anuak mancala game played on two rows of twelve holes with four seeds in every hole (96 seeds in total). Players relay-sow counterclockwise; a hole holding exactly four seeds is captured, and the game ends when eight seeds remain, which the first player takes. The exact timing of mid-sow captures is ambiguous in the available summary and requires a declared reconstruction. Playable with that caveat.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Anywoli",
+          "title": "Wikipedia, “Anywoli”",
+          "supports": "Anuak provenance; Gambela and South Sudan border areas; 2×12 board; four seeds per hole; relay sowing; exact-four capture; eight-seed ending; first-player bonus; cites Pankhurst 1971 p. 203."
+        },
+        {
+          "url": "https://www.africabib.org/rec.php?RID=P00045254",
+          "title": "AfricaBib record of R. Pankhurst, “Gabata and Related Board Games of Ethiopia and the Horn of Africa” (1971)",
+          "supports": "Bibliographic anchor for the original description; the original article was not read directly."
+        }
+      ],
+      "evidenceStrength": "moderate",
+      "digitalAdaptation": "Implement a 2×12 mancala with 96 seeds and exact-four captures. Provide two capture-timing modes: a last-seed-only capture mode and a reconstructed mid-sow capture mode; default to the reconstruction with a visible label. Use oto/udi (hole/house) and nyibaré (seeds) in the glossary. End at eight seeds with the first-player bonus. Do not substitute Ba-awa rules.",
+      "possibleDuplicateOf": null
+    },
+    {
+      "proposedId": "donga",
+      "name": "Donga / Saginé",
+      "altNames": [
+        "Donga (Mursi)",
+        "Saginé / Sagine (Suri)",
+        "Stick fighting",
+        "Ceremonial duelling",
+        "Pole fighting"
+      ],
+      "regions": [
+        "South Omo Zone, southwestern Ethiopia (Mursi, Suri)"
+      ],
+      "languages": [
+        "Mursi",
+        "Suri (Surmic languages)"
+      ],
+      "communities": [
+        "Mursi",
+        "Suri"
+      ],
+      "category": "stick fighting / ceremonial duelling",
+      "summary": "Donga (Mursi) and saginé (Suri) name a ceremonial stick-fighting complex in the lower Omo Valley. Bouts use a two-metre Grewia pole, are fought one-to-one with 20–30 fighters per side, allow shaft strikes to any body part including the head, and are won by knocking the opponent down or making him retire hurt. Referees, protective kit, multi-day ritual and prestige/marriage context are documented. Team scoring and the overall contest structure are not. NOT PLAYABLE: the ritual violence and missing contest scoring make a game reconstruction unsafe and incomplete.",
+      "sources": [
+        {
+          "url": "https://www.mursi.org/introducing-the-mursi/duelling/copy2_of_duelling",
+          "title": "Mursi Online, “Pole fighting (donga)”",
+          "supports": "Two-metre Grewia pole; grip; shaft-only strike; any body part including head; knock-down objective; parry; protective kit; referees; victory by fall or retirement hurt; “girl mothers”; multi-day contest; bibliography."
+        },
+        {
+          "url": "https://www.bbc.co.uk/tribe/tribes/suri/",
+          "title": "BBC Tribe, “Suri” (archived)",
+          "supports": "20–30 fighters per side; one-to-one bouts; most bouts drawn after a few blows; referees; no hitting a grounded opponent; post-rain timing; guns eroding controls."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Surma_people",
+          "title": "Wikipedia, “Surma people”",
+          "supports": "Suri stick fighting as saginé; rite of passage; prestige; bridal context; 20–30 representatives per side; harvest time; referees; injuries; Ethiopian law forbids it."
+        }
+      ],
+      "evidenceStrength": "moderate",
+      "digitalAdaptation": "Do not implement as a combat game. If a future educational treatment is attempted, model timing, guard and footwork without injury rewards, blood or head strikes, and require Mursi/Suri community review. The team scoring, contest length and victory conditions are not documented enough to reconstruct. Keep as an evidence card until then.",
+      "possibleDuplicateOf": null
+    },
+    {
+      "proposedId": "gheero",
+      "name": "Gheero",
+      "altNames": [
+        "Harar marble game"
+      ],
+      "regions": [
+        "Harar (Harari Region)"
+      ],
+      "languages": [],
+      "communities": [
+        "Children in Harar"
+      ],
+      "category": "marbles",
+      "summary": "Gheero is described as a children's marble game from Harar: a marble, a patch of ground and a circle drawn in the dirt. The player needs a steady hand, a good eye and judgment about where to make the next move, and flicks a marble. The only source is a sponsored Shega “Partner Content” article that uses the game as a metaphor for a technology company. No players, marble count, setup, shooting rules, scoring or winning condition are documented. NOT PLAYABLE.",
+      "sources": [
+        {
+          "url": "https://shega.co/news/gheero-how-a-marble-game-from-harar-became-the-name-behind-practical-technology",
+          "title": "Shega, “gheero: How a Marble Game From Harar Became the Name Behind Practical Technology” (8 Oct 2026)",
+          "supports": "Game exists in Harar; children play it; marble, ground and circle; steady hand, good eye, judgment; flicking; company name derives from the game. No rules."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Betelhem_Dessie",
+          "title": "Wikipedia, “Betelhem Dessie”",
+          "supports": "Confirms the gheero company and its former name iCog; does not describe the game."
+        }
+      ],
+      "evidenceStrength": "weak",
+      "digitalAdaptation": "Show an evidence card only. Do not build a generic marble flicking game under the Gheero name, and do not substitute the Debre Zeit circle rules. Invite Harari players to contribute the rules with attribution and review.",
+      "possibleDuplicateOf": null
+    },
+    {
+      "proposedId": "demo-pepsi",
+      "name": "Demo / Pepsi",
+      "altNames": [
+        "Demo",
+        "Pepsi",
+        "Demo-Pepsi"
+      ],
+      "regions": [
+        "Addis Ababa",
+        "Ethiopia (urban)"
+      ],
+      "languages": [
+        "Amharic"
+      ],
+      "communities": [
+        "Children",
+        "urban schoolchildren"
+      ],
+      "category": "team chase / collection game",
+      "summary": "Demo/Pepsi is a two-team children's chase game: one team chases the other with a ball while the chased team escapes and tries to pile up corks. The Reporter records a naming story in which the game was called Demo in the Haile Selassie era and renamed Pepsi during the early Derg years because “Demo” was associated with the EPRP publication Democracia; the story is attributed to “some say”. No field, tagging rule, cork layout, scoring, match length or winning condition is documented. NOT PLAYABLE.",
+      "sources": [
+        {
+          "url": "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html",
+          "title": "allaboutethio, “10 of the Best Ethiopian Traditional Sports and Games”",
+          "supports": "Two opposing teams; one chases with a ball; the other escapes and collects corks; Demo-to-Pepsi naming story; skills development."
+        },
+        {
+          "url": "https://www.thereporterethiopia.com/3680/",
+          "title": "The Reporter, “Traditional Outdoor Games In Decline” (2016)",
+          "supports": "First-hand recollection of playing Pepsi; two teams; ball chase; corks; Demo-to-Pepsi naming story; social and physical benefits."
+        },
+        {
+          "url": "https://online.flipbuilder.com/vqoc/ydji/files/basic-html/page57.html",
+          "title": "Dinq magazine / The Ethiopian Herald, December 2020, p. 57",
+          "supports": "Lists Demo-Pepsi among the most popular Ethiopian children's games."
+        }
+      ],
+      "evidenceStrength": "weak",
+      "digitalAdaptation": "Blocked for playable implementation. Show an evidence card with the documented premise, and list the missing field, ball use, tagging, cork layout, scoring and win condition. Do not use PepsiCo branding or imply sponsorship.",
+      "possibleDuplicateOf": null
+    },
+    {
+      "proposedId": "awo-ayidelem",
+      "name": "Awo Aydelem",
+      "altNames": [
+        "Awo Aydelem (Simon-says variant)"
+      ],
+      "regions": [
+        "Ethiopia (region not documented)"
+      ],
+      "languages": [
+        "Amharic (name)"
+      ],
+      "communities": [
+        "Children"
+      ],
+      "category": "verbal party game / response inhibition",
+      "summary": "Awo Aydelem is a traditional Ethiopian verbal game. A questioner asks questions intended to make the other players say “awo” (“yes”); the answerers try not to say yes, and the winner says “aydelem” (“no”). allaboutethio compares it to Simon Says. The number of answerers, turn order, consequence of saying yes, round structure, end condition and tie rule are not documented. NOT PLAYABLE.",
+      "sources": [
+        {
+          "url": "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html",
+          "title": "allaboutethio, “10 of the Best Ethiopian Traditional Sports and Games”",
+          "supports": "Many players; a questioner; questions intended to elicit “awo”; answerers try not to say yes; winner says “aydelem”; Simon Says comparison."
+        },
+        {
+          "url": "https://online.flipbuilder.com/vqoc/ydji/files/basic-html/page57.html",
+          "title": "Dinq magazine / The Ethiopian Herald, December 2020, p. 57",
+          "supports": "Lists Awo Aydelem among the most popular Ethiopian children's games; no rules."
+        }
+      ],
+      "evidenceStrength": "weak",
+      "digitalAdaptation": "Show an evidence card only. Do not add lives, timers, elimination, teams or scoring and call them traditional. If future rules are documented, a local pass-and-play voice game could use the questioner/answerer premise, but the question set and end condition must come from the source.",
+      "possibleDuplicateOf": null
+    },
+    {
+      "proposedId": "leba-ena-police",
+      "name": "Leba ena Police",
+      "altNames": [
+        "Leba Ena Police",
+        "Thief and Police",
+        "Cops-and-robbers variant"
+      ],
+      "regions": [
+        "Addis Ababa (school context)",
+        "Ethiopia (region not documented)"
+      ],
+      "languages": [
+        "Amharic"
+      ],
+      "communities": [
+        "Children",
+        "schoolchildren"
+      ],
+      "category": "role-play / chase game",
+      "summary": "Leba ena Police (“Thief and Police”) is a children's role-play game with a plot. The documented roles are thief, judge, police and plaintiff; The Reporter says the game is physically active enough to need running space. allaboutethio calls it a variant of “cops and robbers”. The role assignment, objectives, arrest/trial procedure, turn order, end condition and winner are not documented. NOT PLAYABLE.",
+      "sources": [
+        {
+          "url": "https://www.thereporterethiopia.com/3680/",
+          "title": "The Reporter, “Traditional Outdoor Games In Decline” (2016)",
+          "supports": "Popular in the past; game with a plot; roles of thief, judge, police and plaintiff; Addis Ababa school context; running/space needed."
+        },
+        {
+          "url": "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html",
+          "title": "allaboutethio, “10 of the Best Ethiopian Traditional Sports and Games”",
+          "supports": "Traditional variant of “cops and robbers”; name “Thief and Police”."
+        },
+        {
+          "url": "https://online.flipbuilder.com/vqoc/ydji/files/basic-html/page57.html",
+          "title": "Dinq magazine / The Ethiopian Herald, December 2020, p. 57",
+          "supports": "Lists Leba ena Police among the most popular Ethiopian children's games; no rules."
+        }
+      ],
+      "evidenceStrength": "weak",
+      "digitalAdaptation": "Show an evidence card only. Do not build a generic cops-and-robbers or legal-procedure game under this name. If future rules are documented, use the four documented roles and the source's objectives; do not add jails, weapons, trials or points without evidence.",
+      "possibleDuplicateOf": null
+    },
+    {
+      "proposedId": "suzi",
+      "name": "Suzi",
+      "altNames": [
+        "Suzi (rope game)"
+      ],
+      "regions": [
+        "Addis Ababa (reported)",
+        "Ethiopia (region not documented)"
+      ],
+      "languages": [
+        "Amharic (name)"
+      ],
+      "communities": [
+        "Children"
+      ],
+      "category": "rope game (specific genre uncertain)",
+      "summary": "Suzi is described as a traditional Ethiopian rope game. The Reporter lists it among outdoor games in decline in Addis Ababa and says one interviewee grew up playing it; allaboutethio gives a one-line description and Dinq lists the name. The sources do not say whether the rope is skipped, swung, tugged, used as an elastic, or used to mark a boundary, and give no players, setup, turns, scoring or winner. NOT PLAYABLE.",
+      "sources": [
+        {
+          "url": "https://www.thereporterethiopia.com/3680/",
+          "title": "The Reporter, “Traditional Outdoor Games In Decline” (2016)",
+          "supports": "Suzi as a rope game; listed among outdoor games in decline in CMC/Summit, Addis Ababa; an interviewee grew up playing it; general low-equipment, mixed-sex, open player-count note."
+        },
+        {
+          "url": "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html",
+          "title": "allaboutethio, “10 of the Best Ethiopian Traditional Sports and Games”",
+          "supports": "One-line description: “Suzi is a traditional Ethiopian rope playing game”."
+        },
+        {
+          "url": "https://online.flipbuilder.com/vqoc/ydji/files/basic-html/page57.html",
+          "title": "Dinq magazine / The Ethiopian Herald, December 2020, p. 57",
+          "supports": "Lists Suzi among the most popular Ethiopian children's games; no rules."
+        }
+      ],
+      "evidenceStrength": "weak",
+      "digitalAdaptation": "Show an evidence card only. Do not build a generic jump-rope, tug-of-war or elastic-rope game under the Suzi name. Ask the community which rope genre Suzi is before any playable adaptation.",
+      "possibleDuplicateOf": null
+    },
+    {
+      "proposedId": "teter",
+      "name": "Teter",
+      "altNames": [
+        "T'et'er",
+        "Teter (ceramic-tile game)"
+      ],
+      "regions": [
+        "Addis Ababa (Saris; National Theatre area)"
+      ],
+      "languages": [
+        "Amharic (name)"
+      ],
+      "communities": [
+        "Children"
+      ],
+      "category": "tile game (specific genre uncertain)",
+      "summary": "Teter is a traditional Ethiopian game played with small ceramic tiles. The Reporter records a childhood recollection of collecting tiles around the National Theatre area of Addis Ababa, sometimes secretly and in groups, to play t'et'er; allaboutethio and Dinq confirm the name and the tile equipment. No source describes what the players do with the tiles, the number of players, turns, scoring or winning condition. NOT PLAYABLE.",
+      "sources": [
+        {
+          "url": "https://www.thereporterethiopia.com/3680/",
+          "title": "The Reporter, “Traditional Outdoor Games In Decline” (2016)",
+          "supports": "Teter played with small ceramic tiles; Berhan Alemu collected tiles in the National Theatre area; children travelled in groups; tiles scavenged, sometimes secretly; game remembered from Saris, Addis Ababa."
+        },
+        {
+          "url": "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html",
+          "title": "allaboutethio, “10 of the Best Ethiopian Traditional Sports and Games”",
+          "supports": "One-line description: “T'et'er – Teter is a traditional game played using ceramic tiles”."
+        },
+        {
+          "url": "https://online.flipbuilder.com/vqoc/ydji/files/basic-html/page57.html",
+          "title": "Dinq magazine / The Ethiopian Herald, December 2020, p. 57",
+          "supports": "Lists Teter among the most popular Ethiopian children's games; no rules."
+        }
+      ],
+      "evidenceStrength": "weak",
+      "digitalAdaptation": "Show an evidence card only. Do not add dominoes, mahjong, tile-matching, skimming, hopscotch or marble rules. If future rules are documented, a small dexterity or collection game could use the ceramic-tile material, but the mechanic must come from the source.",
+      "possibleDuplicateOf": null
+    },
+    {
+      "proposedId": "arenguade",
+      "name": "Arenguade",
+      "altNames": [
+        "Arenguade (Green)",
+        "Green"
+      ],
+      "regions": [
+        "Addis Ababa (reported)",
+        "Ethiopia (region not documented)"
+      ],
+      "languages": [
+        "Amharic"
+      ],
+      "communities": [
+        "Children"
+      ],
+      "category": "singing game",
+      "summary": "Arenguade (glossed “Green”) is described as a traditional Ethiopian children's singing game. A fourth-grader in Summit, Addis Ababa, names it among the games she knows and sings; allaboutethio calls it a “song singing game” and Dinq lists it. No lyrics, melody, language, actions, players, turns, scoring or winning condition are documented. NOT PLAYABLE.",
+      "sources": [
+        {
+          "url": "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html",
+          "title": "allaboutethio, “10 of the Best Ethiopian Traditional Sports and Games”",
+          "supports": "One-line description: “Arenguade or Green is a traditional Ethiopian song singing game”."
+        },
+        {
+          "url": "https://www.thereporterethiopia.com/3680/",
+          "title": "The Reporter, “Traditional Outdoor Games In Decline” (2016)",
+          "supports": "A fourth-grader in Summit, Addis Ababa, knows Arenguade and sings it among “other singing games”; no rules."
+        },
+        {
+          "url": "https://online.flipbuilder.com/vqoc/ydji/files/basic-html/page57.html",
+          "title": "Dinq magazine / The Ethiopian Herald, December 2020, p. 57",
+          "supports": "Lists Arenguade among the most popular Ethiopian children's games; no rules."
+        }
+      ],
+      "evidenceStrength": "weak",
+      "digitalAdaptation": "Show an evidence card only. Do not invent lyrics, melody, dance steps, a timer or a score. If a future community source supplies the song and rules, a sing-along or call-and-response mini-game could be made with permission, attribution and cultural review.",
+      "possibleDuplicateOf": null
+    }
+  ],
+  "verificationUpdates": [
+    {
+      "proposedId": "shax",
+      "changes": [
+        {
+          "field": "summary",
+          "oldValue": "Shax is a Somali nine-men's-morris game played on three concentric squares connected by lines. Each player places nine pieces and then moves them to form mills of three, which normally allow an opponent piece to be removed. A recorded rule restricts captures during the placement phase, giving Shax a distinctive opening compared with other morris variants.",
+          "newValue": "Shax is a Somali morris game played on three concentric squares connected by lines. Each player places twelve pieces (all 24 points are filled), then moves them to form mills of three. Mills formed during placement do not allow an immediate capture; the first mill triggers a removal sequence at the transition to movement. A blocked player loses, and there is no flying phase.",
+          "reason": "Pass-1 wrongly used the nine-piece Nine Men's Morris count. Davies (1988), Wikipedia and Ways to Play confirm twelve pieces per player and 24 occupied points. The placement-capture, blocked-player and no-flying rules are also documented.",
+          "sources": [
+            "https://mogadishuimages.files.wordpress.com/2016/05/an-introduction-to-shax-a-somali-game2.pdf",
+            "https://en.wikipedia.org/wiki/Shax_(board_game)",
+            "https://games.porg.es/games/shax/"
+          ]
+        },
+        {
+          "field": "altNames",
+          "oldValue": [
+            "Somali shax",
+            "Somali nine men's morris"
+          ],
+          "newValue": [
+            "Somali shax",
+            "Somali morris (12 pieces per player)"
+          ],
+          "reason": "“Nine men's morris” is factually wrong for a 24-point, 12-piece game. “Somali morris” is a descriptive label; the parenthetical preserves the piece count.",
+          "sources": [
+            "https://mogadishuimages.files.wordpress.com/2016/05/an-introduction-to-shax-a-somali-game2.pdf",
+            "https://en.wikipedia.org/wiki/Nine_men%27s_morris"
+          ]
+        },
+        {
+          "field": "digitalAdaptation",
+          "oldValue": "Use a standard morris engine with a Shax preset: three concentric squares, nine pieces, and a toggle for the placement-phase mill rule. Because only one detailed source was located, the game must display a 'single-source rules' warning and invite community correction rather than silently normalising the rules.",
+          "newValue": "Use a standard morris engine with a Shax preset: three concentric squares, twelve pieces per player, no flying phase, a blocked-player loss, and a toggle for the documented placement-phase capture restriction. Default to Davies' transition sequence and offer the Ways to Play variant as a selectable alternative. Display a source panel rather than a 'single-source' warning.",
+          "reason": "The engine must use twelve pieces and the documented movement/transition rules. The pass-1 text still described nine pieces and a single-source warning after the evidence had been expanded.",
+          "sources": [
+            "https://mogadishuimages.files.wordpress.com/2016/05/an-introduction-to-shax-a-somali-game2.pdf",
+            "https://games.porg.es/games/shax/"
+          ]
+        },
+        {
+          "field": "evidenceStrength",
+          "oldValue": "moderate",
+          "newValue": "strong",
+          "reason": "Pass 2 added Davies' detailed primary account and an independent Ways to Play summary. Core board, piece count and movement rules are now strongly corroborated; the transition variant remains disputed and is recorded separately.",
+          "sources": [
+            "https://mogadishuimages.files.wordpress.com/2016/05/an-introduction-to-shax-a-somali-game2.pdf",
+            "https://games.porg.es/games/shax/"
+          ]
+        },
+        {
+          "field": "sources",
+          "oldValue": null,
+          "newValue": [
+            {
+              "url": "https://mogadishuimages.files.wordpress.com/2016/05/an-introduction-to-shax-a-somali-game2.pdf",
+              "title": "Rick Davies, An Introduction to Shax: A Somali Game (1988, reformatted 2013)",
+              "supports": "Twelve pieces per player; placement and movement; mills; delayed captures; transition sequence; blocked-player rule; no flying; regional names; social and literary context."
+            },
+            {
+              "url": "https://games.porg.es/games/shax/",
+              "title": "Ways to Play, “Shax” (updated 2025)",
+              "supports": "Independent rules summary; all 24 points full after placement; blocked-player phrase; consecutive-win scoring; history."
+            }
+          ],
+          "reason": "Pass 1 cited only Wikipedia. Pass 2 verified the rules against Davies' primary account and an independent summary.",
+          "sources": [
+            "https://mogadishuimages.files.wordpress.com/2016/05/an-introduction-to-shax-a-somali-game2.pdf",
+            "https://games.porg.es/games/shax/"
+          ]
+        }
+      ]
+    },
+    {
+      "proposedId": "sagno-maksegno",
+      "changes": [
+        {
+          "field": "name",
+          "oldValue": "Sagno Maksegno (ሳኞ ማክሰኞ)",
+          "newValue": "Sagno Maksegno (ሰኞ ማክሰኞ)",
+          "reason": "ሰኞ is the Amharic word for Monday; ሳኞ is a misspelling. The name is a compound of Monday and Tuesday.",
+          "sources": [
+            "https://www.ejwue.de/wp-content/uploads/2023/09/Aethiopische_Spiele.pdf",
+            "http://ethioorigins.blogspot.com/2012/12/ethiopian-childrens-games-time-to-time.html"
+          ]
+        },
+        {
+          "field": "summary",
+          "oldValue": "Sagno Maksegno is a hopscotch game whose board is a row of seven squares named after the days of the week. A player throws a stone into a square, hops the grid skipping that square, turns at the end and collects the stone on the way back; Thursday and Sunday are split so they are landed on with both feet. Successful runs let a player 'buy' a square, and the game ends when no further squares can be won.",
+          "newValue": "Sagno Maksegno is a hopscotch game played in Amharic-speaking areas and Ethiopian school playgrounds. Two documented profiles exist. In the seven-day profile (EJW), the board is a row of seven day-named squares, Thursday and Sunday are split for two-foot landings, the stone is thrown from Monday through Sunday, and there is no buying and no fixed end. In the house-buying profile (ORIGINS/allaboutethio), a successful run lets a player claim and mark a home, and the game ends when all homes are owned or no jump is possible. The profiles must not be blended.",
+          "reason": "Pass 1 presented the house-buying rule and the fixed end as universal. The EJW activity sheet documents a seven-day board with no buying and no fixed end. The pass-2 dossier treats them as separate profiles.",
+          "sources": [
+            "https://www.ejwue.de/wp-content/uploads/2023/09/Aethiopische_Spiele.pdf",
+            "http://ethioorigins.blogspot.com/2012/12/ethiopian-childrens-games-time-to-time.html",
+            "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html"
+          ]
+        },
+        {
+          "field": "digitalAdaptation",
+          "oldValue": "A 2D side-view hopscotch with timing-based hops and a throw-accuracy step can reproduce the physical challenge. Support both documented board layouts (the generic 'parts' grid and the seven-day board), let players claim squares, and treat 'no fixed end' as an endless party mode with an optional timed winner.",
+          "newValue": "Build two explicitly selectable profiles. The seven-day profile uses the EJW board and sequence, with no buying and an optional timed session; the house-buying profile uses the ORIGINS/allaboutethio grid, ownership marks, and a fixed end. Do not present a 'generic parts grid' that is not in the sources. A 2D side-view hopscotch with a throw-accuracy step and timing-based hops can reproduce the physical challenge.",
+          "reason": "The pass-1 text referred to a 'generic parts grid' that is not documented and implied that buying was part of both profiles. The sources support two distinct profiles.",
+          "sources": [
+            "https://www.ejwue.de/wp-content/uploads/2023/09/Aethiopische_Spiele.pdf",
+            "http://ethioorigins.blogspot.com/2012/12/ethiopian-childrens-games-time-to-time.html",
+            "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html"
+          ]
+        },
+        {
+          "field": "sources",
+          "oldValue": null,
+          "newValue": [
+            {
+              "url": "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html",
+              "title": "allaboutethio, “10 of the Best Ethiopian Traditional Sports and Games”",
+              "supports": "House-buying hopscotch variant with 40 cm homes, ownership marks, both-feet split squares and a fixed end."
+            }
+          ],
+          "reason": "The revised summary cites allaboutethio as well as ORIGINS for the house-buying profile; the pass-1 catalogue listed only ORIGINS and EJW.",
+          "sources": [
+            "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html"
+          ]
+        }
+      ]
+    },
+    {
+      "proposedId": "tigel",
+      "changes": [
+        {
+          "field": "summary",
+          "oldValue": "Tigel is the Amharic term for traditional Ethiopian wrestling, described in the Encyclopaedia Aethiopica as existing in many local variants alongside gugs. It is a festive and competitive contest rather than a single codified sport. No authoritative description of grips, falls, rounds or scoring was located in this pass.",
+          "newValue": "Tigel is the Amharic term for traditional Ethiopian wrestling, described in the Encyclopaedia Aethiopica as existing in many local variants alongside gugs. A detailed first-hand account of a January 2012 traditional-sports festival in Addis Ababa documents a specific competition ruleset: shoulder-to-shoulder contact, upper-body-only attacks, leg trips, 1 point for a buttock/side fall and 2 for a back fall, no pins, 3×3-minute rounds, five fouls = disqualification, and a towel can end a bout. This is one regional/tournament variant, not a single national code.",
+          "reason": "Pass 1 said no authoritative description of grips, falls, rounds or scoring had been located. Pass 2 located a detailed participant account with all of those elements.",
+          "sources": [
+            "https://web.archive.org/web/20121221203742/http://wrestlingroots.org/shaking-hands-mark-wrestles-tigel-in-ethiopia/",
+            "https://en.sewasew.com/p/games-(ጨዋታዎች)"
+          ]
+        },
+        {
+          "field": "evidenceStrength",
+          "oldValue": "weak",
+          "newValue": "moderate",
+          "reason": "The existence and genre are corroborated, and a detailed first-hand account supplies grips, targets, scoring, rounds and fouls. The rules remain single-source and the reported 2008 manual was not read.",
+          "sources": [
+            "https://web.archive.org/web/20121221203742/http://wrestlingroots.org/shaking-hands-mark-wrestles-tigel-in-ethiopia/"
+          ]
+        },
+        {
+          "field": "digitalAdaptation",
+          "oldValue": "Do not implement yet. A future adaptation would need a documented regional ruleset; a generic sumo-style grappling game would misrepresent the tradition. If pursued, model it as a timing and balance contest with a named regional ruleset and a cultural reviewer.",
+          "newValue": "Implement the documented Addis Ababa festival variant as a timing-and-balance grappling game: shoulder contact, upper-body attacks, leg trips, 1/2-point falls, 3×3-minute rounds, fouls and a towel. Label it as one regional/tournament ruleset, not a national code. Do not add sumo-style pushes, strikes or a generic grappling system. A cultural reviewer and a source panel are required.",
+          "reason": "The game is now playable at the documented festival-variant level. The pass-1 'do not implement yet' instruction is obsolete.",
+          "sources": [
+            "https://web.archive.org/web/20121221203742/http://wrestlingroots.org/shaking-hands-mark-wrestles-tigel-in-ethiopia/"
+          ]
+        },
+        {
+          "field": "sources",
+          "oldValue": null,
+          "newValue": [
+            {
+              "url": "https://web.archive.org/web/20121221203742/http://wrestlingroots.org/shaking-hands-mark-wrestles-tigel-in-ethiopia/",
+              "title": "Wrestling Roots, “Shaking Hands: Mark Wrestles Tigel in Ethiopia” (3 Jan 2012)",
+              "supports": "First-hand rules: shoulder contact; bear-hug grip; upper-body attacks; leg trips; 1/2-point falls; no pins; 3×3-minute rounds; fourth round and draw by lots; fouls; five fouls = disqualification; towel; weight classes; women's competition."
+            }
+          ],
+          "reason": "Pass 1 relied on the Encyclopaedia Aethiopica alone. The participant account is the source of the playable rules.",
+          "sources": [
+            "https://web.archive.org/web/20121221203742/http://wrestlingroots.org/shaking-hands-mark-wrestles-tigel-in-ethiopia/"
+          ]
+        }
+      ]
+    },
+    {
+      "proposedId": "qarsa",
+      "changes": [
+        {
+          "field": "summary",
+          "oldValue": "Qarsa is the Oromo stick-and-ball game closely related to Amharic genna. Young men use wooden sticks to drive a ball across open ground, often in village or ward rivalries, and Oromo-language reporting on qillee describes a rough game in which injuries are not compensated. Names vary locally (qarsa, qillee, kollee), and the relationship between these names is not fully documented.",
+          "newValue": "Qarsa is a name recorded by allaboutethio as an alternate name for genna, the Ethiopian Christmas stick-and-ball game. BBC Afaan Oromoo separately documents a related Oromo game called qillee in Kuyyu district, Oromia: two teams, wooden sticks (ulee qillee), a wooden ball (burii), goals counted, no compensation for injury, and a prohibition on deliberately striking an opponent. The identity qarsa = qillee is plausible but unproven; the catalogue keeps qarsa as the entry ID and documents the qillee ruleset as the best-evidenced account.",
+          "reason": "Pass 1 asserted that qarsa, qillee and kollee were one Oromo game. The re-read sources do not establish that: allaboutethio equates qarsa with genna, while the BBC documents qillee in Kuyyu. The names must be kept distinct until proven otherwise.",
+          "sources": [
+            "https://www.bbc.com/afaanoromoo/oduu-46786650",
+            "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html"
+          ]
+        },
+        {
+          "field": "altNames",
+          "oldValue": [
+            "Qillee",
+            "Kollee",
+            "Kolle",
+            "Oromo hockey"
+          ],
+          "newValue": [
+            "Qillee",
+            "Oromo hockey"
+          ],
+          "reason": "“Kollee” and “Kolle” were not confirmed by any source re-read in pass 2. They should not be displayed as established names.",
+          "sources": [
+            "https://www.bbc.com/afaanoromoo/oduu-46786650",
+            "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html"
+          ]
+        },
+        {
+          "field": "digitalAdaptation",
+          "oldValue": "Reuse the genna field-game engine but keep qarsa as a separate entry with Afaan Oromoo terminology and its own source notes. The traditional profile should model a rough, largely uncodified game; any foul, card or offside system belongs only to a clearly labelled modern adaptation.",
+          "newValue": "Keep qarsa/qillee as a separate entry from genna, with Afaan Oromoo terminology (ulee qillee, burii) and an explicit note that the names are not proven synonyms. Build the documented qillee profile: two teams, wooden sticks and ball, goals counted, no deliberate striking, and no injury compensation. Any foul, card or offside system belongs only to a clearly labelled modern adaptation. A qarsa/genna profile may be offered only as a separate preset sourced to allaboutethio.",
+          "reason": "The pass-1 adaptation assumed the names were synonyms and that the game could reuse the genna engine directly. The identity is unproven, and the BBC qillee account has its own terminology and rules.",
+          "sources": [
+            "https://www.bbc.com/afaanoromoo/oduu-46786650",
+            "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html"
+          ]
+        }
+      ]
+    },
+    {
+      "proposedId": "kebeto",
+      "changes": [
+        {
+          "field": "summary",
+          "oldValue": "Kebeto, also called Mehareben Yayachiw, is a children's circle game described as a close Ethiopian variant of duck-duck-goose. Five or more children sit in a circle while one player secretly drops a belt or handkerchief behind someone; if the target notices, they chase the passer around the circle, and the passer is safe only on reaching the vacant spot.",
+          "newValue": "Kebeto, also called Mehareben Yayachiw, is a children's circle game described as a close Ethiopian variant of duck-duck-goose. Four or more children sit in a circle (Dinq says five or more) while one player secretly drops a belt or handkerchief behind someone; if the target notices, they chase the passer around the circle, and the passer is safe only on reaching the vacant spot.",
+          "reason": "allaboutethio gives four or more players; Dinq gives five or more. The pass-1 summary presented the five-player figure as settled.",
+          "sources": [
+            "https://online.flipbuilder.com/vqoc/ydji/files/basic-html/page59.html",
+            "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html"
+          ]
+        },
+        {
+          "field": "sources",
+          "oldValue": null,
+          "newValue": [
+            {
+              "url": "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html",
+              "title": "allaboutethio, “10 of the Best Ethiopian Traditional Sports and Games”",
+              "supports": "Kebeto with at least four players, a circle, a belt/handkerchief, secret placement, chase and safe return to the open spot."
+            }
+          ],
+          "reason": "The revised summary cites allaboutethio for the four-player minimum; the pass-1 catalogue listed only Dinq pages.",
+          "sources": [
+            "https://allaboutethio.com/10-best-ethiopian-traditional-sports-games.html"
+          ]
+        }
+      ]
+    },
+    {
+      "proposedId": "korbo",
+      "changes": [
+        {
+          "field": "evidenceStrength",
+          "oldValue": "moderate",
+          "newValue": "weak",
+          "reason": "The only substantive source is a short EAE entry based on a personal communication. Pass 2 downgraded the entry and marked it NOT PLAYABLE.",
+          "sources": [
+            "https://en.sewasew.com/p/games-(ጨዋታዎች)"
+          ]
+        },
+        {
+          "field": "altNames",
+          "oldValue": [
+            "Korboo"
+          ],
+          "newValue": [],
+          "reason": "“Korboo” was a pass-1 spelling variant that was not found in the source re-read in pass 2.",
+          "sources": [
+            "https://en.sewasew.com/p/games-(ጨዋታዎች)"
+          ]
+        },
+        {
+          "field": "summary",
+          "oldValue": "Korbo is an Oromo boys' target game named after a circle drawn on the ground. Each boy has a sharpened stick; a 'master' stands on higher ground and gives the order to throw from a fixed distance, and boys who miss the circle must carry the winners. The best thrower becomes master for the next round.",
+          "newValue": "Korbo is an Oromo boys' target game described in one Encyclopaedia Aethiopica entry based on a personal communication. A circle is drawn on the ground; boys throw sharpened sticks from a distance set by a “master” on higher ground; boys who miss must carry the winners, and the best thrower becomes master for the next round. The entry does not give the circle size, throwing distance, number of throws, team structure, or a full scoring and winning system. NOT PLAYABLE as a complete traditional ruleset.",
+          "reason": "Pass 1 presented the sketch as a complete game. The dossier records that the source is a short entry with major gaps.",
+          "sources": [
+            "https://en.sewasew.com/p/games-(ጨዋታዎች)"
+          ]
+        },
+        {
+          "field": "digitalAdaptation",
+          "oldValue": "A physics-based throwing game is appropriate, but the 'carry the winners' consequence should be represented as a scoring or forfeit mechanic, not as simulated physical humiliation. Provide aim-and-power controls, a fixed throwing line and a round ladder that promotes the best thrower to master.",
+          "newValue": "Show an evidence card only. A target-throwing prototype would have to invent the target size, distance, number of throws, round structure and definition of “best”, and those inventions would dominate the experience. The carrying consequence must not be simulated as physical humiliation. If a future source supplies the missing rules, a safe wooden-stick aim-and-power game with a master role could be considered.",
+          "reason": "The pass-1 adaptation assumed the game was ready to implement. The dossier marks it blocked for lack of a complete ruleset.",
+          "sources": [
+            "https://en.sewasew.com/p/games-(ጨዋታዎች)"
+          ]
+        }
+      ]
+    }
+  ]
+}

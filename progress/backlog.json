@@ -1,0 +1,547 @@
+{
+  "researchComplete": true,
+  "researchScope": "Traditional games played in Ethiopia across regions, languages and communities. Two passes: broad discovery, then gap-filling, dossier completion, verification and deduplication.",
+  "researchPasses": [
+    {
+      "pass": 1,
+      "scope": "Broad discovery across Ethiopian regions, languages and game categories",
+      "status": "completed-in-pass-2",
+      "artifacts": [
+        "research/_catalog-pass1.json"
+      ],
+      "candidateCount": 19,
+      "notes": "Session was interrupted by a server restart after the catalog and 8 dossiers were written. Pass 2 completed the missing dossiers and corrected the candidate count (19, not 20)."
+    },
+    {
+      "pass": 2,
+      "scope": "Dossier completion, regional/category gap-filling, verification, deduplication and scope-exhaustion assessment",
+      "status": "completed",
+      "artifacts": [
+        "research/_catalog-pass2.json",
+        "research/_research-summary.md"
+      ],
+      "newCandidateCount": 9,
+      "totalCandidateCount": 28,
+      "notes": "Researcher declares the accessible-source discovery scope exhausted. Remaining gaps require field research, offline archives, the original Pankhurst articles, the 2008 Tigel manual, or community review."
+    }
+  ],
+  "researchSummary": "28 deduplicated entries: 14 playable, 4 partial (blocked for material evidence gaps), 10 blocked/non-game. Every entry has a dossier with sources, documented rules, adaptation notes, acceptance criteria and unverified information. See research/_research-summary.md.",
+  "foundation": {
+    "status": "done",
+    "notes": [
+      "React + TypeScript + Vite shared architecture, typed game registry, responsive research archive, accessible components and Vitest/Playwright infrastructure completed by developer.",
+      "Verified developer execution on 2026-12-14: lint and typecheck passed; 15 unit tests, 12 integration tests and 5 Chromium end-to-end tests passed; production build succeeded (89 modules)."
+    ]
+  },
+  "games": [
+    {
+      "id": "gebeta",
+      "name": "Gebeta (ገበጣ)",
+      "status": "done",
+      "playable": true,
+      "evidence": "strong",
+      "category": "mancala / count-and-sow",
+      "region": "Ethiopian highlands: Amhara, Tigray, Oromia, Addis Ababa",
+      "researchDoc": "research/gebeta.md",
+      "acceptanceCriteria": "research/gebeta.md §10",
+      "attempts": 1,
+      "qaReport": "reports/gebeta-qa.md",
+      "blockedReason": null,
+      "notes": [
+        "Two distinct profiles required: modern capture-fours and Pankhurst weg/hole-capture. Do not blend them.",
+        "Info panel must link the stated rules to sources.",
+        "QA cycle 2 PASS on 2026-12-14: 149/149 tests (96 unit, 36 integration, 17 Chromium E2E); lint, typecheck and production build passed; all three cycle-1 defects closed."
+      ]
+    },
+    {
+      "id": "senterej",
+      "name": "Senterej (ሰንጠረዥ)",
+      "status": "implementing",
+      "playable": true,
+      "evidence": "strong",
+      "category": "chess variant",
+      "region": "Historic Ethiopian highlands (Amhara, Tigray, Shewa courts)",
+      "researchDoc": "research/senterej.md",
+      "acceptanceCriteria": "research/senterej.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": null,
+      "notes": [
+        "Werera opening: both sides move until first capture, then alternating turns.",
+        "No castling, no en passant, promotion to fers only, bare-king draw, seven-move draw rule.",
+        "Must label rules as a historical reconstruction and cite sources."
+      ]
+    },
+    {
+      "id": "genna",
+      "name": "Genna (ገና)",
+      "status": "pending",
+      "playable": true,
+      "evidence": "strong",
+      "category": "field ball / folk hockey",
+      "region": "Amhara, Shewa, Ethiopian highlands (Christmas season)",
+      "researchDoc": "research/genna.md",
+      "acceptanceCriteria": "research/genna.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": null,
+      "notes": [
+        "Traditional profile and separate modern exhibition profile (90x45 m, 60 min, overtime, penalties).",
+        "No offside or card system presented as traditional.",
+        "Mobile portrait controls must remain reachable."
+      ]
+    },
+    {
+      "id": "lamlameta",
+      "name": "Lamlameta",
+      "status": "pending",
+      "playable": true,
+      "evidence": "moderate",
+      "category": "mancala / count-and-sow",
+      "region": "Konso (Olanta area), South Ethiopia",
+      "researchDoc": "research/lamlameta.md",
+      "acceptanceCriteria": "research/lamlameta.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": null,
+      "notes": [
+        "2x12 board, two seeds per pit, skip-two rule, capture of every two-seed pit from own empty pit.",
+        "Cite Pankhurst 1971 and identify the game as Konso."
+      ]
+    },
+    {
+      "id": "tapata",
+      "name": "Tapata",
+      "status": "pending",
+      "playable": true,
+      "evidence": "moderate",
+      "category": "mancala / count-and-sow",
+      "region": "Konso, South Ethiopia",
+      "researchDoc": "research/tapata.md",
+      "acceptanceCriteria": "research/tapata.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": null,
+      "notes": [
+        "2x12 alternating empty/three opening, final-counter redirection, continuation and opposite capture.",
+        "Five consecutive wins take the match. Label disputed move-legality restriction."
+      ]
+    },
+    {
+      "id": "leyla",
+      "name": "Leyla / Wegi",
+      "status": "pending",
+      "playable": true,
+      "evidence": "moderate",
+      "category": "mancala / count-and-sow",
+      "region": "Somali Region near Jigjiga",
+      "researchDoc": "research/leyla.md",
+      "acceptanceCriteria": "research/leyla.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": null,
+      "notes": [
+        "2x6, four counters per hole, clockwise sowing, four-counter hole capture, captured-hole economy.",
+        "Refill rules (2-extra loan, 1-extra surrender, surplus retention) must be explained."
+      ]
+    },
+    {
+      "id": "dabuda",
+      "name": "Dabuda",
+      "status": "pending",
+      "playable": true,
+      "evidence": "moderate",
+      "category": "mancala / count-and-sow",
+      "region": "Afar Region (Asaita); recorded in Djibouti",
+      "researchDoc": "research/dabuda.md",
+      "acceptanceCriteria": "research/dabuda.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": null,
+      "notes": [
+        "2x10, four counters per hole, Afar and Damohoita opening presets, opposite capture.",
+        "Name the recorded localities; do not imply one pan-Afar code."
+      ]
+    },
+    {
+      "id": "shax",
+      "name": "Shax",
+      "status": "pending",
+      "playable": true,
+      "evidence": "strong",
+      "category": "morris / alignment strategy",
+      "region": "Somali Region, Somalia, Djibouti, diaspora",
+      "researchDoc": "research/shax.md",
+      "acceptanceCriteria": "research/shax.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": null,
+      "notes": [
+        "12 pieces per player, all 24 points filled; placement-phase mills do not capture immediately.",
+        "Default Davies transition; optional Ways to Play transition labelled as a variant.",
+        "Blocked player forces a freeing move from opponent; no flying; loss at two pieces."
+      ]
+    },
+    {
+      "id": "latho",
+      "name": "Latho",
+      "status": "pending",
+      "playable": true,
+      "evidence": "moderate",
+      "category": "solitaire / memory",
+      "region": "Dorzé country, Gamo Zone, South Ethiopia",
+      "researchDoc": "research/latho.md",
+      "acceptanceCriteria": "research/latho.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": null,
+      "notes": [
+        "Hidden board memory game with dealer, documented 2/3/1/3/2/4 layout, declaration vocabulary and removal on correct call.",
+        "Practice mode is a labelled modern learning aid; single-source Pankhurst summary disclaimer."
+      ]
+    },
+    {
+      "id": "akukulu",
+      "name": "Akukulu",
+      "status": "pending",
+      "playable": true,
+      "evidence": "moderate",
+      "category": "hide-and-seek",
+      "region": "Amharic-speaking areas",
+      "researchDoc": "research/akukulu.md",
+      "acceptanceCriteria": "research/akukulu.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": null,
+      "notes": [
+        "Wall-as-home, coocoolu/alnegam/nega call-and-response, safe touch, naming and prisoner mechanics.",
+        "Reconstructed digital play must preserve call-and-response and safe-touch rules."
+      ]
+    },
+    {
+      "id": "sagno-maksegno",
+      "name": "Sagno Maksegno (ሰኞ ማክሰኞ)",
+      "status": "pending",
+      "playable": true,
+      "evidence": "moderate",
+      "category": "hopscotch",
+      "region": "Amharic-speaking areas; Ethiopian school playgrounds",
+      "researchDoc": "research/sagno-maksegno.md",
+      "acceptanceCriteria": "research/sagno-maksegno.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": null,
+      "notes": [
+        "Two separate profiles: EJW seven-day board with no buying/fixed end, and ORIGINS/allaboutethio house-buying grid.",
+        "Thursday and Sunday split for two-foot landings; turn ends on wrong foot, missed skip or wrong throw."
+      ]
+    },
+    {
+      "id": "kelebosh",
+      "name": "Kelebosh",
+      "status": "pending",
+      "playable": true,
+      "evidence": "moderate",
+      "category": "jackstones / dexterity",
+      "region": "Amharic-speaking areas",
+      "researchDoc": "research/kelebosh.md",
+      "acceptanceCriteria": "research/kelebosh.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": null,
+      "notes": [
+        "Five-stone sequence: toss, singles, pairs, back-of-hand catch. Drop or missed catch ends turn.",
+        "Seven-stone variant must be shown as undocumented, not invented."
+      ]
+    },
+    {
+      "id": "tigel",
+      "name": "Tigel (ትግል)",
+      "status": "pending",
+      "playable": true,
+      "evidence": "moderate",
+      "category": "wrestling",
+      "region": "Amhara; Addis Ababa festival variant",
+      "researchDoc": "research/tigel.md",
+      "acceptanceCriteria": "research/tigel.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": null,
+      "notes": [
+        "Addis Ababa 2012 festival ruleset: shoulder contact, upper-body attacks, leg trips, 1/2-point falls, 3x3-minute rounds, five fouls = DQ, towel.",
+        "Label as one tournament variant, not a national code. No pin, strikes or sumo-style pushes."
+      ]
+    },
+    {
+      "id": "anywoli",
+      "name": "Anywoli",
+      "status": "pending",
+      "playable": true,
+      "evidence": "moderate",
+      "category": "mancala / count-and-sow",
+      "region": "Gambela (Anuak); Ethiopia-South Sudan border",
+      "researchDoc": "research/anywoli.md",
+      "acceptanceCriteria": "research/anywoli.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": null,
+      "notes": [
+        "2x12 with 96 seeds, counterclockwise relay sowing, exact-four capture, eight-seed endgame.",
+        "Capture timing is a declared reconstruction; both timing modes selectable and labelled.",
+        "Never substitute Ba-awa rules."
+      ]
+    },
+    {
+      "id": "gugs",
+      "name": "Gugs",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "strong for cultural context; partial for playability",
+      "category": "equestrian / mock cavalry",
+      "region": "Awi Zone (Amhara), Gojjam, Oromia, Addis Ababa",
+      "researchDoc": "research/gugs.md",
+      "acceptanceCriteria": "research/gugs.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "No codified competition rules for grips, falls, scoring, rounds or team structure. A digital game would require inventing a ruleset; rich cultural documentation alone is not sufficient for an authentic playable reconstruction.",
+      "notes": [
+        "Do not implement a generic horseback action game under this name.",
+        "Revisit only with a named regional ruleset and community review."
+      ]
+    },
+    {
+      "id": "qarsa",
+      "name": "Qarsa / Qillee",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "moderate for qillee; weak for qarsa identity",
+      "category": "field ball / folk hockey",
+      "region": "Oromia (qillee recorded in Kuyyu district)",
+      "researchDoc": "research/qarsa.md",
+      "acceptanceCriteria": "research/qarsa.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "Material identity gap: qarsa is recorded as a genna alternate name, while qillee is separately documented. The two names are not proven synonyms, and the qillee account is journalism without a complete codified ruleset.",
+      "notes": [
+        "Do not implement qarsa as a relabelled genna clone.",
+        "Revisit with community confirmation of naming and a fuller rules account."
+      ]
+    },
+    {
+      "id": "kebeto",
+      "name": "Kebeto / Mehareben Yayachiw",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "moderate",
+      "category": "circle chase game",
+      "region": "Amharic-speaking areas",
+      "researchDoc": "research/kebeto.md",
+      "acceptanceCriteria": "research/kebeto.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "The circle/chase loop is documented, but sources do not document how the game ends or how a winner is determined. Adding an invented end condition would misrepresent the tradition.",
+      "notes": [
+        "Player-count conflict recorded: 4+ (allaboutethio) vs 5+ (Dinq).",
+        "Revisit with a community source for the ending rule."
+      ]
+    },
+    {
+      "id": "marbles-ethiopia",
+      "name": "Ethiopian circle marble game",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "weak (single local source)",
+      "category": "marbles",
+      "region": "Debre Zeit / Bishoftu; Ethiopian towns",
+      "researchDoc": "research/marbles-ethiopia.md",
+      "acceptanceCriteria": "research/marbles-ethiopia.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "Only one local promotional source documents the circle knock-out loop; the Keste/arrow variant is named but undescribed, and the game's local name is unrecorded. Insufficient independent evidence for a main-catalog playable game.",
+      "notes": [
+        "Do not merge with Gheero; different source and rules.",
+        "Could be revisited as a labelled single-source prototype if community review is available."
+      ]
+    },
+    {
+      "id": "korbo",
+      "name": "Korbo",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "weak",
+      "category": "target throwing",
+      "region": "Oromia",
+      "researchDoc": "research/korbo.md",
+      "acceptanceCriteria": "research/korbo.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "One short Encyclopaedia Aethiopica summary based on a personal communication. Circle size, throwing distance, number of throws, team structure, scoring and winning conditions are undocumented.",
+      "notes": [
+        "Do not simulate the carrying penalty as physical humiliation.",
+        "Evidence card only."
+      ]
+    },
+    {
+      "id": "awers",
+      "name": "Awérs",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "weak",
+      "category": "dance play / courtship custom",
+      "region": "Tigray",
+      "researchDoc": "research/awers.md",
+      "acceptanceCriteria": "research/awers.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "A dance/courtship custom rather than a competitive game, documented by a single EAE summary attributed to Griaule 1935. No competitive rules, scoring or winning condition.",
+      "notes": [
+        "Evidence card only; not a playable game."
+      ]
+    },
+    {
+      "id": "donga",
+      "name": "Donga / Saginé",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "moderate for bout rules; weak for contest structure",
+      "category": "stick fighting / ceremonial duelling",
+      "region": "South Omo (Mursi, Suri)",
+      "researchDoc": "research/donga.md",
+      "acceptanceCriteria": "research/donga.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "Team scoring and overall contest structure are undocumented, and the ritual violence (including head strikes) makes a game reconstruction ethically unsafe without Mursi/Suri community leadership and review.",
+      "notes": [
+        "No combat game implementation under this name.",
+        "Future treatment would require cultural-protocol review."
+      ]
+    },
+    {
+      "id": "gheero",
+      "name": "Gheero",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "weak",
+      "category": "marbles",
+      "region": "Harar",
+      "researchDoc": "research/gheero.md",
+      "acceptanceCriteria": "research/gheero.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "Only one sponsored promotional article describes the game as a metaphor; no players, setup, shooting rules, scoring or winning condition are documented.",
+      "notes": [
+        "Do not build a generic marble game under this name.",
+        "Invite Harari community rules with attribution."
+      ]
+    },
+    {
+      "id": "demo-pepsi",
+      "name": "Demo / Pepsi",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "weak",
+      "category": "team chase / collection",
+      "region": "Addis Ababa; urban Ethiopia",
+      "researchDoc": "research/demo-pepsi.md",
+      "acceptanceCriteria": "research/demo-pepsi.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "The premise is documented, but field, ball use, tagging, cork layout, scoring, match length and winning condition are missing.",
+      "notes": [
+        "No PepsiCo branding or implied sponsorship.",
+        "Evidence card only."
+      ]
+    },
+    {
+      "id": "awo-ayidelem",
+      "name": "Awo Aydelem",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "weak",
+      "category": "verbal party game",
+      "region": "Ethiopia (region not documented)",
+      "researchDoc": "research/awo-ayidelem.md",
+      "acceptanceCriteria": "research/awo-ayidelem.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "The premise is documented, but number of answerers, turn order, consequence of saying yes, round structure, end condition and tie rule are missing.",
+      "notes": [
+        "Do not add invented lives, timers, elimination, teams or scoring.",
+        "Evidence card only."
+      ]
+    },
+    {
+      "id": "leba-ena-police",
+      "name": "Leba ena Police",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "weak",
+      "category": "role-play / chase",
+      "region": "Addis Ababa school context",
+      "researchDoc": "research/leba-ena-police.md",
+      "acceptanceCriteria": "research/leba-ena-police.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "Roles (thief, judge, police, plaintiff) and a running premise are documented, but objectives, arrest/trial procedure, turn order, end condition and winner are missing.",
+      "notes": [
+        "Do not build a generic cops-and-robbers game under this name.",
+        "Evidence card only."
+      ]
+    },
+    {
+      "id": "suzi",
+      "name": "Suzi",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "weak",
+      "category": "rope game (genre uncertain)",
+      "region": "Addis Ababa (reported); Ethiopia",
+      "researchDoc": "research/suzi.md",
+      "acceptanceCriteria": "research/suzi.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "Described only as a rope game. Sources do not say whether the rope is skipped, swung, tugged, used as an elastic or used as a boundary, and give no setup, turns, scoring or winner.",
+      "notes": [
+        "Do not substitute generic jump-rope or tug-of-war.",
+        "Evidence card only."
+      ]
+    },
+    {
+      "id": "teter",
+      "name": "Teter",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "weak",
+      "category": "tile game (genre uncertain)",
+      "region": "Addis Ababa (Saris; National Theatre area)",
+      "researchDoc": "research/teter.md",
+      "acceptanceCriteria": "research/teter.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "Only the material (small ceramic tiles) and childhood collection context are documented. No player count, mechanic, turns, scoring or winning condition.",
+      "notes": [
+        "Do not add dominoes, mahjong, tile-matching or marble rules.",
+        "Evidence card only."
+      ]
+    },
+    {
+      "id": "arenguade",
+      "name": "Arenguade",
+      "status": "blocked",
+      "playable": false,
+      "evidence": "very weak",
+      "category": "singing game",
+      "region": "Addis Ababa (reported); Ethiopia",
+      "researchDoc": "research/arenguade.md",
+      "acceptanceCriteria": "research/arenguade.md §10",
+      "attempts": 0,
+      "qaReport": null,
+      "blockedReason": "Described only as a children's singing game. No lyrics, melody, actions, players, turns, scoring or winning condition are documented.",
+      "notes": [
+        "Do not invent lyrics, melody or dance steps.",
+        "Evidence card only."
+      ]
+    }
+  ],
+  "lastUpdated": "2026-12-14"
+}

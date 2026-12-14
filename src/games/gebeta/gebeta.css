@@ -1,0 +1,432 @@
+@layer games {
+  .gebeta-game {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    gap: 1rem;
+    color: var(--ink);
+  }
+
+  .gebeta-game h2,
+  .gebeta-game h3,
+  .gebeta-game h4 {
+    margin-bottom: 0.45rem;
+  }
+
+  .gebeta-setup {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .gebeta-section-heading p:not(.eyebrow),
+  .gebeta-play-header p:not(.eyebrow) {
+    color: var(--ink-soft);
+  }
+
+  .gebeta-profile-picker {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .gebeta-profile-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+    cursor: pointer;
+  }
+
+  .gebeta-profile-card[data-selected="true"] {
+    border-color: var(--forest);
+    background: var(--forest-light);
+  }
+
+  .gebeta-profile-card input {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    margin-top: 0.2rem;
+    accent-color: var(--forest);
+  }
+
+  .gebeta-profile-card > span {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .gebeta-profile-card strong {
+    color: var(--forest-deep);
+  }
+
+  .gebeta-profile-card span span {
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  .gebeta-start-row,
+  .gebeta-play-header,
+  .gebeta-board-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .gebeta-play-header {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .gebeta-play-header h2 {
+    font-size: clamp(1.45rem, 4vw, 2rem);
+  }
+
+  .gebeta-feedback {
+    flex-basis: 100%;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+  }
+
+  .gebeta-board-wrap {
+    min-width: 0;
+    padding: clamp(0.65rem, 2.5vw, 1.25rem);
+    border: 1px solid #866334;
+    border-radius: var(--radius-lg);
+    background:
+      linear-gradient(115deg, rgb(255 255 255 / 8%), transparent 45%),
+      #a77b43;
+    box-shadow: inset 0 0 0 4px rgb(70 43 18 / 10%), var(--shadow-md);
+  }
+
+  .gebeta-board-heading {
+    margin-bottom: 0.75rem;
+    color: #fffaf0;
+  }
+
+  .gebeta-board-heading h3 {
+    margin: 0;
+    color: inherit;
+    font-family: inherit;
+    font-size: 0.84rem;
+  }
+
+  .gebeta-board-heading > span {
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .gebeta-board {
+    min-width: 0;
+  }
+
+  .gebeta-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(0.25rem, 1.4vw, 0.75rem);
+  }
+
+  .gebeta-row-label {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.35rem;
+    color: #fff8e9;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .gebeta-board__direction {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.35rem;
+    color: #fff1d3;
+    font-size: 0.6rem;
+  }
+
+  .gebeta-pit {
+    position: relative;
+    min-width: 0;
+    min-height: clamp(4.8rem, 14vw, 7.6rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.12rem;
+    padding: 0.55rem 0.2rem 0.35rem;
+    border: 2px solid rgb(255 244 218 / 30%);
+    border-radius: 46%;
+    color: #fff9e9;
+    background: #5f4328;
+    box-shadow: inset 0 5px 10px rgb(25 13 5 / 45%), 0 1px 0 rgb(255 255 255 / 20%);
+    cursor: pointer;
+  }
+
+  .gebeta-pit[data-legal="true"] {
+    border-color: #f7d272;
+    background: #395c46;
+    box-shadow: inset 0 4px 9px rgb(12 31 20 / 40%), 0 0 0 2px rgb(247 210 114 / 20%);
+  }
+
+  .gebeta-pit[data-legal="true"]:hover {
+    background: #2b4c39;
+    transform: translateY(-2px);
+  }
+
+  .gebeta-pit:disabled {
+    opacity: 0.82;
+    cursor: not-allowed;
+  }
+
+  .gebeta-pit[data-weg] {
+    border-style: dashed;
+    border-color: #f2bd59;
+  }
+
+  .gebeta-pit__number {
+    position: absolute;
+    top: 0.28rem;
+    left: 0.45rem;
+    color: #ead9b9;
+    font-size: 0.58rem;
+  }
+
+  .gebeta-pit__count {
+    font-size: clamp(0.95rem, 3vw, 1.3rem);
+    line-height: 1;
+  }
+
+  .gebeta-pit__weg,
+  .gebeta-pit__owner {
+    font-size: clamp(0.46rem, 1.5vw, 0.62rem);
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .gebeta-pit__owner {
+    color: #dfd3bd;
+  }
+
+  .gebeta-seeds {
+    min-height: 1.2rem;
+    display: flex;
+    max-width: 3.3rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.13rem;
+  }
+
+  .gebeta-seeds > span:not(.gebeta-seeds__more) {
+    width: clamp(0.32rem, 1.2vw, 0.55rem);
+    height: clamp(0.32rem, 1.2vw, 0.55rem);
+    border-radius: 50%;
+    background: #f0c56b;
+    box-shadow: inset -1px -1px 2px rgb(95 55 9 / 35%);
+  }
+
+  .gebeta-seeds__more {
+    font-size: 0.55rem;
+  }
+
+  .gebeta-board-help {
+    margin-top: 0.75rem;
+    color: #fff4dd;
+    font-size: 0.7rem;
+  }
+
+  .gebeta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .gebeta-instructions {
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+  }
+
+  .gebeta-instructions summary {
+    min-height: 2.75rem;
+    color: var(--forest-deep);
+    cursor: pointer;
+    font-weight: 800;
+  }
+
+  .gebeta-instructions ol {
+    display: grid;
+    gap: 0.75rem;
+    padding-left: 1.4rem;
+  }
+
+  .gebeta-instructions li {
+    padding-left: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  .gebeta-instructions li a {
+    display: inline;
+    margin-left: 0.25rem;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .gebeta-interpretation {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding: 0.85rem;
+    border-left: 3px solid var(--gold);
+    background: var(--gold-light);
+  }
+
+  .gebeta-interpretation p,
+  .gebeta-formats p {
+    color: #66543a;
+    font-size: 0.78rem;
+  }
+
+  .gebeta-formats {
+    padding: 1rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-md);
+    background: #f2f0e9;
+  }
+
+  .gebeta-formats h3 {
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+
+  .gebeta-formats p {
+    margin-block: 0.45rem;
+    color: var(--ink-soft);
+  }
+
+  .gebeta-formats a {
+    font-size: 0.78rem;
+  }
+
+  .gebeta-round-summary {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1rem, 4vw, 1.5rem);
+    border: 2px solid var(--gold);
+    border-radius: var(--radius-md);
+    background: var(--gold-light);
+  }
+
+  .gebeta-refill-grid {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .gebeta-refill-grid article {
+    padding: 0.8rem;
+    border-radius: var(--radius-sm);
+    background: rgb(255 253 248 / 75%);
+  }
+
+  .gebeta-refill-grid dl {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .gebeta-refill-grid dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .gebeta-refill-grid dt {
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+  }
+
+  .gebeta-refill-grid dd {
+    font-weight: 800;
+  }
+
+  .gebeta-round-summary > p:not(.eyebrow),
+  .gebeta-last-refill {
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+  }
+
+  .gebeta-round-summary .button {
+    justify-self: start;
+  }
+
+  .gebeta-log {
+    padding: 1rem;
+    border-left: 3px solid var(--line-strong);
+    background: #f1f2ed;
+  }
+
+  .gebeta-log h3 {
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+
+  .gebeta-log ol {
+    display: grid;
+    gap: 0.4rem;
+    padding-left: 1.25rem;
+  }
+
+  .gebeta-log li,
+  .gebeta-log p {
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+
+  .gebeta-game .result-panel {
+    width: 100%;
+    max-width: none;
+    text-align: left;
+  }
+
+  .gebeta-game .result-panel .badge {
+    margin-inline: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .gebeta-profile-picker,
+    .gebeta-refill-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gebeta-profile-card {
+      padding: 1.25rem;
+    }
+  }
+
+  @media (max-width: 25rem) {
+    .gebeta-pit {
+      min-height: 4.5rem;
+      padding-inline: 0.1rem;
+    }
+
+    .gebeta-board__direction,
+    .gebeta-pit__owner {
+      display: none;
+    }
+  }
+
+  @media print {
+    .gebeta-actions,
+    .gebeta-start-row,
+    .gebeta-play-header .button-row {
+      display: none;
+    }
+  }
+}
