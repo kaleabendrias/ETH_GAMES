@@ -13,7 +13,7 @@ function captureBrowserErrors(page: Page): string[] {
 test('catalog loads the lazy Gebeta route and modern keyboard play without errors', async ({ page }) => {
   const errors = captureBrowserErrors(page);
   await page.goto('/');
-  await page.getByRole('link', { name: /play game/i }).click();
+  await page.locator('a[href="/games/gebeta"]').filter({ hasText: /play game/i }).click();
 
   await expect(page).toHaveURL(/\/games\/gebeta$/);
   await expect(page.getByTestId('game-root')).toHaveAttribute('data-game-id', 'gebeta');

@@ -1,5 +1,6 @@
 import type { GameDefinition } from '../types/game';
 import { gebetaMetadata } from './gebeta/metadata';
+import { senterejMetadata } from './senterej/metadata';
 
 const GAME_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -81,5 +82,9 @@ export const gameRegistry: readonly GameDefinition[] = assertUniqueGameIds([
   defineGame({
     ...gebetaMetadata,
     load: () => import('./gebeta'),
+  }),
+  defineGame({
+    ...senterejMetadata,
+    load: () => import('./senterej'),
   }),
 ]);

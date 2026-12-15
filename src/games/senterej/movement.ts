@@ -15,24 +15,27 @@ const HORSE_STEPS = [
 ] as const;
 const DER_DIRECTIONS = [[-1, 0], [1, 0], [0, -1], [0, 1]] as const;
 
+function addStepAttacks(
+  from: number,
+  steps: readonly (readonly [number, number])[],
+): number[] {
+  const destinations: number[] = [];
+  for (const [fileDelta, rankDelta] of steps) {
+    const to = indexFromFileRank(fileOf(from) + fileDelta, rankOf(from) + rankDelta);
+    if (to !== null) {
+      destinations.push(to);
+    }
+  }
+  return destinations;
+}
+
 function addStepMoves(
   board: Board,
   from: number,
   piece: Piece,
   steps: readonly (readonly [number, number])[],
 ): number[] {
-  const destinations: number[] = [];
-  for (const [fileDelta, rankDelta] of steps) {
-    const to = indexFromFileRank(fileOf(from) + fileDelta, rankOf(from) + rankDelta);
-    if (to === null) {
-      continue;
-    }
-    const target = board[to];
-    if (target === null || target.player !== piece.player) {
-      destinations.push(to);
-    }
-  }
-  return destinations;
+  return addStepAttacks(from, steps).filter((to) => board[to]?.player !== piece.player);
 }
 
 function addDerMoves(board: Board, from: number, piece: Piece): number[] {
@@ -45,7 +48,7 @@ function addDerMoves(board: Board, from: number, piece: Piece): number[] {
       if (to === null) {
         break;
       }
-      const target = board[to];
+      const target = board[to] ?? null;
       if (target === null) {
         destinations.push(to);
       } else {
@@ -61,24 +64,45 @@ function addDerMoves(board: Board, from: number, piece: Piece): number[] {
   return destinations;
 }
 
+function addDerAttacks(board: Board, from: number): number[] {
+  const destinations: number[] = [];
+  for (const [fileDelta, rankDelta] of DER_DIRECTIONS) {
+    let file = fileOf(from) + fileDelta;
+    let rank = rankOf(from) + rankDelta;
+    while (file >= 0 && file < BOARD_SIZE && rank >= 0 && rank < BOARD_SIZE) {
+      const to = indexFromFileRank(file, rank);
+      if (to === null) {
+        break;
+      }
+      destinations.push(to);
+      if (board[to] !== null) {
+        break;
+      }
+      file += fileDelta;
+      rank += rankDelta;
+    }
+  }
+  return destinations;
+}
+
+/** Medeq attack geometry is deliberately independent of movement legality. */
+function addMedeqAttacks(from: number, piece: Piece): number[] {
+  const direction = piece.player === 'light' ? 1 : -1;
+  return addStepAttacks(from, [[-1, direction], [1, direction]] as const);
+}
+
 function addMedeqMoves(board: Board, from: number, piece: Piece): number[] {
   const destinations: number[] = [];
   const direction = piece.player === 'light' ? 1 : -1;
-  const file = fileOf(from);
-  const rank = rankOf(from);
-  const forward = indexFromFileRank(file, rank + direction);
+  const forward = indexFromFileRank(fileOf(from), rankOf(from) + direction);
 
   // There is deliberately no initial double-step in senterej.
   if (forward !== null && board[forward] === null) {
     destinations.push(forward);
   }
 
-  for (const fileDelta of [-1, 1]) {
-    const to = indexFromFileRank(file + fileDelta, rank + direction);
-    if (to === null) {
-      continue;
-    }
-    const target = board[to];
+  for (const to of addMedeqAttacks(from, piece)) {
+    const target = board[to] ?? null;
     if (target !== null && target.player !== piece.player) {
       destinations.push(to);
     }
@@ -113,10 +137,33 @@ export function getMovementDestinations(board: Board, from: number): number[] {
   }
 }
 
+/** Geometric attacks, including occupied and empty squares, not legal moves. */
+export function getAttackDestinations(board: Board, from: number): number[] {
+  const piece = board[from];
+  if (piece === null || piece === undefined) {
+    return [];
+  }
+
+  switch (piece.kind) {
+    case 'negus':
+      return addStepAttacks(from, KING_STEPS);
+    case 'fers':
+      return addStepAttacks(from, FERS_STEPS);
+    case 'fil':
+      return addStepAttacks(from, FIL_STEPS);
+    case 'feresenya':
+      return addStepAttacks(from, HORSE_STEPS);
+    case 'der':
+      return addDerAttacks(board, from);
+    case 'medeq':
+      return addMedeqAttacks(from, piece);
+  }
+}
+
 export function isSquareAttacked(board: Board, square: number, byPlayer: Player): boolean {
   for (let from = 0; from < board.length; from += 1) {
     const piece = board[from];
-    if (piece?.player === byPlayer && getMovementDestinations(board, from).includes(square)) {
+    if (piece?.player === byPlayer && getAttackDestinations(board, from).includes(square)) {
       return true;
     }
   }

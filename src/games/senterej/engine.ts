@@ -28,6 +28,7 @@ import type {
   Player,
   PositionStatus,
   Promotion,
+  RetractionResult,
   RuleErrorCode,
   RuleFailure,
   SenterejState,
@@ -445,6 +446,7 @@ export function makeMove(
       opponentInCheck,
       checkmate,
     ),
+    previousSevenMove: state.sevenMove,
   };
 
   return {
@@ -465,6 +467,152 @@ export function makeMove(
 }
 
 export const applyMove = makeMove;
+
+function samePiece(
+  first: Piece | null | undefined,
+  second: Piece | null | undefined,
+): boolean {
+  if (first === null || first === undefined || second === null || second === undefined) {
+    return first === second;
+  }
+  return first.id === second.id && first.kind === second.kind && first.player === second.player;
+}
+
+function sameCapturedPieceState(
+  first: SenterejState['capturedBy'],
+  second: SenterejState['capturedBy'],
+): boolean {
+  for (const player of ['light', 'dark'] as const) {
+    const firstPieces = first[player];
+    const secondPieces = second[player];
+    if (firstPieces.length !== secondPieces.length ||
+        !firstPieces.every((piece, index) => samePiece(piece, secondPieces[index]))) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function hasSameMoveSemantics(original: MoveRecord, replayed: MoveRecord): boolean {
+  return original.player === replayed.player &&
+    original.pieceId === replayed.pieceId &&
+    original.pieceKind === replayed.pieceKind &&
+    original.from === replayed.from &&
+    original.to === replayed.to &&
+    original.promotion === replayed.promotion &&
+    original.phase === replayed.phase &&
+    samePiece(original.captured, replayed.captured);
+}
+
+function retractionDependencyFailure(target: MoveRecord, record: MoveRecord): RuleFailure {
+  return failure(
+    'retraction-blocked',
+    `Retracting ${squareName(target.from)}–${squareName(target.to)} makes the later ${SHORT_PLAYER_NAMES[record.player]} action ${squareName(record.from)}–${squareName(record.to)} illegal. Retract that seat’s later move first; no state was changed.`,
+  );
+}
+
+function latestOwnWereraMoveIndex(state: SenterejState, player: Player): number {
+  if (state.phase !== 'werera' || state.result !== null || state.firstCapture !== null) {
+    return -1;
+  }
+
+  for (let index = state.history.length - 1; index >= 0; index -= 1) {
+    const move = state.history[index];
+    if (move?.player === player && move.phase === 'werera' && move.captured === null) {
+      return index;
+    }
+  }
+  return -1;
+}
+
+/** Each seat may retract only its own latest active mobilisation action. */
+export function canRetractWereraMove(state: SenterejState, player: Player): boolean {
+  return latestOwnWereraMoveIndex(state, player) >= 0;
+}
+
+/**
+ * Retract one own werera move while retaining later independent-seat actions.
+ * The affected suffix is rebuilt through the ordinary rule engine, so a later
+ * action that depends on the retracted position is never silently made illegal.
+ */
+export function retractWereraMove(state: SenterejState, player: Player): RetractionResult {
+  const targetIndex = latestOwnWereraMoveIndex(state, player);
+  if (targetIndex < 0) {
+    return failure(
+      'retraction-unavailable',
+      state.phase === 'werera' && state.firstCapture === null
+        ? `${SHORT_PLAYER_NAMES[player]} has no unretracted werera move. Make an own mobilisation move first.`
+        : 'Werera retraction is unavailable after the first capture or during alternating play.',
+    );
+  }
+
+  const target = state.history[targetIndex];
+  if (target === undefined) {
+    return failure('retraction-unavailable', 'The selected werera move is no longer available to retract.');
+  }
+
+  // Reverse the affected suffix on a copied board to recover the exact position
+  // before the target. No capture can occur in a still-active werera history.
+  const boardBeforeTarget = [...state.board];
+  for (let index = state.history.length - 1; index >= targetIndex; index -= 1) {
+    const record = state.history[index];
+    if (record === undefined || record.phase !== 'werera' || record.captured !== null) {
+      return failure('retraction-blocked', 'This history contains an action outside active werera and cannot be retracted.');
+    }
+    const movedPiece = boardBeforeTarget[record.to];
+    if (movedPiece?.id !== record.pieceId || movedPiece.player !== record.player ||
+        boardBeforeTarget[record.from] !== null) {
+      return failure('retraction-blocked', 'The recorded werera position is inconsistent; restart to begin a clean game.');
+    }
+    boardBeforeTarget[record.to] = null;
+    boardBeforeTarget[record.from] = movedPiece.kind === record.pieceKind
+      ? movedPiece
+      : { ...movedPiece, kind: record.pieceKind };
+  }
+
+  let rebuilt: SenterejState = {
+    ...state,
+    board: boardBeforeTarget,
+    phase: 'werera',
+    currentPlayer: null,
+    firstCapture: null,
+    sevenMove: target.previousSevenMove,
+    history: state.history.slice(0, targetIndex),
+    lastMove: state.history[targetIndex - 1] ?? null,
+    result: null,
+  };
+
+  // Preserve later moves by the other seat, but recompute their numbering,
+  // check notation, promotions and endgame counters against the rebuilt board.
+  for (let index = targetIndex + 1; index < state.history.length; index += 1) {
+    const record = state.history[index];
+    if (record === undefined) {
+      continue;
+    }
+    const capturedByBeforeReplay = rebuilt.capturedBy;
+    const replayed = makeMove(rebuilt, record.player, record.from, record.to, record.promotion);
+    if (!replayed.ok) {
+      return retractionDependencyFailure(target, record);
+    }
+
+    // Legality alone is insufficient: restoring the retracted piece must not
+    // change what a retained action did or allow it to end active werera.
+    if (!hasSameMoveSemantics(record, replayed.move) ||
+        replayed.move.captured !== null ||
+        replayed.state.phase !== 'werera' ||
+        replayed.state.currentPlayer !== null ||
+        replayed.state.firstCapture !== null ||
+        replayed.state.result !== null ||
+        !sameCapturedPieceState(capturedByBeforeReplay, replayed.state.capturedBy)) {
+      return retractionDependencyFailure(target, record);
+    }
+    rebuilt = replayed.state;
+  }
+
+  return { ok: true, state: rebuilt, retracted: target };
+}
+
+export const retractMove = retractWereraMove;
 
 export function claimDraw(
   state: SenterejState,
@@ -501,6 +649,9 @@ export function getCapturedPieces(state: SenterejState, player: Player): readonl
   return state.capturedBy[player];
 }
 
-export function inspectSquare(state: SenterejState, reference: SquareRef): Piece | null {
+export function inspectSquare(
+  state: Pick<SenterejState, 'board'>,
+  reference: SquareRef,
+): Piece | null {
   return getPieceAt(state.board, reference);
 }

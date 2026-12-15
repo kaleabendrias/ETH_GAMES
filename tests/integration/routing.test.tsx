@@ -11,13 +11,16 @@ function renderRoute(initialEntry: string) {
 }
 
 describe('foundation routing', () => {
-  it('separates the playable Gebeta module from all 13 pending candidates', async () => {
+  it('separates the playable modules from all 12 pending candidates', async () => {
     renderRoute('/');
 
     expect(await screen.findByTestId('home-page')).toBeInTheDocument();
-    expect(screen.getByText('1 available')).toBeInTheDocument();
-    expect(screen.getAllByTestId('pending-game-card')).toHaveLength(13);
-    expect(screen.getByRole('link', { name: /play game/i })).toHaveAttribute('href', '/games/gebeta');
+    expect(screen.getByText('2 available')).toBeInTheDocument();
+    expect(screen.getAllByTestId('pending-game-card')).toHaveLength(12);
+    expect(screen.getAllByRole('link', { name: /play game/i }).map((link) => link.getAttribute('href'))).toEqual([
+      '/games/gebeta',
+      '/games/senterej',
+    ]);
     expect(screen.queryByTestId('game-root')).not.toBeInTheDocument();
     expect(document.title).toContain('Game catalog');
   });
@@ -38,13 +41,13 @@ describe('foundation routing', () => {
   });
 
   it('represents a researched candidate as pending rather than fake gameplay', async () => {
-    renderRoute('/games/senterej');
+    renderRoute('/games/genna');
 
     expect(await screen.findByTestId('pending-game-page')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'No playable module has been released yet.' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Read rules & acceptance criteria' })).toHaveAttribute(
       'href',
-      '/research/senterej#full-dossier',
+      '/research/genna#full-dossier',
     );
     expect(screen.queryByTestId('game-root')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /restart game/i })).not.toBeInTheDocument();

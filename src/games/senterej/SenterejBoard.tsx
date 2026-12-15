@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import {
   PIECE_ABBREVIATIONS,
@@ -24,6 +24,11 @@ interface SenterejBoardProps {
   readonly onSquare: (square: number) => void;
 }
 
+export interface SenterejBoardHandle {
+  /** Set both the roving tab stop and real DOM focus on a logical square. */
+  readonly focusSquare: (square: number) => void;
+}
+
 function PieceMark({ piece }: { readonly piece: Piece }) {
   return (
     <span className="senterej-piece" data-piece={piece.kind} data-player={piece.player} aria-hidden="true">
@@ -33,15 +38,20 @@ function PieceMark({ piece }: { readonly piece: Piece }) {
   );
 }
 
-export function SenterejBoard({
+export const SenterejBoard = forwardRef<SenterejBoardHandle, SenterejBoardProps>(function SenterejBoard({
   state,
   activePlayer,
   selected,
   legalMoves,
   onSquare,
-}: SenterejBoardProps) {
+}, ref) {
   const [focusSquare, setFocusSquare] = useState(12); // e2, a familiar Light starting pawn.
   const boardRef = useRef<HTMLDivElement>(null);
+  const focusBoardSquare = (square: number) => {
+    setFocusSquare(square);
+    boardRef.current?.querySelector<HTMLButtonElement>(`[data-square="${square}"]`)?.focus();
+  };
+  useImperativeHandle(ref, () => ({ focusSquare: focusBoardSquare }));
   const legalByDestination = new Map(legalMoves.map((move) => [move.to, move]));
   const checkedKings = new Set(
     (['light', 'dark'] as const)
@@ -55,8 +65,7 @@ export function SenterejBoard({
     if (next === null) {
       return;
     }
-    setFocusSquare(next);
-    boardRef.current?.querySelector<HTMLButtonElement>(`[data-square="${next}"]`)?.focus();
+    focusBoardSquare(next);
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -83,8 +92,7 @@ export function SenterejBoard({
       const file = event.key === 'Home' ? 0 : 7;
       const next = indexFromFileRank(file, rankOf(from));
       if (next !== null) {
-        setFocusSquare(next);
-        boardRef.current?.querySelector<HTMLButtonElement>(`[data-square="${next}"]`)?.focus();
+        focusBoardSquare(next);
       }
     }
   };
@@ -171,6 +179,6 @@ export function SenterejBoard({
       </p>
     </section>
   );
-}
+});
 
 export { PieceMark };

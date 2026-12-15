@@ -34,6 +34,8 @@ export interface MoveRecord {
   readonly phase: Exclude<GamePhase, 'finished'>;
   readonly givesCheck: boolean;
   readonly notation: string;
+  /** Counter state before this move, retained so a werera action can be rebuilt exactly. */
+  readonly previousSevenMove: Readonly<Record<Player, SevenMoveTracker | null>>;
 }
 
 export interface FirstCapture {
@@ -95,6 +97,8 @@ export type RuleErrorCode =
   | 'king-safety'
   | 'promotion-required'
   | 'invalid-promotion'
+  | 'retraction-unavailable'
+  | 'retraction-blocked'
   | 'draw-not-available';
 
 export interface RuleFailure {
@@ -116,8 +120,15 @@ export interface DrawSuccess {
   readonly state: SenterejState;
 }
 
+export interface RetractionSuccess {
+  readonly ok: true;
+  readonly state: SenterejState;
+  readonly retracted: MoveRecord;
+}
+
 export type MoveResult = MoveSuccess | RuleFailure;
 export type DrawResult = DrawSuccess | RuleFailure;
+export type RetractionResult = RetractionSuccess | RuleFailure;
 export type DrawReason = 'bare-king' | 'seven-move';
 
 export type PositionStatus =

@@ -56,26 +56,27 @@
     {
       "id": "senterej",
       "name": "Senterej (ሰንጠረዥ)",
-      "status": "implementing",
+      "status": "done",
       "playable": true,
       "evidence": "strong",
       "category": "chess variant",
       "region": "Historic Ethiopian highlands (Amhara, Tigray, Shewa courts)",
       "researchDoc": "research/senterej.md",
       "acceptanceCriteria": "research/senterej.md §10",
-      "attempts": 0,
-      "qaReport": null,
+      "attempts": 2,
+      "qaReport": "reports/senterej-qa.md",
       "blockedReason": null,
       "notes": [
         "Werera opening: both sides move until first capture, then alternating turns.",
         "No castling, no en passant, promotion to fers only, bare-king draw, seven-move draw rule.",
-        "Must label rules as a historical reconstruction and cite sources."
+        "Must label rules as a historical reconstruction and cite sources.",
+        "QA cycle 3 PASS on 2026-12-15: 327/327 tests (216 unit, 74 integration, 37 Chromium E2E); lint, typecheck and production build passed; D1-D5 closed."
       ]
     },
     {
       "id": "genna",
       "name": "Genna (ገና)",
-      "status": "pending",
+      "status": "implementing",
       "playable": true,
       "evidence": "strong",
       "category": "field ball / folk hockey",
@@ -543,5 +544,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-14"
+  "lastUpdated": "2026-12-15"
 }

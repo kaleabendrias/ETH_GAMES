@@ -19,9 +19,9 @@ test('home honestly separates ready games from pending research candidates', asy
 
   await expect(page).toHaveTitle(/Game catalog/);
   await expect(page.getByTestId('home-page')).toBeVisible();
-  await expect(page.getByText('1 available', { exact: true })).toBeVisible();
-  await expect(page.getByTestId('pending-game-card')).toHaveCount(13);
-  await expect(page.getByRole('link', { name: /play game/i })).toHaveCount(1);
+  await expect(page.getByText('2 available', { exact: true })).toBeVisible();
+  await expect(page.getByTestId('pending-game-card')).toHaveCount(12);
+  await expect(page.getByRole('link', { name: /play game/i })).toHaveCount(2);
   await expect(page.getByTestId('game-root')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
@@ -48,7 +48,7 @@ test('archive filters entries and opens a sourced research dossier', async ({ pa
 test('pending and blocked routes never expose fake game controls', async ({ page }) => {
   const errors = captureBrowserErrors(page);
 
-  await page.goto('/games/senterej');
+  await page.goto('/games/genna');
   await expect(page.getByTestId('pending-game-page')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No playable module has been released yet.' })).toBeVisible();
   await expect(page.getByTestId('game-root')).toHaveCount(0);
