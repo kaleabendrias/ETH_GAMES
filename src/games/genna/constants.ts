@@ -15,6 +15,10 @@ export const PROFILE_NAMES: Record<ProfileId, string> = {
 export const FIXED_STEP_SECONDS = 1 / 60;
 export const CAPTAIN_RITUAL_SECONDS = 1.8;
 export const GOAL_RESTART_SECONDS = 1.15;
+/** A readable, player-cancellable centre window before digital opponents react. */
+export const AI_KICKOFF_REACTION_SECONDS = 2;
+/** Keeps the non-restarting captain clear of an untouched opening ball. */
+export const KICKOFF_OPPONENT_DISTANCE = 4.5;
 export const FIRST_HALF_SECONDS = 30 * 60;
 export const SECOND_HALF_SECONDS = 30 * 60;
 export const HALFTIME_SECONDS = 10 * 60;

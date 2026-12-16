@@ -45,7 +45,7 @@ function pankhurstSummary(counters: readonly [number, number]): PankhurstState {
 
 describe('QA integration: registry, sourced scope and disclosures', () => {
   it('keeps the playable Gebeta module and two distinct sourced profiles in the expanded registry', async () => {
-    expect(gameRegistry.map((game) => game.id)).toEqual(['gebeta', 'senterej']);
+    expect(gameRegistry.map((game) => game.id)).toEqual(['gebeta', 'senterej', 'genna']);
     const definition = gameRegistry[0];
     expect(definition).toMatchObject({ id: 'gebeta', evidence: 'strong' });
     expect(definition?.rulesProfiles.map((profile) => profile.id)).toEqual([

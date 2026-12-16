@@ -1,0 +1,1124 @@
+@layer games {
+  .game-stage:has(.genna-game) {
+    padding: clamp(0.45rem, 2vw, 1.5rem);
+  }
+
+  .genna-game {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    gap: 0.85rem;
+    color: var(--ink);
+  }
+
+  .genna-game h2,
+  .genna-game h3 {
+    margin-bottom: 0.4rem;
+  }
+
+  .genna-setup {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .genna-setup__intro {
+    padding: clamp(1rem, 3vw, 1.6rem);
+    border-radius: var(--radius-md);
+    color: #e8eee5;
+    background:
+      radial-gradient(circle at 92% 15%, rgb(223 170 60 / 26%), transparent 12rem),
+      linear-gradient(135deg, #173f35, #254f3e 65%, #6f6d3f);
+  }
+
+  .genna-setup__intro .eyebrow {
+    color: #f0c976;
+  }
+
+  .genna-setup__intro h2 {
+    color: white;
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+  }
+
+  .genna-setup__intro p:last-child {
+    max-width: 58ch;
+    color: #dce8df;
+    font-size: 0.9rem;
+  }
+
+  .genna-profile-picker {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .genna-profile-picker legend,
+  .genna-ending-picker legend {
+    margin-bottom: 0.5rem;
+    color: var(--forest-deep);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .genna-profile-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.95rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+  }
+
+  .genna-profile-card[data-selected="true"] {
+    border-color: var(--forest);
+    background: var(--forest-light);
+    box-shadow: 0 0 0 1px var(--forest);
+  }
+
+  .genna-profile-card input {
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0;
+    accent-color: var(--forest);
+  }
+
+  .genna-profile-card__mark {
+    width: 2.9rem;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #f9e3aa;
+    background: var(--forest);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .genna-profile-card > span:last-child {
+    min-width: 0;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .genna-profile-card strong {
+    color: var(--forest-deep);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.12rem;
+  }
+
+  .genna-profile-card small {
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .genna-profile-card em {
+    color: #7b571c;
+    font-size: 0.67rem;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .genna-setup-options {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: #f5f3e9;
+  }
+
+  .genna-setup-options h3 {
+    font-size: 1.15rem;
+  }
+
+  .genna-ending-picker {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .genna-ending-picker label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+  }
+
+  .genna-ending-picker input {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+    margin-top: 0.2rem;
+    accent-color: var(--forest);
+  }
+
+  .genna-clock-choice > p {
+    color: var(--ink-soft);
+    font-size: 0.7rem;
+  }
+
+  .genna-match-sheet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .genna-match-sheet > div {
+    padding: 0.65rem;
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+  }
+
+  .genna-match-sheet > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .genna-match-sheet dt {
+    color: var(--gold);
+    font-size: 0.63rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .genna-match-sheet dd {
+    font-size: 0.76rem;
+  }
+
+  .genna-start-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #d9bd7c;
+    border-radius: var(--radius-md);
+    background: var(--gold-light);
+  }
+
+  .genna-start-panel > div {
+    display: grid;
+    flex: 1 1 18rem;
+    gap: 0.2rem;
+  }
+
+  .genna-start-panel strong {
+    color: #5f461c;
+    font-size: 0.87rem;
+  }
+
+  .genna-start-panel span {
+    color: #705d3b;
+    font-size: 0.72rem;
+  }
+
+  .genna-play-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .genna-play-header .eyebrow {
+    margin-bottom: 0.2rem;
+    font-size: 0.58rem;
+  }
+
+  .genna-play-header h2 {
+    font-size: clamp(1.35rem, 4vw, 2rem);
+  }
+
+  .genna-play-header p:not(.eyebrow) {
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+  }
+
+  .genna-play-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .genna-score-strip {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(4.4rem, 1fr) minmax(8.5rem, 1.5fr) minmax(4.4rem, 1fr);
+    align-items: stretch;
+    overflow: hidden;
+    border: 1px solid #284f40;
+    border-radius: var(--radius-md);
+    color: white;
+    background: var(--forest-deep);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .genna-score-team {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.55rem;
+  }
+
+  .genna-score-team--home {
+    background: linear-gradient(110deg, #8f5b15, #b27820);
+  }
+
+  .genna-score-team--away {
+    flex-direction: row-reverse;
+    background: linear-gradient(250deg, #244d40, #326553);
+  }
+
+  .genna-score-team > span {
+    display: grid;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .genna-score-team small {
+    margin-top: 0.15rem;
+    color: #f5e8c9;
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+  }
+
+  .genna-score-team strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 5vw, 2.55rem);
+    line-height: 1;
+  }
+
+  .genna-clock-panel {
+    min-width: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    padding: 0.35rem;
+    text-align: center;
+  }
+
+  .genna-clock-panel > span {
+    color: #e7c778;
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .genna-clock-panel output {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: clamp(1.25rem, 4vw, 1.85rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .genna-clock-panel small {
+    max-width: 29ch;
+    color: #bcd0c5;
+    font-size: 0.52rem;
+    line-height: 1.25;
+  }
+
+  .genna-status-detail {
+    flex-basis: 100%;
+    color: var(--ink-soft);
+    font-size: 0.7rem;
+  }
+
+  .genna-arena {
+    min-width: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .genna-field-frame {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #183b2e;
+    border-radius: var(--radius-md);
+    background: #173f35;
+    box-shadow: var(--shadow-md);
+    touch-action: pan-y;
+  }
+
+  .genna-field-frame:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .genna-field {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+  }
+
+  .genna-field__lines {
+    fill: none;
+    stroke: rgb(244 238 207 / 48%);
+    stroke-width: 2.2;
+  }
+
+  .genna-field__centre-dot {
+    fill: rgb(244 238 207 / 65%);
+    stroke: none;
+  }
+
+  .genna-field__team-label {
+    fill: rgb(255 255 255 / 58%);
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+  }
+
+  .genna-goals line {
+    stroke: #f3d58c;
+    stroke-width: 4;
+  }
+
+  .genna-goals--traditional path {
+    fill: #c7bca1;
+    stroke: #645f4e;
+    stroke-width: 1.5;
+  }
+
+  .genna-goals--exhibition rect {
+    fill: #f5e7c2;
+    stroke: #755f38;
+    stroke-width: 1;
+  }
+
+  .genna-player__shadow {
+    fill: rgb(15 30 20 / 28%);
+  }
+
+  .genna-player__body {
+    stroke: rgb(255 255 255 / 72%);
+    stroke-width: 1.4;
+  }
+
+  .genna-player--team-1 .genna-player__body {
+    fill: #d89a32;
+  }
+
+  .genna-player--team-2 .genna-player__body {
+    fill: #153e35;
+  }
+
+  .genna-player__stick {
+    fill: none;
+    stroke: #5b3822;
+    stroke-width: 3.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .genna-player__number {
+    fill: #fffdf3;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 9px;
+    font-weight: 900;
+    pointer-events: none;
+  }
+
+  .genna-player--team-1 .genna-player__number {
+    fill: #2c271c;
+  }
+
+  .genna-player__focus-ring {
+    fill: rgb(255 238 169 / 15%);
+    stroke: #fff0a8;
+    stroke-width: 2.5;
+    stroke-dasharray: 4 3;
+  }
+
+  .genna-player__marker {
+    fill: #fff0a8;
+    stroke: #5e471c;
+    stroke-width: 1;
+  }
+
+  .genna-ball__body {
+    fill: #ead7ad;
+    stroke: #6d4c2d;
+    stroke-width: 1.4;
+  }
+
+  .genna-field-overlay rect {
+    fill: rgb(14 46 39 / 90%);
+    stroke: #e3b654;
+    stroke-width: 1.5;
+  }
+
+  .genna-field-overlay text {
+    fill: #ffdfa0;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  .genna-field-overlay .genna-field-overlay__small {
+    fill: #f3ecda;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .genna-field-overlay--paused rect {
+    fill: rgb(10 33 28 / 80%);
+    stroke: none;
+  }
+
+  .genna-field-overlay--paused text {
+    font-size: 32px;
+  }
+
+  .genna-field-overlay--goal rect {
+    fill: rgb(167 100 8 / 94%);
+    stroke: #fff1b8;
+  }
+
+  .genna-field-overlay--goal text {
+    fill: white;
+    font-size: 26px;
+  }
+
+  .genna-captain--1 .genna-player__stick {
+    transform-origin: 4px -4px;
+    animation: genna-tap-home 600ms ease-in-out 3;
+  }
+
+  .genna-captain--2 .genna-player__stick {
+    transform-origin: -4px -4px;
+    animation: genna-tap-away 600ms ease-in-out 3;
+  }
+
+  .genna-ball--ceremony .genna-ball__body {
+    animation: genna-ball-ready 900ms ease-in-out 2;
+  }
+
+  .genna-field-overlay--goal {
+    transform-origin: 450px 110px;
+    animation: genna-goal-arrive 450ms ease-out both;
+  }
+
+  @keyframes genna-tap-home {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-24deg); }
+  }
+
+  @keyframes genna-tap-away {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(24deg); }
+  }
+
+  @keyframes genna-ball-ready {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+
+  @keyframes genna-goal-arrive {
+    from { opacity: 0; transform: scale(0.75); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .genna-field-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    padding: 0.35rem 0.65rem;
+    color: #d6e2da;
+    background: #173f35;
+    font-size: 0.56rem;
+  }
+
+  .genna-field-caption span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .genna-team-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    display: inline-block;
+    border-radius: 50%;
+  }
+
+  .genna-team-dot--one { background: #d89a32; }
+  .genna-team-dot--two { background: #7bb49b; }
+
+  .genna-clock-rates {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.3rem;
+    color: var(--ink-soft);
+    font-size: 0.64rem;
+  }
+
+  .genna-clock-rates > span {
+    margin-right: auto;
+    font-weight: 750;
+  }
+
+  .genna-clock-rates small {
+    font-weight: 400;
+  }
+
+  .genna-clock-rates button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.55rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--forest);
+    background: var(--paper);
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+
+  .genna-clock-rates button[aria-pressed="true"] {
+    border-color: var(--forest);
+    color: white;
+    background: var(--forest);
+  }
+
+  .genna-controls {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.55rem;
+    border: 1px solid #c6cbbd;
+    border-radius: var(--radius-md);
+    background: #eef0e6;
+    user-select: none;
+  }
+
+  .genna-dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 2.75rem);
+    grid-template-rows: repeat(3, 2.75rem);
+    gap: 0.2rem;
+    justify-content: center;
+  }
+
+  .genna-direction {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #8da092;
+    border-radius: 0.7rem;
+    color: var(--forest-deep);
+    background: var(--paper);
+    box-shadow: 0 2px 0 #b2bdb2;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 800;
+    touch-action: none;
+  }
+
+  .genna-direction[aria-pressed="true"] {
+    color: white;
+    background: var(--forest);
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 20%);
+    transform: translateY(1px);
+  }
+
+  .genna-direction:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .genna-direction--up { grid-column: 2; grid-row: 1; }
+  .genna-direction--left { grid-column: 1; grid-row: 2; }
+  .genna-direction--right { grid-column: 3; grid-row: 2; }
+  .genna-direction--down { grid-column: 2; grid-row: 3; }
+
+  .genna-dpad__centre {
+    grid-column: 2;
+    grid-row: 2;
+    display: grid;
+    place-items: center;
+    color: #6a786e;
+    font-size: 0.48rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .genna-action-pad {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .genna-action {
+    min-width: 0;
+    min-height: 3.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.75rem;
+    line-height: 1.1;
+  }
+
+  .genna-action--strike {
+    color: #2e271a;
+    background: #dfaa3c;
+  }
+
+  .genna-action--strike:hover {
+    color: #211c13;
+    background: #edbc53;
+  }
+
+  .genna-action kbd {
+    color: inherit;
+    font-size: 0.55rem;
+    font-weight: 500;
+    opacity: 0.7;
+  }
+
+  .genna-action--small {
+    min-height: 2.75rem;
+    font-size: 0.69rem;
+  }
+
+  .genna-tiebreak-panel,
+  .genna-penalties {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1rem;
+    border: 2px solid #d0a349;
+    border-radius: var(--radius-md);
+    background: var(--gold-light);
+  }
+
+  .genna-tiebreak-panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .genna-tiebreak-panel h3,
+  .genna-penalties h3 {
+    color: #5e4215;
+  }
+
+  .genna-tiebreak-panel p:not(.eyebrow),
+  .genna-penalties p {
+    color: #6b5939;
+    font-size: 0.78rem;
+  }
+
+  .genna-penalties > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .genna-penalties > header output {
+    color: var(--forest-deep);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    font-weight: 800;
+  }
+
+  .genna-penalty-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .genna-penalty-attempts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .genna-penalty-attempts li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 0.5rem;
+    padding: 0.55rem;
+    border: 1px solid #d8c69e;
+    border-radius: var(--radius-sm);
+    background: rgb(255 253 248 / 65%);
+    font-size: 0.68rem;
+  }
+
+  .genna-penalty-attempts li[data-scored="true"] strong { color: #256243; }
+  .genna-penalty-attempts li[data-scored="false"] strong { color: #91463d; }
+
+  .genna-penalty-attempts small {
+    grid-column: 1 / -1;
+    color: #76694f;
+    font-size: 0.6rem;
+  }
+
+  .genna-penalty-note {
+    padding-top: 0.6rem;
+    border-top: 1px solid #d8c69e;
+    font-size: 0.67rem !important;
+  }
+
+  .genna-game .result-panel {
+    width: 100%;
+    max-width: none;
+    text-align: left;
+  }
+
+  .genna-game .result-panel .badge {
+    margin-inline: 0;
+  }
+
+  .genna-event-log {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: #f6f5ee;
+  }
+
+  .genna-event-log h3 {
+    font-family: inherit;
+    font-size: 0.76rem;
+  }
+
+  .genna-event-log ol {
+    display: grid;
+    gap: 0.35rem;
+    padding-left: 1.2rem;
+    color: var(--ink-soft);
+    font-size: 0.68rem;
+  }
+
+  .genna-event-log li::marker {
+    color: var(--gold);
+    font-weight: 800;
+  }
+
+  .genna-learning {
+    min-width: 0;
+  }
+
+  .genna-instructions {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+  }
+
+  .genna-instructions summary {
+    min-height: 2.75rem;
+    color: var(--forest-deep);
+    cursor: pointer;
+    font-weight: 800;
+  }
+
+  .genna-instructions__body {
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+  }
+
+  .genna-instructions__body > * + * {
+    margin-top: 1rem;
+  }
+
+  .genna-instructions__body ol {
+    display: grid;
+    gap: 0.55rem;
+    padding-left: 1.35rem;
+  }
+
+  .genna-instructions__body li::marker {
+    color: var(--gold);
+    font-weight: 800;
+  }
+
+  .genna-instructions__body section > p + p {
+    margin-top: 0.65rem;
+  }
+
+  .genna-evidence-note,
+  .genna-digital-note {
+    padding: 0.85rem;
+    border-left: 3px solid var(--gold);
+    background: var(--gold-light);
+    color: #655336;
+  }
+
+  .genna-digital-note h3 {
+    color: #5d461d;
+  }
+
+  .genna-key-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-block: 0.65rem;
+  }
+
+  .genna-key-grid > span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    background: #f0f2eb;
+  }
+
+  .genna-key-grid small {
+    flex-basis: 100%;
+    color: var(--ink-soft);
+    font-size: 0.65rem;
+  }
+
+  .genna-game kbd {
+    padding: 0.08rem 0.3rem;
+    border: 1px solid #c0c8bc;
+    border-bottom-width: 2px;
+    border-radius: 0.25rem;
+    color: var(--forest-deep);
+    background: var(--paper);
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.67rem;
+  }
+
+  .genna-action kbd {
+    border-color: rgb(255 255 255 / 25%);
+    color: inherit;
+    background: rgb(255 255 255 / 12%);
+  }
+
+  .genna-source-links {
+    display: grid;
+    gap: 0.55rem;
+    padding-left: 1.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .genna-profile-picker {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .genna-setup-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .genna-setup-options > div:first-child,
+    .genna-clock-choice,
+    .genna-match-sheet {
+      grid-column: 1 / -1;
+    }
+
+    .genna-match-sheet {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .genna-match-sheet > div:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .genna-arena {
+      width: min(100%, 66rem);
+      justify-self: center;
+    }
+
+    .genna-controls {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      padding: 0.7rem;
+    }
+
+    .genna-action-pad {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .genna-action,
+    .genna-action--small {
+      min-height: 100%;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .genna-key-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 35rem) {
+    .genna-game {
+      gap: 0.6rem;
+    }
+
+    .genna-play-header {
+      gap: 0.45rem;
+    }
+
+    .genna-play-header__actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .genna-play-header__actions .button {
+      min-width: 0;
+      padding-inline: 0.4rem;
+      font-size: 0.64rem;
+    }
+
+    .genna-score-strip {
+      grid-template-columns: minmax(3.8rem, 0.8fr) minmax(7.5rem, 1.5fr) minmax(3.8rem, 0.8fr);
+    }
+
+    .genna-score-team {
+      gap: 0.3rem;
+      padding-inline: 0.3rem;
+    }
+
+    .genna-score-team > span {
+      font-size: 0.58rem;
+    }
+
+    .genna-clock-panel small {
+      display: none;
+    }
+
+    .genna-field-caption {
+      font-size: 0.5rem;
+    }
+
+    .genna-field-caption span:last-child {
+      display: none;
+    }
+
+    .genna-controls {
+      grid-template-columns: 8.75rem minmax(0, 1fr);
+      gap: 0.4rem;
+      padding: 0.4rem;
+    }
+
+    .genna-dpad {
+      grid-template-columns: repeat(3, 2.75rem);
+      grid-template-rows: repeat(3, 2.75rem);
+      gap: 0.15rem;
+    }
+
+    .genna-direction {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+
+    .genna-action-pad {
+      gap: 0.3rem;
+    }
+
+    .genna-action {
+      padding-inline: 0.3rem;
+      font-size: 0.72rem;
+    }
+
+    .genna-action--small {
+      font-size: 0.6rem;
+    }
+
+    .genna-action kbd {
+      display: none;
+    }
+
+    .genna-tiebreak-panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .genna-penalty-actions .button {
+      padding-inline: 0.35rem;
+      font-size: 0.7rem;
+    }
+  }
+
+  @media (max-width: 23rem) {
+    .genna-profile-card {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .genna-profile-card__mark {
+      display: none;
+    }
+
+    .genna-controls {
+      grid-template-columns: 8.75rem minmax(0, 1fr);
+    }
+
+    .genna-dpad {
+      grid-template-columns: repeat(3, 2.75rem);
+      grid-template-rows: repeat(3, 2.75rem);
+    }
+
+    .genna-direction {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+
+    .genna-action {
+      font-size: 0.65rem;
+    }
+
+    .genna-penalty-attempts,
+    .genna-key-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .genna-game *,
+    .genna-game *::before,
+    .genna-game *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  .genna-game[data-reduced-motion="true"] .genna-player__stick,
+  .genna-game[data-reduced-motion="true"] .genna-ball__body,
+  .genna-game[data-reduced-motion="true"] .genna-field-overlay {
+    animation: none !important;
+  }
+
+  @media print {
+    .genna-controls,
+    .genna-clock-rates,
+    .genna-play-header__actions,
+    .genna-penalty-actions {
+      display: none;
+    }
+  }
+}

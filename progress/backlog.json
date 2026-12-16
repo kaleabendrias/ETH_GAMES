@@ -76,26 +76,27 @@
     {
       "id": "genna",
       "name": "Genna (ገና)",
-      "status": "implementing",
+      "status": "done",
       "playable": true,
       "evidence": "strong",
       "category": "field ball / folk hockey",
       "region": "Amhara, Shewa, Ethiopian highlands (Christmas season)",
       "researchDoc": "research/genna.md",
       "acceptanceCriteria": "research/genna.md §10",
-      "attempts": 0,
-      "qaReport": null,
+      "attempts": 1,
+      "qaReport": "reports/genna-qa.md",
       "blockedReason": null,
       "notes": [
         "Traditional profile and separate modern exhibition profile (90x45 m, 60 min, overtime, penalties).",
         "No offside or card system presented as traditional.",
-        "Mobile portrait controls must remain reachable."
+        "Mobile portrait controls must remain reachable.",
+        "QA cycle 2 PASS on 2026-12-16: 465/465 tests (317 unit, 98 integration, 50 Chromium E2E); lint, typecheck and production build passed; collision-goal defect closed."
       ]
     },
     {
       "id": "lamlameta",
       "name": "Lamlameta",
-      "status": "pending",
+      "status": "testing",
       "playable": true,
       "evidence": "moderate",
       "category": "mancala / count-and-sow",
@@ -544,5 +545,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-15"
+  "lastUpdated": "2026-12-16"
 }

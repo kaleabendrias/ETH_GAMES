@@ -11,14 +11,16 @@ function renderRoute(initialEntry: string) {
 }
 
 describe('foundation routing', () => {
-  it('separates the playable modules from all 12 pending candidates', async () => {
+  it('separates the playable modules from all 10 pending candidates', async () => {
     renderRoute('/');
 
     expect(await screen.findByTestId('home-page')).toBeInTheDocument();
-    expect(screen.getByText('2 available')).toBeInTheDocument();
-    expect(screen.getAllByTestId('pending-game-card')).toHaveLength(12);
+    expect(screen.getByText('4 available')).toBeInTheDocument();
+    expect(screen.getAllByTestId('pending-game-card')).toHaveLength(10);
     expect(screen.getAllByRole('link', { name: /play game/i }).map((link) => link.getAttribute('href'))).toEqual([
       '/games/gebeta',
+      '/games/genna',
+      '/games/lamlameta',
       '/games/senterej',
     ]);
     expect(screen.queryByTestId('game-root')).not.toBeInTheDocument();
@@ -40,14 +42,33 @@ describe('foundation routing', () => {
     expect(source).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
 
-  it('represents a researched candidate as pending rather than fake gameplay', async () => {
+  it('loads the completed Genna module instead of its former pending page', async () => {
     renderRoute('/games/genna');
+
+    expect(await screen.findByTestId('game-root')).toHaveAttribute('data-game-id', 'genna');
+    expect(await screen.findByTestId('genna-setup')).toBeInTheDocument();
+    expect(screen.getByTestId('profile-traditional')).toBeChecked();
+    expect(screen.getByTestId('profile-exhibition')).not.toBeChecked();
+    expect(screen.queryByTestId('pending-game-page')).not.toBeInTheDocument();
+  });
+
+  it('loads the completed Lamlameta module instead of its former pending page', async () => {
+    renderRoute('/games/lamlameta');
+
+    expect(await screen.findByTestId('game-root')).toHaveAttribute('data-game-id', 'lamlameta');
+    expect(await screen.findByTestId('lamlameta-game')).toBeInTheDocument();
+    expect(screen.getByTestId('lamlameta-board').querySelectorAll('button')).toHaveLength(24);
+    expect(screen.queryByTestId('pending-game-page')).not.toBeInTheDocument();
+  });
+
+  it('represents a researched candidate as pending rather than fake gameplay', async () => {
+    renderRoute('/games/tapata');
 
     expect(await screen.findByTestId('pending-game-page')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'No playable module has been released yet.' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Read rules & acceptance criteria' })).toHaveAttribute(
       'href',
-      '/research/genna#full-dossier',
+      '/research/tapata#full-dossier',
     );
     expect(screen.queryByTestId('game-root')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /restart game/i })).not.toBeInTheDocument();

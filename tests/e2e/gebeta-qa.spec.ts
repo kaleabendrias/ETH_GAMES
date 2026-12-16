@@ -188,7 +188,7 @@ test('QA browser: 320px and 375px boards fit the viewport and retain usable pit 
 test('QA browser: registry route and game-information sources regress without console errors', async ({ page }) => {
   const errors = captureBrowserErrors(page);
   await page.goto('/');
-  await expect(page.getByText('2 available', { exact: true })).toBeVisible();
+  await expect(page.getByText('3 available', { exact: true })).toBeVisible();
   await page.locator('a[href="/games/gebeta"]').filter({ hasText: /play game/i }).click();
   await expect(page).toHaveURL(/\/games\/gebeta$/);
   await expect(page.getByTestId('game-root')).toHaveAttribute('data-game-id', 'gebeta');
