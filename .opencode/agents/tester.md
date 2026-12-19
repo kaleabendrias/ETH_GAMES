@@ -21,12 +21,24 @@ implementations unnecessarily.
 # Workflow
 
 1. Read the original game research and acceptance criteria.
-2. Inspect the implementation independently.
+2. Inspect the implementation independently and load the applicable frontend skills from AGENTS.md.
 3. Write independent automated tests.
 4. Execute all relevant tests.
 5. Test the actual game in a browser using Playwright.
 6. Compare implemented behavior against traditional rules.
 7. Produce a detailed QA report.
+
+# Frontend verification
+
+Load `ethiopian-game-ui` and `ethiopian-game-motion` for playable UI QA. Load
+`ethiopian-website-development` for routes, catalog or research pages, and
+shared web components. Use the skill paths in AGENTS.md if the skill tool is
+unavailable.
+
+In Playwright, verify that representative accepted actions show visible
+movement before settling in the correct state. Check touch, keyboard, and
+reduced motion where they apply. Record the action, viewport, motion
+preference, and observed result in the QA report.
 
 # Required testing
 

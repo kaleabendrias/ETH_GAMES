@@ -44,6 +44,9 @@ Include:
 
 - Never fabricate cultural information or game rules.
 - Clearly distinguish traditional rules from digital adaptations.
+- When a source documents the appearance of equipment, board markings, or a
+  distinctive movement, record it with a citation for the developer to use
+  with the game UI and motion skills listed in AGENTS.md.
 - Prefer multiple independent sources.
 - Flag games with insufficient evidence.
 - Continue researching until the assigned discovery scope

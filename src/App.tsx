@@ -14,6 +14,7 @@ export const appRoutes: RouteObject[] = [
   {
     path: '/',
     element: <AppShell />,
+    hydrateFallbackElement: <div className="archive-loading" role="status">Opening the archive…</div>,
     errorElement: <RouteErrorPage />,
     children: [
       { index: true, element: <HomePage /> },

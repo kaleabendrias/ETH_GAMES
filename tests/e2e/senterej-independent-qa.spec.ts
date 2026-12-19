@@ -292,8 +292,8 @@ test('independent browser QA: dossier exposes every acceptance criterion and unc
 test('independent browser QA: catalog, Gebeta and foundation routes regress cleanly', async ({ page }) => {
   const errors = captureErrors(page);
   await page.goto('/');
-  await expect(page.getByText('3 available', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: /play game/i })).toHaveCount(3);
+  await expect(page.getByText('4 available', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: /play game/i })).toHaveCount(4);
   await page.locator('a[href="/games/gebeta"]').filter({ hasText: /play game/i }).click();
   await expect(page.getByTestId('game-root')).toHaveAttribute('data-game-id', 'gebeta');
   await page.getByTestId('start-game').click();

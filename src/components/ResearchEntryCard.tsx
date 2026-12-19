@@ -4,15 +4,17 @@ import type { ResearchEntry } from '../data/researchEntries';
 import { cx } from '../lib/cx';
 import { Badge } from './Badge';
 import { EvidenceBadge } from './EvidenceBadge';
+import { gameRegistry, getGameById } from '../games/registry';
 import { getResearchStatus } from '../lib/research';
 
 export function ResearchEntryCard({ entry }: { readonly entry: ResearchEntry }) {
   const titleId = useId();
   const blocked = entry.playability === 'blocked';
+  const playable = getGameById(gameRegistry, entry.id) !== undefined;
   const status = getResearchStatus(entry);
   const statusLabel =
     status === 'playable'
-      ? 'Playable candidate'
+      ? playable ? 'Playable now' : 'Playable candidate'
       : status === 'partial'
         ? 'Partial evidence'
         : status === 'non-game'
@@ -36,38 +38,17 @@ export function ResearchEntryCard({ entry }: { readonly entry: ResearchEntry }) 
       <h3 id={titleId} className="research-card__title">
         <Link to={`/research/${entry.id}`}>{entry.title}</Link>
       </h3>
-      {entry.altNames.length === 0 ? null : (
-        <p className="research-card__alt">Also known as {entry.altNames.join(' · ')}</p>
-      )}
-
-      <p className="research-card__status">{entry.statusDetail}</p>
-
-      <dl className="research-card__meta">
-        <div>
-          <dt>Category</dt>
-          <dd>{entry.category}</dd>
-        </div>
-        <div>
-          <dt>Region</dt>
-          <dd>{entry.region}</dd>
-        </div>
-        <div>
-          <dt>Evidence note</dt>
-          <dd>{entry.evidenceNote}</dd>
-        </div>
-      </dl>
-
+      <p className="research-card__alt">{entry.category}</p>
       <p className="research-card__summary">{entry.summary}</p>
-
+      <p className="research-card__region">{entry.region}</p>
       {blocked && entry.blockedReason !== null ? (
-        <div className="research-card__blocked">
-          <h4>Why it is not playable</h4>
+        <details className="research-card__blocked">
+          <summary>Why it is not playable</summary>
           <p>{entry.blockedReason}</p>
-        </div>
+        </details>
       ) : null}
-
       <div className="research-card__footer">
-        <code>{entry.dossierPath}</code>
+        {playable && <Link to={`/games/${entry.id}`}>Play {entry.title.split(' (')[0]}</Link>}
         <Link
           to={`/research/${entry.id}`}
           aria-label={`Read the research dossier for ${entry.title}`}

@@ -96,15 +96,15 @@
     {
       "id": "lamlameta",
       "name": "Lamlameta",
-      "status": "testing",
+      "status": "fixing",
       "playable": true,
       "evidence": "moderate",
       "category": "mancala / count-and-sow",
       "region": "Konso (Olanta area), South Ethiopia",
       "researchDoc": "research/lamlameta.md",
       "acceptanceCriteria": "research/lamlameta.md §10",
-      "attempts": 0,
-      "qaReport": null,
+      "attempts": 1,
+      "qaReport": "reports/lamlameta-qa.md",
       "blockedReason": null,
       "notes": [
         "2x12 board, two seeds per pit, skip-two rule, capture of every two-seed pit from own empty pit.",

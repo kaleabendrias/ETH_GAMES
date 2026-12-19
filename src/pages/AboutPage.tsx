@@ -12,11 +12,9 @@ export function AboutPage() {
     <div className="about-page">
       <header className="simple-page-header">
         <p className="eyebrow">About the collection</p>
-        <h1>Cultural accuracy is a feature, not a footnote.</h1>
+        <h1>How tradition shapes play</h1>
         <p className="lede">
-          Ethiopian Traditional Games is a research-led digital collection. It distinguishes documented
-          tradition, historical reconstruction and modern adaptation instead of presenting them as one
-          universal rule set.
+          In one version of Gebeta, players collect groups of four seeds. In another, they compete for control of the pits. We keep those differences alive by letting you choose the rules before you play.
         </p>
         <div className="button-row">
           <Link className={buttonClassName('primary', 'md')} to="/research">
@@ -34,15 +32,15 @@ export function AboutPage() {
           <dd>{stats.total}</dd>
         </div>
         <div>
-          <dt>Playable modules now</dt>
+          <dt>Games to play</dt>
           <dd>{gameRegistry.length}</dd>
         </div>
         <div>
-          <dt>Candidates pending</dt>
+          <dt>Awaiting development</dt>
           <dd>{stats.playable - gameRegistry.length}</dd>
         </div>
         <div>
-          <dt>Held evidence cards</dt>
+          <dt>Other records</dt>
           <dd>{stats.blocked}</dd>
         </div>
       </dl>
@@ -75,11 +73,9 @@ export function AboutPage() {
         </section>
         <section className="policy-card" aria-labelledby="policy-release">
           <span className="policy-card__number" aria-hidden="true">04</span>
-          <h2 id="policy-release">Playable means complete</h2>
+          <h2 id="policy-release">From research to play</h2>
           <p>
-            A ready module needs a real rule engine, valid-move prevention, correct outcomes, instructions,
-            restart and replay, accessible controls, responsive layouts and developer tests before
-            independent quality review.
+            We check moves, scoring and endings against the documented rules. The digital versions include keyboard and touch controls, instructions and a way to start again.
           </p>
         </section>
       </div>
@@ -87,18 +83,17 @@ export function AboutPage() {
       <section className="method-note" aria-labelledby="method-title">
         <div>
           <p className="eyebrow">Research limits</p>
-          <h2 id="method-title">An exhausted web search is not an exhausted culture.</h2>
+          <h2 id="method-title">What the archive cannot tell us</h2>
         </div>
         <div>
           <p>
-            The completed two-pass research covers 28 deduplicated entries. Its accessible-source discovery
-            scope is exhausted, but important gaps require field interviews, community review, offline
-            archives and original publications. Those limits are recorded rather than hidden.
+            Published accounts can miss how a game changes between families and communities.
+            Some questions still need conversations with players, community review and access to original publications.
           </p>
           <p>
-            No backend account or uploaded personal data is needed to browse this foundation. Game modules
-            are loaded independently, while all research shown here comes from version-controlled local
-            dossiers.
+            The illustrations are original digital interpretations. The interlaced ornament takes inspiration from
+            Ethiopian manuscript borders known as <a href="https://www.metmuseum.org/art/collection/search/307602">haräg</a>.
+            The six dots in the collection mark echo the pits in a Gebeta board.
           </p>
           <Link className="text-link" to="/research/summary">
             Review access limits and unresolved questions <span aria-hidden="true">→</span>
@@ -107,8 +102,8 @@ export function AboutPage() {
       </section>
 
       <section className="accessibility-note" aria-labelledby="accessibility-title">
-        <p className="eyebrow">Shared interface commitments</p>
-        <h2 id="accessibility-title">Built for keyboards, small screens and careful reading.</h2>
+        <p className="eyebrow">Accessibility</p>
+        <h2 id="accessibility-title">Playing and reading on your device</h2>
         <ul>
           <li>Semantic landmarks, labelled controls, visible focus states and a skip-to-content link.</li>
           <li>Mobile-first layouts, 44-pixel minimum control targets and horizontally scrollable data tables.</li>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useRef, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/Button';
 import { ResultPanel } from '../../components/ResultPanel';
@@ -23,12 +23,14 @@ import {
   sow,
 } from './engine';
 import type {
+  GameEvent,
   GebetaState,
   PankhurstState,
   ProfileId,
   RefillPlan,
   RuleResult,
 } from './types';
+import { SeedTrail } from './SeedTrail';
 import './gebeta.css';
 
 const PROFILE_NAMES: Record<ProfileId, string> = {
@@ -182,8 +184,10 @@ function SeedMarkers({ count }: { readonly count: number }) {
   );
 }
 
-function Board({ state, onSow }: { readonly state: GebetaState; readonly onSow: (pit: number) => void }) {
+function Board({ state, events, onSow }: { readonly events: readonly GameEvent[]; readonly state: GebetaState; readonly onSow: (pit: number) => void }) {
   const legal = useMemo(() => new Set(legalPits(state)), [state]);
+  const source = events.find((event) => event.kind === 'sow')?.pit;
+  const landing = events.findLast((event) => event.pit !== undefined)?.pit;
   const renderPit = (pit: number) => {
     const count = state.pits[pit] ?? 0;
     const weg = (state.profile === 'pankhurst' ? state.wegOwners[pit] : null) ?? null;
@@ -207,6 +211,9 @@ function Board({ state, onSow }: { readonly state: GebetaState; readonly onSow: 
         className="gebeta-pit"
         key={pit}
         data-testid={`pit-${pit}`}
+        data-pit={pit}
+        data-origin={source === pit}
+        data-arrival={landing === pit}
         data-legal={legal.has(pit)}
         data-weg={weg === null ? undefined : weg + 1}
         aria-label={description}
@@ -239,6 +246,7 @@ function Board({ state, onSow }: { readonly state: GebetaState; readonly onSow: 
         <div className="gebeta-row gebeta-row--top">{[11, 10, 9, 8, 7, 6].map(renderPit)}</div>
         <div className="gebeta-board__direction" aria-hidden="true"><span>← opponent row</span><span>your row →</span></div>
         <div className="gebeta-row">{[0, 1, 2, 3, 4, 5].map(renderPit)}</div>
+        <SeedTrail events={events} />
         <div className="gebeta-row-label"><span>Player 1</span><span>Bottom row</span></div>
       </div>
       <p className="gebeta-board-help">Buttons name each pit’s count, owner and weg status. Enabled owned pits are legal; activating your own weg explains why it is rejected.</p>
@@ -311,13 +319,21 @@ export default function GebetaGame({ onAnnounce, initialState }: GebetaGameProps
   const [choice, setChoice] = useState<ProfileId>(initialState?.profile ?? 'modern');
   const [state, setState] = useState<GebetaState | null>(initialState ?? null);
   const [feedback, setFeedback] = useState('Choose a profile to begin.');
+  const [events, setEvents] = useState<readonly GameEvent[]>([]);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     onAnnounce?.(feedback);
   }, [feedback, onAnnounce]);
 
+  const game = useRef<HTMLDivElement>(null);
+  const playing = state !== null;
+  useEffect(() => {
+    if (playing) game.current?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+  }, [playing]);
+
   const start = (profile: ProfileId) => {
+    setEvents([]);
     setState(createGame(profile));
     setFailed(false);
     setFeedback(profile === 'modern'
@@ -331,6 +347,7 @@ export default function GebetaGame({ onAnnounce, initialState }: GebetaGameProps
       setFeedback(result.error.message);
       return;
     }
+    setEvents(result.events);
     setState(result.state);
     setFailed(false);
     setFeedback(result.events.at(-1)?.message ?? 'Move applied.');
@@ -363,7 +380,7 @@ export default function GebetaGame({ onAnnounce, initialState }: GebetaGameProps
       }));
 
   return (
-    <div className="gebeta-game" data-testid="gebeta-game" data-profile={state.profile}>
+    <div ref={game} className="gebeta-game" data-testid="gebeta-game" data-profile={state.profile}>
       <header className="gebeta-play-header">
         <div>
           <p className="eyebrow">Selected ruleset</p>
@@ -382,7 +399,7 @@ export default function GebetaGame({ onAnnounce, initialState }: GebetaGameProps
       </StatusBar>
 
       <Scoreboard label={state.profile === 'modern' ? 'Captured counters' : 'Match territory and current-round stores'} players={players} />
-      <Board state={state} onSow={(pit) => commit(sow(state, pit))} />
+      <Board events={events} state={state} onSow={(pit) => commit(sow(state, pit))} />
 
       <div className="gebeta-actions">
         {state.profile === 'pankhurst' && state.phase === 'opening' ? (

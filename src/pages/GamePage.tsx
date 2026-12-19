@@ -75,9 +75,7 @@ function GameAvailabilityPage({ entry }: { readonly entry: ResearchEntry }) {
         {pending ? (
           <>
             <p>
-              Research supports a careful implementation, but the independent rule engine, accessible
-              interface, replay flow and acceptance tests still need to be completed and independently
-              checked. This route deliberately does not substitute a demo or generic game.
+              You can read the recorded rules and explore regional accounts in the research archive.
             </p>
             <p>
               <strong>Research assessment:</strong> {entry.statusDetail}.

@@ -1,5 +1,4 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { Badge } from '../components/Badge';
 import { buttonClassName } from '../components/Button';
 import { EmptyState } from '../components/EmptyState';
 import { ResearchEntryCard } from '../components/ResearchEntryCard';
@@ -75,15 +74,14 @@ export function ResearchPage() {
     <div className="research-page" data-testid="research-page">
       <header className="archive-hero">
         <div>
-          <p className="eyebrow">Open evidence archive</p>
-          <h1>Research before rules.</h1>
+          <p className="eyebrow">Ethiopian games</p>
+          <h1>Research archive</h1>
           <p className="lede">
-            Browse every documented entry, including games that cannot yet be reconstructed.
-            Sources, regional context, disputed details and missing evidence stay visible.
+            Trace a game through its local names, regional rules and the people who recorded it. Each entry links to its sources and marks where accounts differ.
           </p>
         </div>
         <div className="archive-hero__actions">
-          <Badge tone="positive">Research complete</Badge>
+
           <Link className="text-link" to="/research/summary">
             Read methodology &amp; scope <span aria-hidden="true">→</span>
           </Link>
@@ -112,10 +110,10 @@ export function ResearchPage() {
       <section className="archive-section" aria-labelledby="archive-title">
         <div className="section-heading section-heading--row">
           <div>
-            <p className="eyebrow">28 dossiers · 11 sections each</p>
-            <h2 id="archive-title">Evidence catalog</h2>
+            <p className="eyebrow">Browse by name, region or category</p>
+            <h2 id="archive-title">All entries</h2>
           </div>
-          <p className="section-heading__note">Nothing here is hidden behind a play button.</p>
+
         </div>
 
         <div className="catalog-tools catalog-tools--research" role="search" aria-label="Filter research entries">

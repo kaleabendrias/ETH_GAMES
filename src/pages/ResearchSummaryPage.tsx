@@ -23,11 +23,10 @@ export function ResearchSummaryPage() {
         <span aria-current="page">Methodology &amp; scope</span>
       </nav>
       <header className="simple-page-header">
-        <p className="eyebrow">Pass-two research summary</p>
-        <h1>Methodology, coverage &amp; limitations.</h1>
+        <p className="eyebrow">Research archive</p>
+        <h1>How we researched the games</h1>
         <p className="lede">
-          The complete research summary records discovery methods, access limits, deduplication,
-          evidence classifications, unresolved questions and the scope-exhaustion assessment.
+          See which sources we consulted, how we compared accounts of the same game and which questions remain open.
         </p>
       </header>
       <MarkdownContent source={summary} className="markdown-content summary-document" />

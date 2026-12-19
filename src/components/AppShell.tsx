@@ -23,20 +23,29 @@ function skipToMain(event: MouseEvent<HTMLAnchorElement>): void {
 
 export function AppShell() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
   const location = useLocation();
-  const previousPathname = useRef(location.pathname);
+  const previousPathname = useRef<string | null>(null);
 
   useEffect(() => {
     if (previousPathname.current === location.pathname) {
       return;
     }
 
+    const firstVisit = previousPathname.current === null;
     previousPathname.current = location.pathname;
     setMenuOpen(false);
+    const anchor = location.hash && document.getElementById(location.hash.slice(1));
+    if (anchor) {
+      anchor.focus({ preventScroll: true });
+      anchor.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+      return;
+    }
+    if (firstVisit) return;
     const main = document.getElementById('main-content');
     main?.focus({ preventScroll: true });
-    main?.scrollIntoView?.({ block: 'start' });
-  }, [location.pathname]);
+    document.querySelector('.site')?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     if (!menuOpen) {
@@ -45,6 +54,7 @@ export function AppShell() {
 
     const closeOnEscape = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') {
+        toggle.current?.focus();
         setMenuOpen(false);
       }
     };
@@ -65,13 +75,13 @@ export function AppShell() {
             <BrandMark />
             <span className="brand__text">
               <span className="brand__name">Ethiopian Games</span>
-              <span className="brand__subtitle">A traditional games collection</span>
             </span>
           </Link>
 
           <button
             type="button"
             className="nav-toggle"
+            ref={toggle}
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
             onClick={() => setMenuOpen((open) => !open)}
@@ -98,7 +108,7 @@ export function AppShell() {
                     to={item.to}
                     end={item.end}
                     className={({ isActive }) =>
-                      cx('site-nav__link', isActive && 'site-nav__link--active')
+                      cx('site-nav__link', (isActive || (item.end && location.pathname.startsWith('/games/'))) && 'site-nav__link--active')
                     }
                     onClick={() => setMenuOpen(false)}
                   >
@@ -118,21 +128,16 @@ export function AppShell() {
       <footer className="site-footer">
         <div className="site-footer__inner container">
           <div className="site-footer__statement">
-            <p className="site-footer__brand">Ethiopian Traditional Games</p>
-            <p>
-              A research-led collection. Games appear only after their documented rules,
-              regional variants and sources have been reviewed and tested.
-            </p>
+            <Link className="brand" to="/">
+              <BrandMark />
+              <span className="brand__name">Ethiopian Games</span>
+            </Link>
           </div>
           <nav className="site-footer__nav" aria-label="Footer navigation">
             <Link to="/">Game catalog</Link>
             <Link to="/research">Research archive</Link>
             <Link to="/about">Accuracy policy</Link>
           </nav>
-          <p className="site-footer__note">
-            No invented rules under traditional names. Research dossiers are stored in the
-            repository under <code>research/</code>.
-          </p>
           <p className="site-footer__copyright">
             © {new Date().getFullYear()} Ethiopian Traditional Games Platform
           </p>

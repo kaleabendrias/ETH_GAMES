@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { GameSound } from '../../components/GameSound';
+import { useContext, useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from '../../components/Button';
 import { ResultPanel } from '../../components/ResultPanel';
 import { StatusBar } from '../../components/StatusBar';
@@ -92,6 +93,14 @@ export default function GennaGame({ onAnnounce, initialState }: GennaGameProps) 
   const announcedEvent = useRef(0);
   const reducedMotion = useReducedMotion();
   const matchActive = state !== null;
+  const play = useContext(GameSound);
+  const match = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (matchActive) {
+      match.current?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+      match.current?.querySelector<HTMLElement>('.genna-field-frame')?.focus({ preventScroll: true });
+    }
+  }, [matchActive, controlsRevision]);
 
   const clearHeldControls = useCallback(() => {
     keyboardDirections.current.clear();
@@ -125,10 +134,15 @@ export default function GennaGame({ onAnnounce, initialState }: GennaGameProps) 
     if (state === null) return;
     const latest = state.events.at(-1);
     if (latest !== undefined && latest.id > announcedEvent.current) {
+      if (state.events.some((event) => event.id > announcedEvent.current && event.kind === 'goal')) {
+        play('goal');
+      } else if (latest.kind === 'ritual' || latest.kind === 'restart') {
+        play('tap');
+      }
       announcedEvent.current = latest.id;
       onAnnounce?.(latest.message);
     }
-  }, [state, onAnnounce]);
+  }, [state, onAnnounce, play]);
 
   useEffect(() => {
     if (!matchActive) return undefined;
@@ -280,6 +294,7 @@ export default function GennaGame({ onAnnounce, initialState }: GennaGameProps) 
 
   return (
     <div
+      ref={match}
       className="genna-game"
       data-testid="genna-game"
       data-profile={state.config.profile}

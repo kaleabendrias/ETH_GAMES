@@ -1,0 +1,350 @@
+@font-face {
+  font-family: "Cormorant";
+  src: url(/fonts/cormorant-garamond.woff2) format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant";
+  src: url(/fonts/cormorant-italic.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url(/fonts/dm-sans.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ethiopic";
+  src: url(/fonts/noto-serif-ethiopic.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+1200-139F,U+2D80-2DDF,U+AB00-AB2F;
+}
+:root {
+  --night: #081320;
+  --midnight: #101f30;
+  --brass: #e9bd7b;
+  --cream: #fff5df;
+  --hairline: #dfba7b45;
+  --display: "Cormorant", "Ethiopic", Georgia, serif;
+  --forest: #1c4353;
+  --forest-deep: #0e2538;
+  --forest-light: #e3ecef;
+  --ink: #203447;
+  --ink-soft: #50606c;
+  --gold: #925121;
+  --gold-bright: #e6ab50;
+  --line: #d9d1c1;
+  --line-strong: #b9ae9a;
+  --canvas: #f5f1e8;
+  --paper: #fffcf5;
+  --shadow-sm: 0 3px 14px #1d263207;
+  --shadow-md: 0 14px 32px #1d263214;
+  --radius-md: .7rem;
+  --radius-lg: .9rem;
+  color: var(--ink);
+  font-family: "DM Sans", "Ethiopic", sans-serif;
+}
+body { background: var(--canvas) }
+h1,h2,h3,h4 { font-family: var(--display); letter-spacing: -.015em }
+.site-header, .site-footer { background: var(--night); border-color: var(--hairline) }
+.site-header { position: relative; backdrop-filter: none; box-shadow: none }
+.site-header__inner { min-height: 4.75rem }
+.brand, .brand:hover, .site-footer .brand { color: var(--cream); text-decoration: none }
+.brand__name { font: 700 1.65rem/1 var(--display); letter-spacing: -.025em }
+.brand-mark { width: 2.7rem; height: 2.7rem }
+.site-nav__link, .nav-toggle { color: #ebe8e0; font-weight: 500 }
+.nav-toggle { border-color: var(--hairline); border-radius: .45rem }
+.site-nav__link { position: relative; border-radius: 0; font-size: .96rem }
+.site-nav__link:hover, .site-nav__link--active { color: var(--brass); background: none }
+.site-nav__link--active::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  background: var(--brass);
+  inset: auto 1rem 0;
+}
+.site-footer { border-top: 1px solid var(--hairline) }
+.site-footer__inner { padding-block: 2rem; align-items: center }
+.site-footer__nav a { font-size: .88rem; text-decoration: none }
+.site-footer__nav a:hover { color: var(--brass) }
+.site-footer .site-footer__copyright { color: #aebac3; font-size: .8rem; border-top: 1px solid var(--hairline); padding-top: 1.2rem }
+.button { border-radius: .45rem }
+.site-main:has(.home-page, .about-page, .research-page) { padding-top: 0 }
+.site:has(.home-page) { background: var(--night) }
+.site-main:has(.home-page) { width: 100% }
+.home-page > :not(.panorama), .container { width: min(100% - 3rem, var(--content)); margin-inline: auto }
+.home-page { color: #d2d8de }
+.panorama {
+  background: linear-gradient(0deg,var(--night),transparent 15%),linear-gradient(90deg,#07121ff2, #07121f88 32%,transparent 56%), url(/art/highlands.webp) center / cover;
+  position: relative;
+  min-height: clamp(25rem,31.5vw,39rem);
+  display: grid;
+  align-items: center;
+}
+.panorama__copy { padding-block: 2.3rem 3.2rem }
+.inscription { display: flex; gap: 1rem; align-items: center; font: 500 1rem "Ethiopic",serif; letter-spacing: .15em; color: var(--brass) }
+.inscription::after { content:""; background: url(/art/interlace.svg) center / auto 12px repeat-x; width: 6rem; height: 12px }
+.panorama h1 { font-size: clamp(4rem,6.4vw,6.7rem); color: var(--cream); letter-spacing: -.035em; line-height: .98; margin: 1rem 0 1.25rem; font-weight: 600 }
+.panorama h1 em { display: block; font-size: .83em; color: #ffcf84; font-weight: 600 }
+.panorama__intro { max-width: min(43%,26rem); color: #e8e6e0; font-size: 1.05rem; line-height: 1.6 }
+.panorama__actions { display: flex; align-items: center; gap: 1.7rem; margin-top: 1.7rem }
+.panorama__actions a { display: inline-flex; gap: .65rem; align-items: center; min-height: 3.1rem; font-size: .92rem; font-weight: 650; text-decoration: none; color: var(--cream) }
+.panorama__actions a:last-child:hover { color: var(--brass) }
+.panorama__actions svg { color: var(--brass) }
+.panorama__actions .button, .game-toolbar .button--primary, .about-page header .button--primary {
+  color: #151c23;
+  background: linear-gradient(115deg,#ffdb94,#e7b368);
+  padding-inline: 1.4rem;
+  border: 1px solid #ffdc9d;
+}
+.panorama__actions .button:hover,.about-page header .button--primary:hover,.game-toolbar .button--primary:hover { background: #ffe7b9 }
+.panorama__actions .button span { font-size: 1.3rem }
+#catalog { border: none; padding-block: 1.3rem 3.8rem; scroll-margin-top: -4rem }
+.collection-heading { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.35rem }
+.collection-heading h2, .home-page .section-heading h2, .research-bridge h2 { font-size: clamp(2rem,3.2vw,2.7rem); margin: 0; color: var(--cream); font-weight: 600 }
+.collection-count { color: #b9c2ce; font-size: .84rem; border-left: 1px solid var(--hairline); padding-left: 1.1rem }
+.collection-search {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  border: 1px solid #ffffff35;
+  border-radius: .5rem;
+  background: #ffffff05;
+}
+.collection-search label { margin-left: .9rem; color: #a2b0be }
+.collection-search input { min-width: 0; width: 11rem; background: none; color: white; border: 0; font-size: .9rem; padding-inline: .7rem; height: 44px; color-scheme: dark }
+.collection-search input::placeholder { color: #b5bfca }
+.collection-search:focus-within { border-color: var(--brass) }
+.collection-search button, .filter-status button { background: none; color: var(--brass); cursor: pointer; border: none; min-height: 44px; min-width: 46px; display: grid; place-items: center }
+.collection-search button { border-left: 1px solid #fff2 }
+.collection-search button:hover,.collection-search button[aria-expanded=true] { background: var(--hairline) }
+.filter-status { display: flex; align-items: center; gap: 1rem; font-size: .9rem; margin-bottom: .5rem }
+#game-filters .catalog-tools { background: var(--canvas); grid-template-columns: 1fr 1fr auto; align-items: end }
+.game-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.25rem }
+.game-card {
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--midnight);
+  border: 1px solid #e4b67555;
+  border-radius: .8rem;
+  box-shadow: 0 14px 28px #0003;
+}
+.game-card img { width: 100%; height: auto; aspect-ratio: 1.55; object-fit: cover }
+.game-card__copy { position: relative; padding: 1.05rem 1.2rem 1.25rem; border-top: 1px solid var(--hairline) }
+.game-card__type { display: flex; gap: .7rem; align-items: center; color: var(--brass); font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; min-height: 1.3rem }
+.game-card__type span { border-left: 1px solid var(--hairline); padding-left: .7rem; font-size: .8rem; line-height: 1; letter-spacing: .05em }
+.game-card__title { font-size: clamp(1.85rem,2.45vw,2.25rem); margin: .22rem 0 .35rem; font-weight: 600 }
+.game-card__title a { color: var(--cream) }
+.game-card__title a::after { content: ""; position: absolute; inset: -30rem 0 0 }
+.game-card__copy p { color: #becad3; font-size: .81rem }
+.game-card__action {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 1.05rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  margin: 0;
+  border: 1px solid #e9bd7b88;
+  color: var(--brass);
+  background: var(--midnight);
+}
+.game-card:is(:hover,:focus-within) { border-color: var(--brass) }
+.game-card:is(:hover,:focus-within) .game-card__action { background: var(--brass); color: var(--night) }
+.game-card:focus-within { outline: 2px solid var(--brass); outline-offset: 3px }
+.home-page .pending-section { padding-block: 3rem 4rem; border-color: var(--hairline) }
+.home-page .eyebrow { color: var(--brass) }
+.pending-section .section-heading__lead { color: #bdc7d4; margin-top: .55rem }
+.pending-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 3rem }
+.pending-card { padding: 1rem 2rem 1rem 0; background: none; box-shadow: none; border: none; border-bottom: 1px solid #fff2; border-radius: 0; position: relative; flex-direction: row; align-items: center; justify-content: space-between; gap: 1rem }
+.pending-card h3 { font-size: 1.45rem; margin: 0; flex: none; max-width: 63% }
+.pending-card a { color: var(--cream) }
+.pending-card a::after { content: ""; position: absolute; inset: 0 }
+.pending-card p { color: #adb9c7; font-size: .77rem; text-align: right }
+.pending-card span { position: absolute; right: .1rem; pointer-events: none; color: var(--brass) }
+.pending-card:hover a { color: var(--brass) }
+.research-bridge { background: linear-gradient(90deg,#06101a55,transparent),url(/art/archive.webp) center / cover; border: 1px solid var(--hairline); grid-template-columns: 1fr }
+.research-bridge p:not(.eyebrow) { color: #d4dce3; max-width: min(50%,34rem); margin-top: .65rem }
+.research-bridge .button--ghost { color: var(--cream) }
+.research-bridge .button--ghost:hover { background: #fff2 }
+@media (prefers-reduced-motion: no-preference) {
+  .game-card, .game-card img, .game-card__action { transition: transform .45s ease, background .25s, color .25s, border-color .25s }
+  .game-card:hover { transform: translateY(-4px) }
+  .game-card:hover img { transform: scale(1.045) }
+  .panorama__copy { animation: arrive .65s ease-out }
+  @keyframes arrive { from { opacity: .35; transform: translateY(10px) } }
+}
+@media (max-width: 1020px) {
+  .game-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .panorama {
+    background-position: 70% center;
+    background-image: linear-gradient(0deg,var(--night),transparent 15%), linear-gradient(90deg,#07121fe6 15%,#07121fb3 42%,transparent 70%),url(/art/highlands.webp);
+    min-height: 22rem;
+  }
+  .panorama__copy { padding-block: 1.7rem 2.3rem }
+  .panorama__actions a { font-size: .83rem }
+  .panorama__actions .button { padding-inline: .9rem }
+  .panorama__actions a:last-child { text-shadow: 0 1px 4px #000 }
+  .panorama h1 { font-size: 6.9vw }
+  .panorama__intro { max-width: 46% }
+  .panorama__actions { gap: 1rem }
+}
+@media (max-width: 760px) {
+  .home-page > :not(.panorama), .container { width: calc(100% - 2rem) }
+  .site-header__inner { min-height: 4rem }
+  .brand { gap: .45rem }
+  .brand__name { font-size: 1.35rem }
+  .brand-mark { width: 2.2rem; height: 2.2rem }
+  .nav-toggle { padding: .35rem .6rem; font-size: .76rem }
+  .panorama {
+    min-height: 0;
+    background: linear-gradient(0deg,var(--night) 0%,transparent 8%), linear-gradient(180deg,var(--night) 0%,transparent 32%) right bottom / 100% 60vw no-repeat, url(/art/highlands.webp) 97% bottom / auto 60vw no-repeat;
+  }
+  .panorama__copy { padding-block: 1.6rem 53vw }
+  .panorama h1 { font-size: clamp(2.9rem,12vw,4.8rem); margin: .8rem 0 }
+  .inscription { font-size: .8rem }
+  .panorama__intro { max-width: 28rem; font-size: .95rem }
+  .panorama__actions { margin-top: 1rem; gap: .85rem; flex-wrap: wrap }
+  .panorama__actions a { font-size: .82rem; gap: .4rem; min-height: 44px }
+  .panorama__actions .button { padding-inline: .85rem }
+  .collection-heading { flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem }
+  .collection-count { margin-left: auto; padding: 0; border: 0 }
+  .collection-search { width: 100% }
+  .collection-search input { flex: 1; font-size: 1rem }
+  .game-grid { gap: .8rem }
+  #game-filters .catalog-tools, .pending-grid { grid-template-columns: 1fr }
+  .home-page .pending-section { padding-block: 2rem }
+  .research-bridge { background-position: 75% center; background-image: linear-gradient(90deg,#081320 10%,#081320aa),url(/art/archive.webp) }
+  .research-bridge p:not(.eyebrow) { max-width: 100% }
+}
+@media (max-width: 540px) {
+  .game-card__copy { padding: .7rem .7rem 1rem }
+  .game-card__type { font-size: .58rem; letter-spacing: .06em }
+  .game-card__type span { display: none }
+  .game-card__action { right: .45rem; top: -.55rem }
+  .game-card__title { font-size: 1.7rem }
+  .game-card__copy p { font-size: .71rem }
+  .game-card img { aspect-ratio: 1.15 }
+}
+@media (max-width: 370px) {
+  .game-grid { grid-template-columns: 1fr }
+  .game-card img { aspect-ratio: 1.7 }
+  .game-card__action { right: 1rem; top: 45%; width: 44px; height: 44px }
+  .panorama__actions a:last-child svg { display: none }
+  .panorama__actions { gap: .6rem }
+}
+
+/* Reading pages */
+.archive-hero, .simple-page-header, .not-found-page {
+  padding: clamp(2rem,4vw,4.2rem);
+  background: var(--night) url(/art/archive.webp) center / cover;
+  color: var(--cream);
+  border-radius: var(--radius-lg);
+  margin-bottom: 2rem;
+}
+.archive-hero, .about-page .simple-page-header { border-radius: 0 0 var(--radius-lg) var(--radius-lg) }
+.archive-hero { display: block }
+.archive-hero__actions { align-items: flex-start; margin-top: 1.2rem }
+.archive-hero__actions a, :is(.archive-hero,.simple-page-header,.not-found-page) .eyebrow { color: var(--brass) }
+:is(.archive-hero,.simple-page-header,.not-found-page) h1 { color: var(--cream); font-size: clamp(2.7rem,5vw,4.5rem); line-height: 1; max-width: 58%; font-weight: 600 }
+:is(.archive-hero,.simple-page-header,.not-found-page) .lede { max-width: 51%; color: #eee7dd; font-size: 1rem }
+.about-page .simple-page-header {
+  background-image: linear-gradient(90deg,#081320 6%,#081320ed 35%,#08132000 74%), url(/art/lamlameta.webp);
+  background-position: right center;
+  background-size: cover, 67% auto;
+  background-repeat: no-repeat;
+}
+.archive-stats { background: none; border: 0; box-shadow: none; border-radius: 0; border-bottom: 1px solid var(--line); padding-bottom: 1.5rem }
+.archive-stats > div { display: flex; flex-direction: column-reverse; text-align: center; padding: .55rem }
+.archive-stats dd { color: var(--forest-deep); font: 700 2.6rem var(--display) }
+.archive-stats dt { font-size: .83rem }
+.archive-section .section-heading { margin-bottom: 1rem }
+.catalog-tools--research { border-color: var(--line); border-radius: .6rem; background: var(--paper) }
+.catalog-tools--research select, .catalog-tools--research input { border-radius: .4rem; font-weight: 500 }
+.research-card { padding: 1.55rem; border-top: 3px solid #b4864d; border-radius: .5rem; min-width: 0 }
+.research-card__badges { justify-content: start }
+.research-card__title { font-size: 1.95rem; margin-bottom: .15rem }
+.research-card__title a, .pending-card a { text-decoration: none }
+.research-card__alt { color: var(--gold); font-weight: 600; margin-bottom: .4rem; font-size: .83rem }
+.research-card__summary { color: var(--ink); font-size: .95rem; margin-block: .55rem 1rem }
+.research-card__region { color: var(--ink-soft); font-size: .82rem; margin-bottom: 1rem }
+.research-card__blocked { background: #f4eddf; border: none; color: var(--ink); font-size: .85rem }
+.research-card__blocked summary { cursor: pointer; font-weight: 600 }
+.research-card__footer { margin-top: auto; padding-top: .55rem; justify-content: space-between; gap: .5rem; flex-wrap: wrap }
+.research-card__footer a { font-size: .9rem; text-decoration: none }
+.research-card__footer a:last-child { margin-left: auto; color: var(--gold) }
+.policy-card { border: 0; background: transparent; box-shadow: none; padding: .75rem }
+.policy-card__number { font: italic 600 2.1rem var(--display); border-bottom: 1px solid #b4864d; padding-bottom: .35rem; margin-bottom: .8rem; display: block }
+.policy-card h2 { font-size: 1.65rem }
+.policy-card p { font-size: .95rem }
+.method-note,.dossier-section__header { background: var(--midnight); color: #e3e6eb; border-bottom: 4px solid var(--brass) }
+.method-note h2 { color: var(--cream); font-size: 2.5rem }
+.method-note .text-link,.method-note a { color: var(--brass) }
+.evidence-hero h1, .availability-hero h1 { line-height: 1.02; font-size: clamp(2.8rem,6vw,5.4rem) }
+.evidence-hero__copy .eyebrow::before, .availability-hero .eyebrow::before {
+  content: ""; background: url(/art/interlace.svg) repeat-x; display: block;
+  width: 7.5rem; height: 1rem; margin-bottom: 1.5rem; filter: brightness(.72);
+}
+.evidence-summary { border-top: 3px solid #b4864d; box-shadow: var(--shadow-md) }
+.evidence-summary h2 { font: 700 1.65rem var(--display) }
+.availability-hero { padding-block: 2rem }
+.reader { display: grid; grid-template-columns: 14rem minmax(0,1fr); gap: 2rem; align-items: start }
+.reader__nav { position: sticky; top: 1.5rem; max-height: calc(100dvh - 3rem); overflow: auto }
+.reader__nav a { padding: .5rem 1rem .5rem 0; display: block; border-bottom: 1px solid var(--line); font-size: .83rem; line-height: 1.35; text-decoration: none }
+.reader__nav a:hover { text-decoration: underline }
+.reader .markdown-content { margin: 0; max-width: 100%; padding: clamp(1rem,3.4vw,3rem); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper); font-size: 1rem; color: var(--ink); overflow-wrap: anywhere }
+.reader .markdown-content h2 { font-size: 2rem; scroll-margin-top: 1rem }
+.reader .markdown-content h3 { font-size: 1.55rem }
+.reader .markdown-content :first-child { margin-top: 0 }
+.reader .markdown-content th { background: var(--midnight); color: var(--cream) }
+@media (max-width: 900px) {
+  .reader { grid-template-columns: minmax(0,1fr) }
+  .reader__nav { position: static; max-height: none }
+  .reader__nav a { min-height: 44px; display: flex; align-items: center }
+  :is(.archive-hero,.simple-page-header,.not-found-page) { background-position: 58% center }
+  :is(.archive-hero,.simple-page-header,.not-found-page) .lede { max-width: 56% }
+  .about-page .simple-page-header .button-row { max-width: 60% }
+}
+@media (max-width: 680px) {
+  :is(.archive-hero,.simple-page-header,.not-found-page), .about-page .simple-page-header {
+    background-image: linear-gradient(90deg,#081320f5 10%,#081320c9 65%,#08132077), url(/art/archive.webp);
+    background-size: cover;
+    background-position: 80%;
+    padding: 2rem 1.35rem;
+  }
+  .about-page .simple-page-header { background-image: linear-gradient(90deg,#081320f5 10%,#081320bb), url(/art/lamlameta.webp) }
+  :is(.archive-hero,.simple-page-header,.not-found-page) :is(.lede,h1), .about-page .simple-page-header .button-row { max-width: 100% }
+  .research-card { padding: 1rem }
+  .archive-stats dt { font-size: .75rem }
+  .reader .markdown-content { font-size: .93rem }
+}
+@media print {
+  .reader { display: block }
+  .reader__nav { display: none }
+}
+
+.archive-loading { display: grid; place-items: center; min-height: 100dvh; background: var(--night); color: var(--brass); font: 600 1.6rem var(--display) }
+.error-page { background: linear-gradient(#071324aa,#071324ee), url(/art/highlands.webp) center / cover }
+.error-page__card .brand-mark { background: var(--night); border-radius: .4rem; padding: .25rem }
+.not-found-page { max-width: none }
+@media (min-width: 761px) and (max-width: 940px) {
+  .panorama {
+    background-position: right center;
+    background-image: linear-gradient(0deg,var(--night),transparent 15%), linear-gradient(90deg,#07121ff5 5%,#07121fc9 39%,transparent 63%),url(/art/highlands.webp);
+    min-height: 0;
+  }
+  .panorama__copy { padding-block: 1.5rem 2rem }
+  .panorama h1 { font-size: 6.5vw; margin-block: .65rem }
+  .panorama__intro { font-size: .88rem; max-width: 40% }
+  .panorama__actions { margin-top: 1rem }
+  .panorama__actions a { font-size: .77rem; gap: .35rem }
+}

@@ -1,8 +1,8 @@
-import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
+import { GameSound } from '../../components/GameSound';
+import { useContext, forwardRef, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import {
   PIECE_ABBREVIATIONS,
-  PIECE_GLYPHS,
   PIECE_NAMES,
   SHORT_PLAYER_NAMES,
 } from './constants';
@@ -15,6 +15,8 @@ import {
 } from './board';
 import { isInCheck } from './engine';
 import type { LegalMove, Piece, Player, SenterejState } from './types';
+
+import { PieceEmblem } from './PieceEmblem';
 
 interface SenterejBoardProps {
   readonly state: SenterejState;
@@ -32,7 +34,7 @@ export interface SenterejBoardHandle {
 function PieceMark({ piece }: { readonly piece: Piece }) {
   return (
     <span className="senterej-piece" data-piece={piece.kind} data-player={piece.player} aria-hidden="true">
-      <span className="senterej-piece__glyph">{PIECE_GLYPHS[piece.kind]}</span>
+      <PieceEmblem kind={piece.kind} />
       <span className="senterej-piece__abbr">{PIECE_ABBREVIATIONS[piece.kind]}</span>
     </span>
   );
@@ -47,6 +49,35 @@ export const SenterejBoard = forwardRef<SenterejBoardHandle, SenterejBoardProps>
 }, ref) {
   const [focusSquare, setFocusSquare] = useState(12); // e2, a familiar Light starting pawn.
   const boardRef = useRef<HTMLDivElement>(null);
+  const play = useContext(GameSound);
+  const previousLength = useRef(state.history.length);
+  useLayoutEffect(() => {
+    const moved = state.history.length > previousLength.current;
+    previousLength.current = state.history.length;
+    const move = state.lastMove;
+    const board = boardRef.current;
+    if (!moved || !move) return;
+    play(move.captured || move.promotion ? 'capture' : 'piece');
+    if (!board?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const square = (index: number) => board.querySelector<HTMLElement>(`[data-square="${index}"]`)!;
+    const from = square(move.from).getBoundingClientRect();
+    const target = square(move.to);
+    const to = target.getBoundingClientRect();
+    const piece = target.querySelector<HTMLElement>('.senterej-piece')!;
+    const travel = piece.animate([
+      { transform: `translate(${from.x - to.x}px,${from.y - to.y}px)` },
+      { transform: 'translate(0,0)' },
+    ], { duration: 310, easing: 'cubic-bezier(.22,.65,.32,1)' });
+    const layer = target.animate([{ zIndex: 6 }, { zIndex: 6 }], 310);
+    const arrival = move.captured || move.promotion
+      ? piece.animate([{ filter: 'brightness(2)', transform: 'scale(1.22)' }, { filter: 'none', transform: 'scale(1)' }], { delay: 310, duration: 300 })
+      : undefined;
+    return () => {
+      travel.cancel();
+      layer.cancel();
+      arrival?.cancel();
+    };
+  }, [state.history.length, state.lastMove, play]);
   const focusBoardSquare = (square: number) => {
     setFocusSquare(square);
     boardRef.current?.querySelector<HTMLButtonElement>(`[data-square="${square}"]`)?.focus();

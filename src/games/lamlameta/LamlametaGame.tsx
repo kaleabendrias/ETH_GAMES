@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/Button';
 import { ResultPanel } from '../../components/ResultPanel';
@@ -19,12 +19,16 @@ import {
   uniquePits,
 } from './board';
 import { createGame, legalPits, sow } from './engine';
+import { MoveMotion } from './MoveMotion';
+import { playbackDescription, samplePlayback } from './playback';
+import type { MovePlayback, PlaybackFrame } from './playback';
 import type {
   LamlametaState,
   MoveRecord,
   Player,
   RuleResult,
 } from './types';
+import { useMovePlayback } from './useMovePlayback';
 import './lamlameta.css';
 
 const TOP_ROW = [...playerRow(1)].reverse();
@@ -51,6 +55,12 @@ function SeedMarkers({ count }: { readonly count: number }) {
 
 function formatPits(pits: readonly number[]): string {
   return pits.length === 0 ? 'none' : pits.map((pit) => pit + 1).join(', ');
+}
+
+function settledPathDescription(move: MoveRecord | null, previewing: boolean): string {
+  if (move === null) return 'Focus or hover a legal pit to preview its ordered relay path.';
+  const outcome = move.capture === null ? '' : ` · ${move.capture.seeds} captured`;
+  return `${previewing ? 'Preview' : 'Settled path'} · pit ${move.source + 1} → pit ${move.endPit + 1} · ${move.path.length} drops · ${move.relays.length} relay lifts${outcome}.`;
 }
 
 function MoveDetails({
@@ -121,13 +131,28 @@ function MoveDetails({
 
 interface BoardProps {
   readonly state: LamlametaState;
+  readonly pits: readonly number[];
   readonly displayedMove: MoveRecord | null;
   readonly previewing: boolean;
-  readonly onSow: (pit: number) => void;
+  readonly playback: MovePlayback | null;
+  readonly frame: PlaybackFrame | null;
+  readonly onSow: (pit: number) => boolean;
   readonly onPreview: (pit: number | null) => void;
 }
 
-function Board({ state, displayedMove, previewing, onSow, onPreview }: BoardProps) {
+function Board({
+  state,
+  pits,
+  displayedMove,
+  previewing,
+  playback,
+  frame,
+  onSow,
+  onPreview,
+}: BoardProps) {
+  const pitRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const busy = playback !== null && frame !== null;
   const legal = useMemo(() => new Set(legalPits(state)), [state]);
   const skipped = useMemo(
     () => new Set(displayedMove?.skipped.map((entry) => entry.pit) ?? []),
@@ -141,14 +166,26 @@ function Board({ state, displayedMove, previewing, onSow, onPreview }: BoardProp
     () => new Set(displayedMove?.path.map((entry) => entry.pit) ?? []),
     [displayedMove],
   );
+  const swept = useMemo(
+    () => new Set(playback?.plan.sweepFlights.map((flight) => flight.pit) ?? []),
+    [playback],
+  );
 
   const renderPit = (pit: number) => {
-    const count = state.pits[pit] ?? 0;
+    const count = pits[pit] ?? 0;
     const isLegal = legal.has(pit);
+    const isInputLocked = busy && isLegal;
     const isOpeningChoice = state.turn === 1 && CUSTOMARY_OPENING_PITS.some((choice) => choice === pit);
     const isSkipped = skipped.has(pit);
     const isCaptured = captured.has(pit);
+    const showCaptureArrival = isCaptured && (!busy || frame?.captureStarted === true);
+    const isCaptureActive = showCaptureArrival && frame?.stage === 'capture' && frame.captureArrived === false;
+    const isSwept = frame?.sweepStarted === true && swept.has(pit);
     const isEndpoint = displayedMove?.endPit === pit;
+    const isOrigin = displayedMove?.source === pit;
+    const isArrived = frame?.arrivedPits.has(pit) === true;
+    const isActive = frame?.activePit === pit;
+    const isRelayLift = frame?.relayPit === pit;
     const owner = rowOwner(pit);
     const description = [
       `Pit ${pit + 1}`,
@@ -162,25 +199,47 @@ function Board({ state, displayedMove, previewing, onSow, onPreview }: BoardProp
       isOpeningChoice ? 'customary opening choice, not required' : null,
       isSkipped ? `${previewing ? 'preview' : 'last move'} skipped this pit` : null,
       isCaptured ? `${previewing ? 'preview' : 'last move'} captured this pit` : null,
+      isSwept ? 'remaining seeds are travelling to the sweep total' : null,
+      isOrigin ? `${previewing ? 'preview' : 'last move'} lifted this pit first` : null,
+      isArrived ? 'an animated seed has arrived here' : null,
+      isRelayLift ? 'a full-pit relay lift is visible here' : null,
+      isActive && busy ? 'current ordered sowing position' : null,
       isEndpoint ? `${previewing ? 'preview' : 'last move'} ends here` : null,
+      busy ? 'seed travel in progress; wait for settlement before another move' : null,
     ].filter((part) => part !== null).join(', ');
 
+    // data-count is authoritative; the visible count below follows presentation time.
     return (
       <button
         type="button"
         className="lamlameta-pit"
         key={pit}
+        ref={(element) => { pitRefs.current[pit] = element; }}
         data-testid={`pit-${pit}`}
-        data-count={count}
-        data-legal={isLegal}
-        data-path={path.has(pit) || undefined}
+        data-count={state.pits[pit] ?? 0}
+        data-legal={isLegal && !busy}
+        data-input-locked={isInputLocked || undefined}
+        data-path={path.has(pit) || isOrigin || undefined}
+        data-arrived={isArrived || undefined}
+        data-active-drop={isActive && busy || undefined}
+        data-relay-lift={isRelayLift || undefined}
+        data-origin={isOrigin || undefined}
         data-skipped={isSkipped || undefined}
         data-captured={isCaptured || undefined}
+        data-capture-visible={showCaptureArrival || undefined}
+        data-capture-active={isCaptureActive || undefined}
+        data-swept={isSwept || undefined}
         data-endpoint={isEndpoint || undefined}
         data-opening-choice={isOpeningChoice || undefined}
         aria-label={description}
+        aria-disabled={isInputLocked || undefined}
         disabled={!isLegal}
-        onClick={() => onSow(pit)}
+        onClick={() => {
+          // An accepted move makes the source an opposing, disabled control.
+          // Keep keyboard focus in the labelled board instead of dropping to body.
+          // Rejected rapid input leaves the currently focused control untouched.
+          if (onSow(pit)) scrollRef.current?.focus({ preventScroll: true });
+        }}
         onMouseEnter={() => onPreview(pit)}
         onMouseLeave={() => onPreview(null)}
         onFocus={() => onPreview(pit)}
@@ -191,8 +250,10 @@ function Board({ state, displayedMove, previewing, onSow, onPreview }: BoardProp
         <SeedMarkers count={count} />
         <strong className="lamlameta-pit__count">{count}</strong>
         <span className="lamlameta-pit__owner">P{owner + 1}</span>
+        {isOrigin ? <span className="lamlameta-pit__marker lamlameta-pit__marker--origin">origin</span> : null}
+        {isRelayLift ? <span className="lamlameta-pit__marker lamlameta-pit__marker--relay">relay lift</span> : null}
         {isSkipped ? <span className="lamlameta-pit__marker">skip</span> : null}
-        {isCaptured ? <span className="lamlameta-pit__marker lamlameta-pit__marker--capture">capture</span> : null}
+        {showCaptureArrival ? <span className="lamlameta-pit__marker lamlameta-pit__marker--capture">capture</span> : null}
       </button>
     );
   };
@@ -201,14 +262,24 @@ function Board({ state, displayedMove, previewing, onSow, onPreview }: BoardProp
     <section className="lamlameta-board-wrap" aria-labelledby="lamlameta-board-title">
       <div className="lamlameta-board-heading">
         <h3 id="lamlameta-board-title">
-          Toma tagéga · {seedTotal(state.pits)} {seedTotal(state.pits) === 1 ? 'seed' : 'seeds'} on board
+          Toma tagéga · {seedTotal(pits)} {seedTotal(pits) === 1 ? 'seed' : 'seeds'} on board
         </h3>
         <span aria-label="Sowing direction">↶ Anticlockwise</span>
+        <span
+          className="lamlameta-motion-status"
+          data-testid="move-motion"
+          data-stage={playback === null ? 'settled' : frame?.stage ?? 'sowing'}
+        >
+          {playback === null
+            ? settledPathDescription(displayedMove, previewing)
+            : playbackDescription(playback.plan, playback.elapsed)}
+        </span>
       </div>
       <p className="lamlameta-scroll-hint" id="lamlameta-scroll-hint">
         Two rows of twelve. On a narrow screen, scroll this board horizontally to reach every pit.
       </p>
       <div
+        ref={scrollRef}
         className="lamlameta-board-scroll"
         data-testid="lamlameta-board-scroll"
         role="region"
@@ -216,7 +287,7 @@ function Board({ state, displayedMove, previewing, onSow, onPreview }: BoardProp
         aria-describedby="lamlameta-scroll-hint lamlameta-board-help"
         tabIndex={0}
       >
-        <div className="lamlameta-board" data-testid="lamlameta-board">
+        <div className="lamlameta-board" data-testid="lamlameta-board" data-playback={busy || undefined}>
           <div className="lamlameta-row-label"><span>Player 2 · far row</span><span>Pits 24–13</span></div>
           <div className="lamlameta-row lamlameta-row--top">{TOP_ROW.map(renderPit)}</div>
           <div className="lamlameta-board__direction" aria-hidden="true">
@@ -224,11 +295,16 @@ function Board({ state, displayedMove, previewing, onSow, onPreview }: BoardProp
           </div>
           <div className="lamlameta-row">{BOTTOM_ROW.map(renderPit)}</div>
           <div className="lamlameta-row-label"><span>Player 1 · near row</span><span>Pits 1–12</span></div>
+          {playback === null ? null : (
+            <MoveMotion plan={playback.plan} elapsed={playback.elapsed} pitElements={pitRefs.current} />
+          )}
         </div>
       </div>
       <p className="lamlameta-board-help" id="lamlameta-board-help">
         Enabled pits are legal; activating one lifts its entire contents. Hover or focus to preview, then click,
-        Enter or Space to sow. Visually aligned pits are opposite. Disabled buttons identify empty or opposing pits.
+        Enter or Space to sow. Seeds travel through the accepted path before settlement; extra moves during that
+        short presentation are rejected. Reduced motion settles immediately with static path cues. Visually aligned
+        pits are opposite. Disabled buttons identify empty, opposing or temporarily locked pits.
       </p>
     </section>
   );
@@ -302,20 +378,26 @@ export interface LamlametaGameProps extends GameComponentProps {
 
 export default function LamlametaGame({ onAnnounce, initialState }: LamlametaGameProps) {
   const [state, setState] = useState<LamlametaState>(() => initialState ?? createGame());
+  const stateRef = useRef(state);
   const [previewPit, setPreviewPit] = useState<number | null>(null);
   const [feedback, setFeedback] = useState(
     'New game: 24 pits and 48 seeds. Player 1 opens; pits 11 and 12 are customary, not compulsory.',
   );
   const [failed, setFailed] = useState(false);
+  const { playback, cancel, start, canAcceptMove } = useMovePlayback();
+  const frame = playback === null ? null : samplePlayback(playback.plan, playback.elapsed);
+  const visiblePits = frame?.pits ?? state.pits;
+  const visibleCaptured = frame?.captured ?? state.captured;
 
   useEffect(() => {
     onAnnounce?.(feedback);
   }, [feedback, onAnnounce]);
 
   const legal = useMemo(() => new Set(legalPits(state)), [state]);
+  const settled = playback === null;
   const previewResult: RuleResult | null = useMemo(
-    () => previewPit !== null && legal.has(previewPit) ? sow(state, previewPit) : null,
-    [legal, previewPit, state],
+    () => settled && previewPit !== null && legal.has(previewPit) ? sow(state, previewPit) : null,
+    [legal, previewPit, settled, state],
   );
   const previewing = previewResult !== null;
   const displayedMove = previewResult?.ok
@@ -323,36 +405,62 @@ export default function LamlametaGame({ onAnnounce, initialState }: LamlametaGam
     : previewing
       ? null
       : state.lastMove;
+  const boardMove = playback === null ? displayedMove : state.lastMove;
 
   const restart = () => {
-    setState(createGame());
+    cancel();
+    const fresh = createGame();
+    stateRef.current = fresh;
+    setState(fresh);
     setPreviewPit(null);
     setFailed(false);
     setFeedback('Board restarted: every pit has two seeds. Player 1 opens with no opponent-two skips.');
   };
 
-  const commit = (result: RuleResult) => {
+  const commit = (before: LamlametaState, result: RuleResult) => {
     if (!result.ok) {
       setFailed(true);
       setFeedback(result.error.message);
       return;
     }
+    // Rules, score and turn advance now; playback only controls what is drawn.
+    stateRef.current = result.state;
     setState(result.state);
+    setPreviewPit(null);
+    start(before, result.state);
     setFailed(false);
     setFeedback(result.events.at(-1)?.message ?? 'Move applied. Hand the board to the next player.');
+  };
+
+  const handleSow = (pit: number): boolean => {
+    // Rapid input policy: reject additional moves until this presentation settles.
+    if (!canAcceptMove()) return false;
+    const before = stateRef.current;
+    const result = sow(before, pit);
+    commit(before, result);
+    return result.ok;
+  };
+
+  const handlePreview = (pit: number | null) => {
+    // Focus never cancels an accepted move's one visual presentation. A newly
+    // focused legal pit is previewed only after the current travel has settled.
+    setPreviewPit(pit);
   };
 
   const players = ([0, 1] as const).map((player: Player) => ({
     id: String(player),
     label: `Player ${player + 1}`,
-    score: state.captured[player],
-    detail: `${rowSeedTotal(state.pits, player)} seeds on board · captured`,
+    score: visibleCaptured[player],
+    detail: `${rowSeedTotal(visiblePits, player)} seeds on board · captured`,
     active: state.phase === 'playing' && state.currentPlayer === player,
   }));
-  const accounted = seedTotal(state.pits) + state.captured[0] + state.captured[1];
+  const visibleTotal = seedTotal(visiblePits) + visibleCaptured[0] + visibleCaptured[1];
+  const authoritativeTotal = seedTotal(state.pits) + state.captured[0] + state.captured[1];
+  const travelling = Math.max(0, authoritativeTotal - visibleTotal);
+  const accounted = visibleTotal + travelling;
 
   return (
-    <div className="lamlameta-game" data-testid="lamlameta-game">
+    <div className="lamlameta-game" data-testid="lamlameta-game" data-playback={playback !== null || undefined}>
       <header className="lamlameta-play-header">
         <div>
           <p className="eyebrow">Konso · Pankhurst 1971 secondary summary</p>
@@ -372,17 +480,21 @@ export default function LamlametaGame({ onAnnounce, initialState }: LamlametaGam
 
       <Scoreboard label="Captured seeds · highest final total wins" players={players} />
       <p className="lamlameta-ledger" data-testid="seed-ledger">
-        Seed ledger · Player 1: {state.captured[0]} captured + {rowSeedTotal(state.pits, 0)} on board ·
-        Player 2: {state.captured[1]} captured + {rowSeedTotal(state.pits, 1)} on board ·{' '}
+        Seed ledger · Player 1: {visibleCaptured[0]} captured + {rowSeedTotal(visiblePits, 0)} on board ·
+        Player 2: {visibleCaptured[1]} captured + {rowSeedTotal(visiblePits, 1)} on board ·{' '}
+        {travelling > 0 ? <span>{travelling} seeds in hand or travelling · </span> : null}
         <strong>{accounted} seeds accounted for{accounted === PIT_COUNT * 2 ? ' (complete set)' : ''}</strong>
       </p>
 
       <Board
         state={state}
-        displayedMove={displayedMove}
-        previewing={previewing}
-        onSow={(pit) => commit(sow(state, pit))}
-        onPreview={setPreviewPit}
+        pits={visiblePits}
+        displayedMove={boardMove}
+        previewing={playback === null && previewing}
+        playback={playback}
+        frame={frame}
+        onSow={handleSow}
+        onPreview={handlePreview}
       />
 
       {previewResult !== null && !previewResult.ok ? (
@@ -399,7 +511,7 @@ export default function LamlametaGame({ onAnnounce, initialState }: LamlametaGam
         <MoveDetails move={displayedMove} preview={previewing} />
       )}
 
-      {state.phase === 'finished' ? (
+      {state.phase === 'finished' && playback === null ? (
         <ResultPanel
           status={state.result === 'draw' ? 'draw' : 'win'}
           title={state.result === 'draw' ? 'Lamlameta draw' : `Player ${(state.result ?? 0) + 1} wins Lamlameta`}

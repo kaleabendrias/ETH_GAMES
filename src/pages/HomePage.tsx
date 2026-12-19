@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Badge } from '../components/Badge';
 import { buttonClassName } from '../components/Button';
 import { EmptyState } from '../components/EmptyState';
 import { GameCard } from '../components/GameCard';
@@ -13,11 +12,10 @@ import { usePageTitle } from '../lib/usePageTitle';
 import { EVIDENCE_LEVELS } from '../types/game';
 import type { EvidenceLevel } from '../types/game';
 
-const PIT_COUNT = 12;
-
 export function HomePage() {
   usePageTitle('Game catalog');
 
+  const [showFilters, setShowFilters] = useState(false);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
   const [evidence, setEvidence] = useState<EvidenceLevel | ''>('');
@@ -45,140 +43,46 @@ export function HomePage() {
 
   return (
     <div className="home-page" data-testid="home-page">
-      <section className="hero" aria-labelledby="home-title">
-        <div className="hero__copy">
-          <p className="eyebrow">Research-led digital collection</p>
-          <h1 id="home-title">
-            Ethiopian traditional games, <span className="hero__accent">researched first.</span>
-          </h1>
-          <p className="lede">
-            A growing collection built from documented rules, named regional profiles and
-            visible evidence. No invented rules under traditional names, and no placeholder
-            game used to fill the catalog.
-          </p>
-          <div className="button-row">
-            <Link className={buttonClassName('primary', 'lg')} to="/research">
-              Explore the research archive
-            </Link>
-            <Link className={buttonClassName('secondary', 'lg')} to="/about">
-              Read the accuracy policy
+      <section className="panorama" aria-labelledby="home-title">
+        <div className="panorama__copy container">
+          <p className="inscription" lang="am">ባህላዊ ጨዋታዎች</p>
+          <h1 id="home-title">Ethiopian <em>Traditional Games</em></h1>
+          <p className="panorama__intro">Share a board with a friend, take the field in Genna, or explore the stories behind each game.</p>
+          <div className="panorama__actions">
+            <a className="button button--primary" href="#catalog">Choose a game <span aria-hidden="true">↓</span></a>
+            <Link to="/research">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" />
+              </svg>
+              Explore the archive
             </Link>
           </div>
-          <p className="hero__note">
-            {stats.total} documented entries · {stats.playable} documented as playable ·{' '}
-            {stats.blocked} held by evidence review
-          </p>
-        </div>
-
-        <aside className="hero-status" aria-label="Collection status">
-          <div className="hero-status__top">
-            <p className="eyebrow">Foundation status</p>
-            <Badge tone="info">Research complete</Badge>
-          </div>
-          <p className="hero-status__count">
-            <span>{games.length}</span>
-            <span>playable {games.length === 1 ? 'game' : 'games'} in this build</span>
-          </p>
-
-          <div className="hero-board" aria-hidden="true">
-            {Array.from({ length: PIT_COUNT }, (_, index) => (
-              <span className="hero-board__pit" key={index}>
-                <span />
-                <span />
-                <span />
-              </span>
-            ))}
-          </div>
-
-          <dl className="hero-status__stats">
-            <div>
-              <dt>Research entries</dt>
-              <dd>{stats.total}</dd>
-            </div>
-            <div>
-              <dt>Playable candidates</dt>
-              <dd>{stats.playable}</dd>
-            </div>
-            <div>
-              <dt>Held or blocked</dt>
-              <dd>{stats.blocked}</dd>
-            </div>
-          </dl>
-          <p className="hero-status__note">
-            Games are added one by one only after their rules, sources and acceptance tests
-            are complete.
-          </p>
-        </aside>
-      </section>
-
-      <section className="principles" aria-labelledby="principles-title">
-        <div className="section-heading">
-          <p className="eyebrow">How this collection works</p>
-          <h2 id="principles-title">Research, not filler.</h2>
-        </div>
-        <div className="principle-grid">
-          <article className="principle-card">
-            <span className="principle-card__number" aria-hidden="true">
-              01
-            </span>
-            <h3>Documented before playable</h3>
-            <p>
-              A game enters the catalog only when the core loop, scoring and ending can be
-              implemented without inventing them.
-            </p>
-          </article>
-          <article className="principle-card">
-            <span className="principle-card__number" aria-hidden="true">
-              02
-            </span>
-            <h3>Profiles stay separate</h3>
-            <p>
-              Regional variations and modern exhibition formats are selectable, labelled
-              profiles. They are never blended into a single “traditional” rule set.
-            </p>
-          </article>
-          <article className="principle-card">
-            <span className="principle-card__number" aria-hidden="true">
-              03
-            </span>
-            <h3>Evidence stays visible</h3>
-            <p>
-              Every game page carries its sources, evidence rating, reconstruction notes and
-              regional scope next to the play area.
-            </p>
-          </article>
         </div>
       </section>
 
       <section className="section" id="catalog" aria-labelledby="catalog-title">
-        <div className="section-heading section-heading--row">
-          <div>
-            <p className="eyebrow">Playable collection</p>
-            <h2 id="catalog-title">Games</h2>
-            <p className="section-heading__lead">
-              {hasGames
-                ? `${games.length} ${games.length === 1 ? 'game is' : 'games are'} ready to play. Each one has a rules and sources panel.`
-                : 'This build contains the shared platform. Playable modules are added only when they meet the research contract.'}
-            </p>
+        <div className="collection-heading">
+          <h2 id="catalog-title">The collection</h2>
+          <span className="collection-count">{games.length} available</span>
+          <div className="collection-search" role="search" aria-label="Filter games">
+            <label htmlFor="catalog-query">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+                <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+              </svg>
+              <span className="visually-hidden">Search games</span>
+            </label>
+            <input id="catalog-query" type="search" value={query} placeholder="Search games"
+              onChange={(event) => setQuery(event.target.value)} />
+            <button type="button" aria-expanded={showFilters} aria-controls="game-filters"
+              aria-label="Filter games" onClick={() => setShowFilters(!showFilters)}>
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <path d="M2 7H7M12 7H22M2 17H13M18 17H22"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>
+              </svg>
+            </button>
           </div>
-          <Badge tone={hasGames ? 'positive' : 'neutral'}>
-            {hasGames ? `${games.length} available` : '0 available'}
-          </Badge>
         </div>
-
-        {hasGames ? (
-          <>
-            <div className="catalog-tools" role="search" aria-label="Filter games">
-              <div className="field">
-                <label htmlFor="catalog-query">Search games</label>
-                <input
-                  id="catalog-query"
-                  type="search"
-                  value={query}
-                  placeholder="Title, region or alternate name"
-                  onChange={(event) => setQuery(event.target.value)}
-                />
-              </div>
+        <div id="game-filters" hidden={!showFilters}>
+          <div className="catalog-tools">
               <div className="field">
                 <label htmlFor="catalog-category">Category</label>
                 <select
@@ -219,13 +123,16 @@ export function HomePage() {
               >
                 Clear filters
               </button>
-            </div>
-
-            <p className="catalog-count" aria-live="polite">
-              Showing {filteredGames.length} of {games.length}{' '}
-              {games.length === 1 ? 'game' : 'games'}.
-            </p>
-
+          </div>
+        </div>
+        <div aria-live="polite">
+          {hasFilters && <div className="filter-status">
+            <span>Showing {filteredGames.length} of {games.length} games</span>
+            <button type="button" onClick={clearFilters}>Reset</button>
+          </div>}
+        </div>
+        {hasGames ? (
+          <>
             {filteredGames.length === 0 ? (
               <EmptyState
                 eyebrow="No matches"
@@ -284,16 +191,12 @@ export function HomePage() {
 
       {pendingGames.length === 0 ? null : (
         <section className="section pending-section" aria-labelledby="pending-title">
-          <div className="section-heading section-heading--row">
-            <div>
-              <p className="eyebrow">Researched candidates · not yet playable</p>
-              <h2 id="pending-title">Implementation queue</h2>
-              <p className="section-heading__lead">
-                These {pendingGames.length} entries have documented implementation paths. They remain
-                pending until their real rule engines, interfaces and acceptance tests are complete.
-              </p>
-            </div>
-            <Badge tone="info">{pendingGames.length} pending</Badge>
+          <div className="section-heading">
+            <p className="eyebrow">From the archive</p>
+            <h2 id="pending-title">More games to discover</h2>
+            <p className="section-heading__lead">
+              Explore the origins and rules of {pendingGames.length} games that are not yet playable here.
+            </p>
           </div>
           <ul className="pending-grid">
             {pendingGames.map((entry) => (
@@ -307,12 +210,9 @@ export function HomePage() {
 
       <section className="research-bridge" aria-labelledby="bridge-title">
         <div>
-          <p className="eyebrow">The evidence behind the games</p>
-          <h2 id="bridge-title">Every entry keeps its dossier.</h2>
-          <p>
-            The archive distinguishes playable reconstructions from partial, blocked and
-            non-game entries. It records what each source supports and what is still missing.
-          </p>
+          <p className="eyebrow">Research archive</p>
+          <h2 id="bridge-title">One game, many ways to play</h2>
+          <p>How do the rules of Gebeta change from place to place? Follow the sources across {stats.total} entries, from the highlands to the Konso terraces.</p>
         </div>
         <div className="button-row">
           <Link className={buttonClassName('secondary', 'md')} to="/research">

@@ -52,6 +52,19 @@ to the developer if it does not exist.
 Establish the game catalog, common components, testing
 infrastructure and reusable game interfaces.
 
+# Frontend handoffs
+
+For playable game UI work, name `ethiopian-game-ui` and `ethiopian-game-motion`
+in both developer and tester assignments. For route, catalog, research page,
+or shared web component work, name `ethiopian-website-development` as well
+when applicable. Include these instructions in the next handoff for any
+frontend task already in progress.
+
+Before accepting a playable UI change, verify the QA report covers what the
+player sees during an action, the final board or field, mobile and desktop
+usability, and reduced-motion behavior. Keep the game's sourced acceptance
+criteria in force.
+
 # Phase 3: Development loop
 
 Select the next unfinished game.

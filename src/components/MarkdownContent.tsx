@@ -98,11 +98,11 @@ export function renderInlineMarkdown(text: string): ReactNode[] {
   return nodes;
 }
 
-function Heading({ level, children }: { readonly level: number; readonly children: ReactNode }) {
+function Heading({ level, index, children }: { readonly level: number; readonly index: number; readonly children: ReactNode }) {
   const safeLevel = Math.min(6, Math.max(2, level));
   switch (safeLevel) {
     case 2:
-      return <h2>{children}</h2>;
+      return <h2 id={`section-${index}`} tabIndex={-1}>{children}</h2>;
     case 3:
       return <h3>{children}</h3>;
     case 4:
@@ -137,7 +137,7 @@ function renderBlock(block: MarkdownBlock, key: number): ReactNode {
   switch (block.type) {
     case 'heading':
       return (
-        <Heading key={key} level={block.level}>
+        <Heading key={key} index={key} level={block.level}>
           {renderInlineMarkdown(block.text)}
         </Heading>
       );
@@ -215,5 +215,21 @@ export function MarkdownContent({
       ? blocks.slice(1)
       : blocks;
 
-  return <div className={className}>{visibleBlocks.map(renderBlock)}</div>;
+  const contents = visibleBlocks.flatMap((block, index) =>
+    block.type === 'heading' && block.level === 2 ? [{ index, text: block.text }] : [],
+  );
+  const document = <div className={className}>{visibleBlocks.map(renderBlock)}</div>;
+  if (contents.length < 3) return document;
+
+  return (
+    <div className="reader">
+      <nav aria-label="On this page" className="reader__nav">
+        <p className="eyebrow">On this page</p>
+        {contents.map(({ index, text }) => (
+          <a key={index} href={`#section-${index}`}>{text}</a>
+        ))}
+      </nav>
+      {document}
+    </div>
+  );
 }

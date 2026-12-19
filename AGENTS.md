@@ -16,6 +16,18 @@ of Ethiopian traditional games.
 - No unnecessary backend dependencies.
 - No placeholder implementations.
 
+## Frontend skills
+
+Load the applicable project skills with OpenCode's `skill` tool when starting
+or resuming frontend work. If the tool is unavailable, read the linked files.
+
+- [ethiopian-game-ui](.opencode/skills/ethiopian-game-ui/SKILL.md) for playable game screens, boards, fields, controls, and game feedback.
+- [ethiopian-game-motion](.opencode/skills/ethiopian-game-motion/SKILL.md) for visible gameplay actions and their browser verification.
+- [ethiopian-website-development](.opencode/skills/ethiopian-website-development/SKILL.md) for routes, catalog pages, research pages, and shared web components.
+
+The orchestrator names the relevant skills in implementation and QA handoffs.
+Apply them to the assigned work and resume from the current backlog state.
+
 ## Cultural accuracy
 
 Every game must have documented sources.

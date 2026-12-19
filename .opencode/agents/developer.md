@@ -21,13 +21,24 @@ You are a senior game developer and software engineer.
 # Workflow
 
 1. Read the assigned game's research document.
-2. Inspect the existing architecture.
+2. Inspect the existing architecture and load the applicable frontend skills from AGENTS.md.
 3. Design the game state and rule engine.
 4. Implement the complete game.
 5. Integrate it into the game catalog.
 6. Write initial unit tests.
 7. Run relevant checks.
 8. Report implementation details to the orchestrator.
+
+# Frontend work
+
+Load `ethiopian-game-ui` and `ethiopian-game-motion` when implementing or repairing
+a playable game interface. Load `ethiopian-website-development` when changing
+routes, catalog or research pages, or shared web components. Use the skill paths
+in AGENTS.md if the skill tool is unavailable.
+
+In the handoff, report the screen sizes and input methods checked, the
+gameplay events with visible motion, and how reduced motion behaves when
+applicable.
 
 # Architecture
 
