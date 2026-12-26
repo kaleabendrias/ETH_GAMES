@@ -4,7 +4,7 @@
 - **Category:** mancala / count-and-sow
 - **Evidence strength:** moderate (detailed single-source ruleset derived from Pankhurst)
 - **Research pass:** 1
-- **Last updated:** 2026-12-13
+- **Last updated:** 2026-12-26
 
 ## 1. Names
 
@@ -18,12 +18,14 @@
 
 Tapata is played by the Konso people of south-western Ethiopia. Edgepedia records that it is most often played in areas set aside for large gatherings of adult men, with boys and adolescents playing there more rarely. Konso towns are densely settled, stone-walled hilltop settlements with assembly spaces (**mora**) that serve as political, judicial and social centres; board games belong to this public adult world.
 
-The rules were documented by Richard Pankhurst in his 1971 survey (*Ethiopia Observer* 14(3):154–206) and are summarised by Edgepedia with a citation to page 187. The Digital Ludeme Project catalogues the game as DLP.Games.339.1.
+Richard Pankhurst documented the game in his 1971 survey (*Ethiopia Observer* 14(3), pp. 154–206). The Digital Ludeme Project cites page 187 and catalogues the game as DLP.Games.339. Edgepedia draws on that catalogue entry. The two accounts share a single line of evidence.
 
 ## 3. Sources and what they support
 
 | URL | Source | Supports |
 |---|---|---|
+| https://ludii.games/details.php?keyword=Tapata | Digital Ludeme Project, Tapata (Tagéga) | Konso setting, opening layout, sowing, capture and five-win convention, citing Pankhurst 1971 p. 187 |
+| https://raw.githubusercontent.com/Ludeme/Ludii/master/Common/res/lud/board/sow/two_rows/Tapata.lud | Eric Piette, Tapata model in Ludii | Published computational interpretation of opening redirection, later relays and the end condition, discussed in §9 |
 | https://www.edgepedia.org/tapata | Edgepedia, "Tapata" | Full rules: 2×12 board, alternating opening, first-move restriction, sowing redirection, continuation, capture, five-win convention; cites Pankhurst 1971:187 |
 | https://www.africabib.org/rec.php?RID=P00045254 | AfricaBib, Pankhurst 1971 | Bibliographic anchor for the original documentation |
 | https://en.wikipedia.org/wiki/Latho | Wikipedia, "Latho" (see also) | Lists "Tagega" as a Konso solitaire, documenting the naming conflict |
@@ -53,7 +55,7 @@ Each player's first move must be made from an occupied pit in the **right half**
 The source describes four outcomes for the last counter:
 
 1. **Last counter in an occupied opponent pit:** that pit's counters are gathered up and sowing continues.
-2. **Optional own-side continuation:** on such an occasion the player may instead place the last counter into an occupied pit on their own side, gather those counters, and continue sowing.
+2. **Own-side continuation:** the wording permits the final counter to reach an occupied own pit during continuation. The scope of this permission is unclear in the prose. See §9 for how Ludii treats the landing.
 3. **Last counter in a vacant own pit:** all counters in the directly opposite opponent pit are captured.
 4. **Last counter in an empty opponent pit:** the turn ends.
 
@@ -100,7 +102,16 @@ Tapata is not a point-counting game in the recorded version. The score is territ
 
 The distinctive mechanic is the **final-counter redirection**: a sowing that would end in the player's own row bounces the last counter into the opponent's first pit. This should be implemented as an explicit rule in the sowing path, with a visible animation, because players will otherwise think it is a bug.
 
-The optional own-side continuation and the move-legality restriction need a documented interpretation before coding. Recommended approach: implement the four outcomes in section 5.3 literally, disable the ambiguous "may not end in an occupied own pit" restriction by default, and expose it as a rules toggle labelled "disputed restriction". Provide a move preview and a match scoreboard counting consecutive wins toward five.
+### Reading the opening and later turns
+
+The [Digital Ludeme Project account](https://ludii.games/details.php?keyword=Tapata) places redirection in the opening paragraph. [Ludii’s game model](https://raw.githubusercontent.com/Ludeme/Ludii/master/Common/res/lud/board/sow/two_rows/Tapata.lud) makes the distinction explicit. This offers a way to reconcile redirection with opposite captures while keeping the model’s interpretation separate from the historical record.
+
+- **Each player’s opening turn.** The model uses a single sowing from the player’s right half. If the last counter would fall on the mover’s side, it goes to the first opposing pit encountered on the anticlockwise circuit. The opening turn ends there, even if the destination was occupied.
+- **Later turns.** The model stops redirecting. It rejects a starting choice that would end in an occupied own pit. The restriction applies only to the first lift of that turn. A relay can end on an occupied pit in either row, in which case sowing continues from that precise pit. The path determines the pit. The model gives no free choice of a different destination.
+- **Empty landings.** An empty own pit ends the relay and captures any counters directly opposite. An empty opposing pit ends the turn without capture.
+- **Single game.** The model treats an empty opposing row as a loss for its owner. The five-game streak comes from the prose account.
+
+The original design proposal suggested leaving the disputed restriction off by default and exposing a toggle. Enabling it follows Ludii’s interpretation. A relaxed setting should be clearly labelled as a digital alternative. A preview can distinguish opening redirection from a later relay, and a match scoreboard can track consecutive wins toward five.
 
 ## 10. Acceptance criteria
 
@@ -115,9 +126,7 @@ The optional own-side continuation and the move-legality restriction need a docu
 
 ## 11. Unverified, disputed or missing information
 
-- The rules are known through Edgepedia's summary of Pankhurst, not through direct reading of the 1971 article.
-- The interaction between the final-counter redirection and the "may not end in an occupied own pit" restriction is unclear.
-- The optional own-side continuation is described in a single sentence and its exact trigger needs verification.
+- The 1971 article has not been directly consulted. The Ludii model resolves the ambiguity for digital play. Its reading of the redirection, restriction and own-side continuation still requires verification against Pankhurst or Konso players.
 - Whether the opening layout is fixed or negotiated is not stated.
 - The five-consecutive-win convention is described as typical, not universal.
 - The relationship between Tapata and Lamlameta, and between Tagéga (two-player) and Tagega (solitaire), is unresolved.

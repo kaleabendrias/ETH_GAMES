@@ -96,7 +96,7 @@
     {
       "id": "lamlameta",
       "name": "Lamlameta",
-      "status": "fixing",
+      "status": "done",
       "playable": true,
       "evidence": "moderate",
       "category": "mancala / count-and-sow",
@@ -108,13 +108,15 @@
       "blockedReason": null,
       "notes": [
         "2x12 board, two seeds per pit, skip-two rule, capture of every two-seed pit from own empty pit.",
-        "Cite Pankhurst 1971 and identify the game as Konso."
+        "Cite Pankhurst 1971 and identify the game as Konso.",
+        "Cycle 2 verification resumed with MoveMotion and ordered seed playback in the working tree.",
+        "Independent cycle 2 PASS, 2026-12-26. All seven criteria verified and LML-QA-001 closed on desktop and phone. All six capture pairs travel to the score. Unrelated Genna timing observation passed three isolated repeats."
       ]
     },
     {
       "id": "tapata",
       "name": "Tapata",
-      "status": "pending",
+      "status": "implementing",
       "playable": true,
       "evidence": "moderate",
       "category": "mancala / count-and-sow",
@@ -132,7 +134,7 @@
     {
       "id": "leyla",
       "name": "Leyla / Wegi",
-      "status": "pending",
+      "status": "implementing",
       "playable": true,
       "evidence": "moderate",
       "category": "mancala / count-and-sow",
@@ -545,5 +547,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-16"
+  "lastUpdated": "2026-12-26"
 }

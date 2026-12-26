@@ -1,0 +1,205 @@
+.tapata-game {
+  --copper: #ffbc75;
+  --muted: #b6c3d5;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: .85rem;
+  color: #fffaf0;
+  font-variant-numeric: tabular-nums;
+}
+.tapata-game [data-seat="0"] { --tone: #71e6dc; --light: #dafef2; --mid: #38beba; --edge: #135b62 }
+.tapata-game [data-seat="1"] { --tone: #ffdb9a; --light: #fff4d4; --mid: #ffdb9a; --edge: #995325 }
+.ta-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(.35rem,2vw,2rem) }
+.ta-seat, .ta-info, .ta-controls, .ta-actions, .ta-foot, .ta-rim, .ta-inlay, .ta-streak, .ta-foot label {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+}
+.ta-seat {
+  padding: .65rem 1rem;
+  background: #192636;
+  border-radius: 1rem;
+  border: 1px solid #ffffff1c;
+  box-shadow: 0 5px 15px #06122144;
+}
+.ta-seat[aria-current=true] {
+  background: linear-gradient(105deg,color-mix(in srgb,var(--tone) 17%,#102132),#101d2d 97%);
+  border-color: color-mix(in srgb,var(--tone) 55%,transparent);
+}
+.ta-seat > .ta-gem { width: 1.6rem; flex: none }
+.ta-score strong { font-size: 1.04rem; line-height: 1.25; display: block; font-weight: 750; letter-spacing: -.02em }
+.ta-score small, .ta-controls small { display: block; color: var(--muted); font-size: .76rem }
+.ta-streak { gap: .38rem; margin-left: auto }
+.ta-streak i { height: .5rem; width: .5rem; transform: rotate(45deg); border: 1px solid var(--tone); border-radius: 2px }
+.ta-streak i[data-filled=true] { background: var(--tone); box-shadow: 0 0 .6rem var(--tone) }
+.ta-streak b { margin-left: .5rem; color: var(--tone); font-size: .85rem }
+.ta-round { text-align: center }
+.ta-round small, .ta-rim, .ta-inlay, .ta-controls small { text-transform: uppercase; font-size: .67rem; font-weight: 800; letter-spacing: .11em }
+.ta-info { font-size: .9rem; min-height: 2rem; color: #dfe7ef; padding-inline: .2rem }
+.ta-info strong { color: var(--copper) }
+.ta-board {
+  position: relative;
+  isolation: isolate;
+  padding: .75rem clamp(.5rem,2vw,1.65rem);
+  background:
+    radial-gradient(ellipse at 40% 20%, #ffb64f27, #34120845 75%, #240b04bb),
+    url(/art/tapata-wood.webp) center / cover, #90441c;
+  border: 2px solid #95471d;
+  border-radius: clamp(.95rem,3vw,2rem);
+  box-shadow: inset 0 2px 2px #ffdaa1,inset 0 0 0 5px #58210877,inset 0 0 0 6px #fcc685a6,
+    inset 0 -5px 12px #491b09,0 5px #642a13,0 8px #30150d,0 17px 32px #05091087;
+}
+.ta-rim { justify-content: space-between; color: #fff0d0; text-shadow: 0 1px 3px #260c03; padding-inline: .4rem }
+.ta-rim b { font-size: 1.5rem; line-height: 1; color: #ffe5ac }
+.ta-inlay { color: #ffdfaa; justify-content: center; text-shadow: 0 1px 4px #240a03; padding-block: .35rem }
+.ta-inlay span { font-size: .62rem; border-radius: 1rem; padding: .15rem .7rem; background: #341608d9 }
+.ta-inlay i { flex: 1; height: .8rem; background: url(/art/interlace.svg) center / 64px auto repeat-x; filter: drop-shadow(0 1px 1px #2a0d04) }
+.ta-row { display: grid; gap: min(1vw,.9rem); grid-template-columns: repeat(12,minmax(0,1fr)); padding: .2rem 0 }
+.ta-pit {
+  color: #fff1d7; background: transparent; min-width: 0; min-height: 44px;
+  border: 0; padding: 0; display: grid; grid-template-columns: minmax(0,1fr);
+  justify-items: center; align-content: center; gap: .4rem;
+  font: 700 .8rem var(--ui); cursor: pointer; line-height: 1;
+  text-shadow: 0 1px 3px #1c0d06;
+  border-radius: 1rem;
+}
+.ta-pit:disabled { cursor: default; opacity: 1 }
+.ta-pit small { color: #fff1d2; font-size: .65rem; letter-spacing: .05em; line-height: 1.25 }
+.ta-pit b {
+  min-width: 1.7rem;
+  padding: .15rem .32rem;
+  background: #281108be;
+  color: #ffefcd;
+  border-radius: 1rem;
+  line-height: 1.1;
+}
+.ta-well {
+  width: 100%; aspect-ratio: 1; position: relative; display: grid; place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 105%,#c87939,#784021 34%,#381309 69%,#1e0c06),
+    url(/art/tapata-wood.webp) center / cover;
+  background-blend-mode: hard-light;
+  box-shadow: inset 0 .5rem .85rem #1e0906d1,inset 0 -3px 3px #ffd29959,
+    0 0 0 2px #411907,0 2px 1px 2px #ef9c51;
+}
+.ta-pit:not(:disabled) .ta-well {
+  box-shadow: inset 0 .45rem .7rem #160805d9,0 0 0 2px var(--tone),0 0 0 4px #44210b,0 0 .85rem #ffcc6f77;
+}
+.ta-pit:not(:disabled) b { background: var(--tone); color: #102333; text-shadow: none }
+.ta-pit[aria-pressed=true] .ta-well, .ta-pit[data-landing] .ta-well {
+  outline: 2px solid #fff5d4;
+  outline-offset: 4px;
+  filter: brightness(1.15);
+}
+.ta-pit[data-via] .ta-well { outline: 3px dashed #ffdc87; outline-offset: 1px }
+.ta-pit[data-recent] small::before, .ta-pit[data-relay] small::before { content: "◆ "; color: white }
+.ta-pit[data-recent=start] small::before { content: "◇ " }
+.ta-pit[data-recent=capture] .ta-well { outline: 2px dashed #ffb658; outline-offset: 1px }
+.ta-stones { position: relative; width: 85%; aspect-ratio: 1; display: grid; place-items: center }
+.ta-gem, .ta-flight {
+  display: block;
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 65% 46% 58% 48%;
+  background:
+    radial-gradient(ellipse at 30% 20%,#fff 1%,#fff8 6%,transparent 20%),
+    linear-gradient(135deg, transparent 0 30%, #ffffff5c 34%,transparent 38% 53%, #5c260f49 56%,transparent 59%),
+    radial-gradient(ellipse at 40% 28%,var(--light),var(--mid) 45%,var(--edge) 82%);
+  box-shadow: inset 0 -2px 2px #220d0355, inset 0 1px 1px #fff9, 1px 3px 4px #130600ba;
+}
+.ta-stones i { position: absolute; rotate: -18deg }
+.ta-stones i:nth-child(2) { translate: 59% -39%; rotate: 47deg }
+.ta-stones i:nth-child(3) { translate: 18% 59%; rotate: 83deg }
+.ta-stones[data-size="2"] i:first-child { translate: -50% 13% }
+.ta-stones[data-size="2"] i:last-child { translate: 50% -10% }
+.ta-stones[data-size="3"] i:first-child { translate: -51% -20% }
+.ta-stones[data-size="3"] i:nth-child(2) { translate: 43% -38% }
+.ta-stones:has(i:nth-child(4)) i { width: 32% }
+.ta-stones:has(i:nth-child(4)) i:first-child { translate: -49% -50% }
+.ta-stones:has(i:nth-child(4)) i:nth-child(3) { translate: 55% 56% }
+.ta-stones i:nth-child(4) { translate: -46% 52%; rotate: 45deg }
+.ta-stones i:nth-child(5) { translate: 0 -87%; rotate: 84deg }
+.ta-stones i:nth-child(6) { translate: -95% 0; rotate: 80deg }
+.ta-stones i:nth-child(7) { translate: 96% 0; rotate: 35deg }
+.ta-stones i:nth-child(8) { translate: 0 69% }
+.ta-flight {
+  --light: #fff; --mid: #ffe193; --edge: #bb6233;
+  position: absolute; top: 0; left: 0; width: clamp(11px,1.9vw,26px);
+  box-shadow: 0 0 0 2px #fff1c3,0 0 16px #ffcc57,0 12px 7px #270a05bb;
+  pointer-events: none; z-index: 3;
+}
+.ta-flight b { position: absolute; bottom: 115%; padding: .15rem .5rem; border-radius: 1rem; color: #ffd895; background: #161e24 }
+.ta-controls { justify-content: space-between; padding: .85rem 1rem; margin-top: .5rem; background: #1b293b; border: 1px solid #fff2; border-radius: 1.1rem }
+.ta-controls p { font-weight: 700; font-size: .92rem }
+.ta-controls small { color: var(--copper) }
+.ta-actions { gap: .4rem }
+.ta-actions button { display: grid; place-items: center; padding: 0; height: 46px; min-width: 46px; border-radius: .85rem; border: 1px solid #fff2; background: #ffffff0b; color: white; cursor: pointer; font: 750 .94rem var(--ui) }
+.ta-actions button:nth-child(2) { background: var(--brass); color: #231407; min-width: 9rem }
+.ta-actions button:is(:disabled,[aria-disabled=true]) { opacity: .7; cursor: default }
+.ta-actions button:hover { filter: brightness(1.1) }
+.ta-foot { justify-content: space-between; color: #ccd7e3; font-size: .82rem; flex-wrap: wrap; padding-inline: .3rem }
+.ta-foot label { gap: .5rem; min-height: 44px; cursor: pointer }
+.ta-foot input { width: 19px; height: 19px; accent-color: var(--copper) }
+.ta-help { font-size: .9rem; color: var(--ink); background: var(--paper); border-radius: .85rem; padding: .45rem 1rem }
+.ta-help summary { min-height: 44px; line-height: 44px; cursor: pointer; font-weight: 750 }
+.ta-help ol { padding-left: 1.5rem; margin-block: .75rem }
+.ta-help p { margin-bottom: .65rem }
+.tapata-game .result-panel { margin: 1rem auto; color: var(--ink) }
+@media (prefers-reduced-motion: no-preference) {
+  .ta-gem { transition: translate .22s ease-out }
+  .ta-pit:not(:disabled):hover .ta-stones { translate: 0 -4% }
+  .ta-pit:not(:disabled):hover .ta-gem { filter: drop-shadow(0 3px 3px #110401aa) }
+  .ta-seat, .ta-stones { transition: translate .23s var(--ease), border-color .2s }
+}
+@media (max-width: 900px) {
+  .ta-seat { gap: .45rem; padding: .6rem .7rem }
+  .ta-streak i { display: none }
+  .ta-info { font-size: .8rem }
+  .ta-info strong { flex: none }
+  .ta-foot { gap: 0 }
+}
+@media (max-width: 680px) {
+  .tapata-game { gap: .6rem }
+  .ta-seat { display: grid; padding: .55rem; gap: .25rem; grid-template-columns: 1fr auto; position: relative }
+  .ta-seat > .ta-gem { width: 1rem; position: absolute; right: .7rem; top: .7rem }
+  .ta-streak { grid-column: 1/-1; margin: 0 }
+  .ta-streak i { display: block; height: .42rem; width: .42rem }
+  .ta-streak b { font-size: .68rem; margin-left: 0 }
+  .ta-round small, .ta-score small { font-size: .62rem }
+  .ta-score strong { font-size: .82rem }
+  .ta-info { display: block; min-height: 3rem; font-size: .78rem }
+  .ta-info strong { display: block }
+  .ta-board { padding: .7rem .5rem }
+  .ta-row { gap: .25rem }
+  .ta-pit { min-height: 74px; gap: .5rem; font-size: .72rem }
+  .ta-pit small { font-size: .56rem }
+  .ta-pit b { min-width: 0; width: 100%; padding: .22rem .05rem }
+  .ta-well { aspect-ratio: .63; border-radius: 50% }
+  .ta-pit[aria-pressed=true] .ta-well, .ta-pit[data-landing] .ta-well { outline-offset: 1px }
+  .ta-stones { width: 98% }
+  .ta-rim { font-size: .55rem }
+  .ta-inlay span { font-size: .56rem }
+  .ta-controls { display: grid; grid-template-columns: 1fr; gap: .4rem; padding: .65rem }
+  .ta-controls p { font-size: .82rem }
+  .ta-actions { display: grid; grid-template-columns: 48px 1fr 48px }
+  .ta-actions button:nth-child(2) { min-width: 0 }
+  .ta-foot { font-size: .72rem; display: block }
+  .ta-foot span { display: block; margin-bottom: .3rem }
+}
+@media (max-width: 365px) {
+  .ta-seat { padding: .35rem }
+  .ta-seat > .ta-gem { width: .8rem; right: .5rem; top: .5rem }
+  .ta-seat small { font-size: .54rem }
+  .ta-pit small { font-size: .5rem }
+}
+@media (min-width: 600px) and (max-height: 540px) {
+  [data-screen] .ta-seat { padding-block: .2rem }
+  [data-screen] .ta-info { min-height: 1rem; display: flex }
+  [data-screen] .ta-board { padding-block: .55rem }
+  [data-screen] .ta-rim { display: none }
+  [data-screen] .ta-inlay { padding: .05rem }
+  [data-screen] .ta-row { padding: .1rem 0 }
+  [data-screen] .ta-pit { min-height: 44px; gap: .1rem }
+  [data-screen] .ta-well { max-width: 14dvh; aspect-ratio: 1 }
+}

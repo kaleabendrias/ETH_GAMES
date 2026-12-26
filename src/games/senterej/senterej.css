@@ -684,7 +684,9 @@
 }
 
 .senterej-board-wrap {
-  background: linear-gradient(135deg,#432326,#20171d 47%,#532828);
+  background:
+    linear-gradient(135deg,#361723d4,#160a18ef 47%,#431827d9),
+    url(/art/crimson-cloth.webp) center / 20rem auto #34161c;
   border: 2px solid #7d4029;
   box-shadow: inset 0 0 0 3px #341819,inset 0 0 0 4px #da9f55,0 8px 0 #31171b,0 16px 28px #25061736;
 }
@@ -692,14 +694,24 @@
   background: url(/weave.svg) top center repeat-x,url(/weave.svg) bottom center repeat-x,#34161c;
   padding-block: 14px;
 }
-.senterej-board { gap: 1px; background: #de9867 }
-.senterej-square {
-  background-color: #963137;
-  background-image: repeating-linear-gradient(45deg,#fff2cd0a 0 1px,transparent 1px 3px),linear-gradient(135deg,#dd633f33,#470e2238);
+/* A single length of red cloth lies under all 64 squares. */
+.senterej-board {
+  gap: 1px;
+  background:
+    radial-gradient(ellipse at 32% 27%,#fa553236,#570a164a 70%,#2a010d7d),
+    url(/art/crimson-cloth.webp) center / 22rem auto #982334;
+  box-shadow: 0 0 0 2px #250c0e, 0 0 0 3px #ddac7499;
 }
+.senterej-square {
+  background: #a5353e21;
+  outline: 1px solid #fce1a576;
+  outline-offset: 0;
+}
+.senterej-square:focus-visible { outline: 3px solid #fff3bc; outline-offset: -3px }
+.senterej-square:hover { background-color: #ffceb330 }
+.senterej-square[data-selected=true] { outline: 3px solid #ffe49a; outline-offset: -3px }
 .senterej-square[data-last-move=true] { background-color: #d88d37 }
 .senterej-square[data-selected=true] { background-color: #12635a }
-.senterej-square[data-legal=true] { background-color: #297160 }
 .senterej-piece {
   width: 80%;
   box-shadow: inset 0 0 0 2px #62392370,inset 0 0 0 3px #fff1a580,0 3px #562522,0 5px 6px #380b13bb;
@@ -708,7 +720,8 @@
 .senterej-piece[data-player=light] { background: radial-gradient(at 35% 20%,#fffbe8,#ffdfa1 58%,#b77531); color: #602b21 }
 .senterej-piece[data-player=dark] { background: radial-gradient(at 35% 20%,#2e5358,#0c242d 65%,#100d16); color: #ffd477 }
 .senterej-piece__abbr { margin: 0; font-size: clamp(.4rem,.75vw,.57rem) }
-.senterej-piece svg { height: 59% }
+.senterej-piece svg { height: 59%; filter: drop-shadow(0 1px 0 #fff7bb99) }
+.senterej-piece[data-player=dark] svg { filter: drop-shadow(0 1px 1px #130f0e) }
 .senterej-board-help { font-size: .75rem }
 .senterej-feedback,.gebeta-feedback { display: block }
 @media (min-width: 910px) {

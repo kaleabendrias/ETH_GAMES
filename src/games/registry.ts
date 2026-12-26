@@ -3,6 +3,7 @@ import { gebetaMetadata } from './gebeta/metadata';
 import { gennaMetadata } from './genna/metadata';
 import { lamlametaMetadata } from './lamlameta/metadata';
 import { senterejMetadata } from './senterej/metadata';
+import { tapataMetadata } from './tapata/metadata';
 
 const GAME_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -96,5 +97,9 @@ export const gameRegistry: readonly GameDefinition[] = assertUniqueGameIds([
   defineGame({
     ...lamlametaMetadata,
     load: () => import('./lamlameta'),
+  }),
+  defineGame({
+    ...tapataMetadata,
+    load: () => import('./tapata'),
   }),
 ]);

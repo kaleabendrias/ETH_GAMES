@@ -1,5 +1,9 @@
 # Lamlameta — Independent QA Report
 
+**Current verdict — [Cycle 2 PASS](#cycle-2--2026-12-26)**. The original findings below are retained for comparison.
+
+## Cycle 1
+
 **Date:** 2026-12-17  
 **Game ID:** `lamlameta`  
 **Verdict: FAIL**  
@@ -171,3 +175,37 @@ They are four manifestations of one implementation defect, not four independent 
 ## Final verdict
 
 **FAIL — 578 distinct tests: 574 passed, 4 failed.** The traditional Lamlameta rules and all seven research acceptance criteria were verified, and no unrelated regression was found. However, required visible ordered seed travel is absent in normal motion on desktop and mobile, leaving four Playwright tests failing. Reduced-motion cues are acceptable, but they do not substitute for the required normal-motion presentation.
+
+## Cycle 2 · 2026-12-26
+
+**Verdict: PASS for Lamlameta.** LML-QA-001 is closed. All seven acceptance criteria in `research/lamlameta.md` §10 and the four previously failing motion scenarios passed. No open Lamlameta defects remain. A separate Genna timing failure occurred in the combined run and passed three unchanged reruns.
+
+### Scope and method
+
+I tested a snapshot of the four-game workspace in `/tmp/lam-qa`, isolated from development of Tapata. I followed the game UI, game motion and website skills, inspected the rule engine, playback plan, move overlay, status and scoreboard, and compared browser play with the independent oracle. I added `tests/e2e/lamlameta-capture-flight.spec.ts` to test movement of the captured pairs themselves. The application, previous tests and acceptance criteria are unchanged by this review.
+
+### Commands and results
+
+| Command | Result |
+| --- | --- |
+| `npm run lint` and `npm run typecheck` | Both passed, including after adding the new test |
+| `npm run build -- --outDir /tmp/lam-production` | Production build passed |
+| `npm run test:unit` | 393 passed, 0 failed |
+| `npm run test:integration` | 123 passed, 0 failed |
+| `npm run test:e2e -- --workers=2` | 74 passed, 1 failed in Genna |
+| `npm run test:e2e -- tests/e2e/lamlameta-capture-flight.spec.ts --workers=1 --reporter=list --output=/tmp/lam-capture-results` | 1 additional case passed |
+| `npm run test:e2e -- tests/e2e/genna.spec.ts:125 --workers=1 --repeat-each=3 --reporter=list --output=/tmp/lam-genna-results` | All 3 repeats passed |
+| `node /tmp/lam-render.cjs` | Supplementary Playwright frame sampling and screenshots passed at both viewports |
+
+The 592 distinct automated cases had 591 initial passes and one initial failure. All 592 have a passing execution after the isolated rerun. The three repeats and supplementary frame checks are excluded from the total.
+
+### Observed play and acceptance
+
+- Chromium at 1440 × 900 with Enter and 390 × 844 with emulated touch began with 24 pits of two. Activating pit 1 in normal motion sent the visible hand toward pit 3 after the first drop in pit 2. At 16 ms the visible counts in pits 1–5 were 0, 3, 2, 2, 2. At 46 ms the hand lifted three seeds from pit 3 and those counts were 0, 3, 0, 2, 2. By 646 ms the hand had disappeared and the counts were 1, 4, 1, 3, 3. The move recorded 26 drops, eight relay lifts, pit 3 as destination and Player 2 to move. These observations used the rendered count labels and actor geometry.
+- Restart at 32 ms removed the in-flight hand and restored two seeds per pit through a further 800 ms. A rapid double activation committed only one move. Reduced motion gave the same settled position by the first sample, without an actor, and retained the destination, turn and capture announcements.
+- Opening play accepted opposing two-seed pits. Later relays skipped them. The independent oracle, invalid move checks and seeded playouts covered capture and non-capture endings. On turn seven, all six captured pairs moved closer to the score during a 32 ms interval while the score still showed zero. Settlement removed all six actors and raised Player 1 to 12.
+- The fixed 46-turn desktop and phone games both swept the last eight seeds and ended 34–14 with all pits empty. Replay restored the full 48. Keyboard focus, source links, Konso attribution, the Pankhurst 1971 secondary-source disclosure and console checks passed. At 320 and 375 px the board retained at least 44 px targets and scrolled within its own region. A portrait phone shows only part of a row at once.
+
+### Separate regression observation
+
+The Genna exhibition check at `tests/e2e/genna.spec.ts:146` measured ball x = 45 when it expected x > 45, 80 ms after Space. Under one worker the same test passed three times. This is an intermittent timing observation outside Lamlameta. If it recurs, inspect the strike and render timestamps before changing the simulation or test.

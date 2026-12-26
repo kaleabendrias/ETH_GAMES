@@ -14,50 +14,33 @@ const FieldSurface = memo(function FieldSurface({ profile, centreY, goalHalf }: 
   return (
     <>
       <defs>
-        <linearGradient id="genna-grass" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={profile === 'traditional' ? '#254536' : '#15453d'} />
-          <stop offset="0.52" stopColor={profile === 'traditional' ? '#889740' : '#37835b'} />
-          <stop offset="1" stopColor={profile === 'traditional' ? '#36583b' : '#28503f'} />
-        </linearGradient>
-        <pattern id="genna-field-grain" width="38" height="38" patternUnits="userSpaceOnUse">
-          <path d="M 0 37 L 38 37" stroke="rgba(255,255,255,.025)" strokeWidth="2" />
-          <circle cx="8" cy="11" r="1.2" fill="rgba(255,255,255,.08)" />
-          <circle cx="29" cy="24" r="1" fill="rgba(20,40,20,.1)" />
-        </pattern>
         <linearGradient id="wake">
           <stop stopColor="#fff6a5" stopOpacity="0" />
-          <stop offset="1" stopColor="#fffbe2" stopOpacity=".86" />
+          <stop offset="1" stopColor="#fffbe2" stopOpacity=".9" />
         </linearGradient>
-        <pattern id="turf" width="107" height="83" patternUnits="userSpaceOnUse">
-          {Array.from({ length: 55 }, (_, index) =>
-            <path key={index} transform={`translate(${index * 97 % 107} ${index ** 2 * 17 % 83})`}
-              d="M0 0l-1-4 2 3 2-2-1 3z" fill={index % 2 ? '#fff6a018' : '#102f231f'} />)}
-        </pattern>
-        <filter id="genna-ball-shadow" x="-100%" y="-100%" width="300%" height="300%">
-          <feDropShadow dx="2" dy="4" stdDeviation="3" floodColor="#102b20" floodOpacity=".45" />
-        </filter>
+        <linearGradient id="genna-ochre" x2=".83" y2="1">
+          <stop stopColor="#fff5ac" />
+          <stop offset=".5" stopColor="#ffc122" />
+          <stop offset="1" stopColor="#bd530b" />
+        </linearGradient>
+        <linearGradient id="genna-indigo" x2=".83" y2="1">
+          <stop stopColor="#4684cd" />
+          <stop offset=".5" stopColor="#143777" />
+          <stop offset="1" stopColor="#091933" />
+        </linearGradient>
+        <radialGradient id="genna-rur" cx=".32" cy=".25" r=".78">
+          <stop stopColor="white" />
+          <stop offset=".58" stopColor="#fff9e3" />
+          <stop offset="1" stopColor="#d19d5d" />
+        </radialGradient>
       </defs>
-
-      <rect className="genna-field__backdrop" x="0" y="0" width={VIEW_WIDTH} height={VIEW_HEIGHT} rx="20" fill="url(#genna-grass)" />
-      <rect x="0" y="0" width={VIEW_WIDTH} height={VIEW_HEIGHT} rx="20" fill="url(#genna-field-grain)" aria-hidden="true" />
-      {profile === 'exhibition' ?
-        <path stroke="#ffffff0d" strokeWidth="90" d="M45 0v450M225 0v450M405 0v450M585 0v450M765 0v450" /> :
-        <g fill="#b6864138">
-          <ellipse cx="450" cy="225" rx="72" ry="65" />
-          <ellipse cx="12" cy="225" rx="87" ry="115" />
-          <ellipse cx="888" cy="225" rx="87" ry="115" />
-        </g>}
-      <rect width="900" height="450" rx="20" fill="url(#turf)" />
-      <path stroke="#10272b99" strokeWidth="20" d="M0 10H900M0 440H900" />
-      <g className="genna-crowd" aria-hidden="true">
-        {Array.from({ length: 86 }, (_, index) => (
-          <g key={index} transform={`translate(${15 + index * 10.2} ${index % 2 === 0 ? 10 : 440})`}>
-            <circle r="6" fill={index % 3 === 0 ? '#e7b74f' : index % 3 === 1 ? '#f2e5c4' : '#9e4539'} />
-            <circle r="3.5" fill="#321e1b" />
-            <path d="M -5 6 L 5 6" stroke="rgba(20,35,25,.65)" strokeWidth="3" strokeLinecap="round" />
-          </g>
-        ))}
-      </g>
+      <image className="genna-field__backdrop" href="/art/genna-field.webp" width={VIEW_WIDTH} height={VIEW_HEIGHT} />
+      {profile === 'exhibition' && (
+        <g aria-hidden="true">
+          <rect width={VIEW_WIDTH} height={VIEW_HEIGHT} fill="#006c4f6e" />
+          <path stroke="#e5ffd81a" strokeWidth="90" d="M45 25v400M225 25v400M405 25v400M585 25v400M765 25v400" />
+        </g>
+      )}
 
       <g className="genna-field__lines" aria-hidden="true">
         <rect x="18" y="25" width="864" height="400" rx="7" />
@@ -115,7 +98,11 @@ function PlayerMark({
       data-y={player.position.y.toFixed(4)}
       aria-hidden="true"
     >
-      {controlled ? <circle className="genna-player__focus-ring" r="17" /> : null}
+      <path className="genna-player__shadow" d="M-7 7L4 5 12 8 27 17 24 20Q36 26 31 30T20 27L14 31Z" />
+      {controlled && <>
+        <circle stroke="#221e17" strokeWidth="5" fill="none" r="21" />
+        <circle className="genna-player__focus-ring" r="21" />
+      </>}
       {swinging && <g transform={`scale(${direction} 1)`}>
         <path className="genna-contact" d="M17 -22 Q36 -7 23 12 Q29 -6 17 -22" fill="#fff6bd" />
       </g>}
@@ -125,14 +112,17 @@ function PlayerMark({
         <path d="M-10-4l-4 6M10-4l4 6" stroke="#743f27" />
       </g>
       <path className="genna-player__body" d="M-8-9Q0-13 8-9L15-4 11 2 9 1 9 9Q0 13-9 9L-9 1-11 2-15-4Z" />
-      <path d="M-9 7Q0 10 9 7" stroke="#100e2044" strokeWidth="3" fill="none" />
-      <circle cy="-10" r="6" fill="#874627" />
+      <path d="M-12-5L-8-1M12-5L8-1M-8 7Q0 9 8 7" stroke="#fffada9a" strokeWidth="1.45" fill="none" />
+      <path d="M-8 10Q0 12 8 10" stroke="#100e2077" strokeWidth="2.5" fill="none" />
+      <circle cy="-10" r="6.4" fill="#874627" stroke="#422015" />
       <circle cy="-12" r="5.6" fill="#24191d" />
       <path d="M-4-14Q-1-18 3-15" stroke="#ffffff44" fill="none" />
-      <path
-        className="genna-player__stick"
-        d={`M ${direction * 5} -5 Q ${direction * 18} -17 ${direction * 22} 0 Q ${direction * 22} 9 ${direction * 14} 8`}
-      />
+      <g transform={`scale(${direction} 1)`}>
+        <g className="genna-player__stick">
+          <path d="M7 -5Q19 -17 22 0Q23 10 14 8" />
+          <path d="M8 -6Q19 -18 22 0Q23 9 14 7" stroke="#e4aa62" strokeWidth="1.5" />
+        </g>
+      </g>
       <text className="genna-player__number" textAnchor="middle" dominantBaseline="central">{player.index + 1}</text>
       {controlled ? <path className="genna-player__marker" d="M -7 -30 L 0 -20 L 7 -30 Z" /> : null}
     </g>
@@ -188,8 +178,8 @@ export function GennaField({
         >
           {!reducedMotion && speed > 4 && !state.paused && state.phase === 'playing' ?
             <path transform={`rotate(${heading})`} d={`M0 -6L${-Math.min(69, speed * 3)} 0 0 6Z`} fill="url(#wake)" /> : null}
-          <circle r="9" fill="rgba(15,30,20,.22)" transform="translate(2 4)" />
-          <circle className="genna-ball__body" r="7" filter="url(#genna-ball-shadow)" />
+          <ellipse rx="10" ry="7" fill="#1d180a66" transform="translate(4 6)" />
+          <circle className="genna-ball__body" r="8.5" />
           <path d="M -3 -2 Q 0 -5 4 -2 M -4 2 Q 0 5 4 1" fill="none" stroke="#9c7950" strokeWidth="1.2" strokeLinecap="round" />
         </g>
 

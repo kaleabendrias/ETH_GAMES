@@ -499,14 +499,9 @@
     font-size: 26px;
   }
 
-  .genna-captain--1 .genna-player__stick {
+  .genna-captain .genna-player__stick {
     transform-origin: 4px -4px;
     animation: genna-tap-home 600ms ease-in-out 3;
-  }
-
-  .genna-captain--2 .genna-player__stick {
-    transform-origin: -4px -4px;
-    animation: genna-tap-away 600ms ease-in-out 3;
   }
 
   .genna-ball--ceremony .genna-ball__body {
@@ -521,11 +516,6 @@
   @keyframes genna-tap-home {
     0%, 100% { transform: rotate(0deg); }
     50% { transform: rotate(-24deg); }
-  }
-
-  @keyframes genna-tap-away {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(24deg); }
   }
 
   @keyframes genna-ball-ready {
@@ -1126,13 +1116,13 @@
 .genna-score-strip { border: 2px solid #142d30; box-shadow: 0 4px 0 #122325 }
 .genna-score-team--home { background: linear-gradient(110deg,#8b3d12,#ad5517) }
 .genna-score-team--away { background: linear-gradient(250deg,#173456,#27526c) }
-.genna-player--team-1 .genna-player__body { fill: #ffc634 }
-.genna-player--team-2 .genna-player__body { fill: #112e55 }
+.genna-player--team-1 .genna-player__body { fill: url(#genna-ochre); stroke: #432c18 }
+.genna-player--team-2 .genna-player__body { fill: url(#genna-indigo); stroke: #fffae9 }
 .genna-player__number { font-size: 11px }
 .genna-player__stick { stroke: #4d2914; stroke-width: 4px }
-.genna-player__focus-ring { stroke: #fff36f; stroke-dasharray: none; r: 20px }
-.genna-field__team-label { fill: #fffddd }
-.genna-ball__body { fill: #fffdf0; stroke: #2a1717 }
+.genna-player__focus-ring { stroke: #fff36f; stroke-dasharray: none }
+.genna-field__team-label { fill: #fffddd; paint-order: stroke; stroke: #292314a6; stroke-width: 3px }
+.genna-ball__body { fill: url(#genna-rur); stroke: #2a1717; stroke-width: 2.2 }
 .genna-controls { background: #132e33; border: 2px solid #0f2321; box-shadow: inset 0 2px #507675,0 4px #0c1f21 }
 .genna-dpad__centre { color: #efce8e }
 .genna-controls .genna-action { color: white; background: #275050; border: 1px solid #638781; box-shadow: 0 3px #081716 }
@@ -1163,7 +1153,7 @@
 }
 
 .genna-field-frame { border: 1px solid #67907a99; box-shadow: 0 12px 25px #03091155 }
-.genna-player__focus-ring { stroke-width: 2.5 }
+.genna-player__focus-ring { stroke-width: 3.25 }
 .genna-player--controlled .genna-player__marker { stroke: #112420; stroke-width: 1.2; fill: #ffed74 }
 .genna-score-strip { border-color: #45505e; box-shadow: none }
 .genna-game .genna-controls { background: #162333; border: 1px solid #ffffff1c; box-shadow: none }
@@ -1173,12 +1163,10 @@
 .genna-controls .genna-action[aria-pressed=true] { background: #ffe4bc; color: #301905 }
 .genna-clock-choice select, .genna-setup-options select { color-scheme: dark }
 @media (prefers-reduced-motion:no-preference) {
-  .genna-player--team-1 { --swing: 1 }
-  .genna-player--team-2 { --swing: -1 }
-  .genna-player[data-swing] .genna-player__stick { animation: swing-stick .13s ease-out; transform-origin: calc(var(--swing) * 5px) -5px }
+  .genna-player[data-swing] .genna-player__stick { animation: swing-stick .13s ease-out; transform-origin: 5px -5px }
   @keyframes swing-stick {
-    from { transform: rotate(calc(var(--swing) * -46deg)) }
-    to { transform: rotate(calc(var(--swing) * 40deg)) }
+    from { transform: rotate(-46deg) }
+    to { transform: rotate(40deg) }
   }
   .genna-contact { animation: strike-glint .12s both }
   @keyframes strike-glint { from { transform: scale(.75); opacity: .9 } to { transform: scale(1.55); opacity: 0 } }

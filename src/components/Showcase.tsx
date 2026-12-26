@@ -7,6 +7,7 @@ const highlights: Record<string, string> = {
   gebeta: 'A handful of seeds. Twelve carved pits. Outthink your opponent in a game of counting and capture.',
   genna: 'Strike the rur across the highlands. Lead your team in Ethiopia’s festive stick-and-ball game.',
   lamlameta: 'Count each relay in this Konso game. One landing can capture every opposing pair of seeds.',
+  tapata: 'Open from the right. Send your last stone across the board, then hunt for captures in this Konso game.',
   senterej: 'Mobilise freely in the opening, then take turns after the first capture in this reconstruction of Ethiopian chess.',
 };
 
@@ -33,7 +34,7 @@ export function Showcase({ games }: { games: readonly GameMeta[] }) {
       }}>
       <div className="scenery" aria-hidden="true">
         {games.map(({ id }, i) => (
-          <img key={id} data-current={index === i} src={`/art/${id === 'gebeta' ? 'highlands' : id + '-scene'}.webp`}
+          <img key={id} data-game={id} data-current={index === i} src={`/art/${id === 'gebeta' ? 'highlands' : id + '-scene'}.webp`}
             fetchPriority={index === i ? 'high' : 'low'} alt="" />
         ))}
         <div className="dust">
@@ -65,7 +66,7 @@ export function Showcase({ games }: { games: readonly GameMeta[] }) {
             ))}
           </div>
           <div className="feature-arrows">
-            <span aria-hidden="true"><b>0{index + 1}</b> / 0{games.length}</span>
+            <span aria-hidden="true"><b>{String(index + 1).padStart(2, '0')}</b> / {String(games.length).padStart(2, '0')}</span>
             <button type="button" aria-label="Previous game" onClick={() => step(-1)}><Icon name="left" /></button>
             <button type="button" aria-label="Next game" onClick={() => step(1)}><Icon name="right" /></button>
           </div>
