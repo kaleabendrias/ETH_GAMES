@@ -726,3 +726,37 @@
   .senterej-seats > p { margin: 0 }
   .senterej-board-column { width: min(100%,38rem); margin-inline: auto }
 }
+
+.senterej-seats, .senterej-side-panel > section {
+  --forest-deep: #f2f3fb;
+  --ink: #f2f3fb;
+  --ink-soft: #c4cfdb;
+  --line: #ffffff26;
+  --gold: #ffcc7c;
+  color: var(--ink);
+  background: #182333;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.senterej-seats legend { color: #ffda96 }
+.senterej-seats > p { color: var(--ink-soft) }
+.senterej-seat { background: #233244; border: 1px solid #ffffff23; color: #edeff3; border-radius: .65rem }
+.senterej-seat[data-active=true] { background: #ffda95; border-color: #fce1a9; color: #292018 }
+.senterej-seat[data-active=true] small { color: #523521 }
+.senterej-seats .button, .senterej-side-panel .button { background: #fff1; color: #ecf1f7; border-color: #fff3 }
+.senterej-seats .button:hover,.senterej-side-panel .button:hover { background: #35495e }
+.senterej-captured article { background: #ffffff0c }
+.senterej-side-panel :is(h3,h4) { color: white }
+.senterej-square[data-selected=true] .senterej-piece { translate: 0 -5%; box-shadow: 0 0 0 2px white,0 6px 6px #0c1c1a99 }
+.senterej-square[data-legal=true] { background-color: #16675d }
+.senterej-square[data-legal=true]:hover { background-color: #0e564a }
+@media (prefers-reduced-motion:no-preference) {
+  .senterej-legal-mark { animation: mark-square .28s var(--ease) }
+  @keyframes mark-square { from { opacity: .2; scale: .3 } 70% { scale: 1.14 } }
+  .senterej-seat { transition: background-color .18s, color .18s }
+}
+@media (min-width:910px) {
+  .senterej-board-column { width: min(100%,max(27rem,100dvh - 12rem)); margin-inline: auto; position: sticky; top: 4.9rem }
+  .senterej-board-wrap { padding: .9rem }
+  .senterej-board-heading .eyebrow { display: none }
+}

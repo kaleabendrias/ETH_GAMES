@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { BrandMark } from './BrandMark';
+import { Icon } from './Icon';
+import { gameRegistry } from '../games/registry';
 import { cx } from '../lib/cx';
 
 const navigation = [
@@ -25,6 +27,12 @@ export function AppShell() {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const location = useLocation();
+  const navigate = useNavigate();
+  const chooseGame = () => {
+    const choices = gameRegistry.filter((game) => location.pathname !== `/games/${game.id}`);
+    const choice = choices[Math.floor(Math.random() * choices.length)];
+    if (choice) navigate(`/games/${choice.id}`);
+  };
   const previousPathname = useRef<string | null>(null);
 
   useEffect(() => {
@@ -112,12 +120,16 @@ export function AppShell() {
                     }
                     onClick={() => setMenuOpen(false)}
                   >
+                    <Icon name={item.end ? 'grid' : item.to === '/research' ? 'book' : 'info'} size={17} />
                     {item.label}
                   </NavLink>
                 </li>
               ))}
             </ul>
           </nav>
+          <button type="button" className="shuffle" onClick={chooseGame} aria-label="Surprise me with a game">
+            <Icon name="dice" /><span>Surprise me</span>
+          </button>
         </div>
       </header>
 

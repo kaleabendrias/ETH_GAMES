@@ -15,9 +15,9 @@ const FieldSurface = memo(function FieldSurface({ profile, centreY, goalHalf }: 
     <>
       <defs>
         <linearGradient id="genna-grass" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={profile === 'traditional' ? '#475632' : '#15453d'} />
-          <stop offset="0.52" stopColor={profile === 'traditional' ? '#939346' : '#37835b'} />
-          <stop offset="1" stopColor={profile === 'traditional' ? '#586e31' : '#28503f'} />
+          <stop offset="0" stopColor={profile === 'traditional' ? '#254536' : '#15453d'} />
+          <stop offset="0.52" stopColor={profile === 'traditional' ? '#889740' : '#37835b'} />
+          <stop offset="1" stopColor={profile === 'traditional' ? '#36583b' : '#28503f'} />
         </linearGradient>
         <pattern id="genna-field-grain" width="38" height="38" patternUnits="userSpaceOnUse">
           <path d="M 0 37 L 38 37" stroke="rgba(255,255,255,.025)" strokeWidth="2" />
@@ -103,17 +103,22 @@ function PlayerMark({
     ? Math.sin((x + y) * .32) * Math.min(3, Math.hypot(player.velocity.x, player.velocity.y))
     : 0;
   const direction = player.team === 0 ? 1 : -1;
+  const swinging = !reducedMotion && state.phase === 'playing' && player.stickCooldown > .25;
   return (
     <g
       transform={`translate(${x.toFixed(2)} ${y.toFixed(2)})`}
       className={`genna-player genna-player--team-${player.team + 1}${controlled ? ' genna-player--controlled' : ''}${captain ? ` genna-captain genna-captain--${player.team + 1}` : ''}`}
       data-player-id={player.id}
+      data-swing={swinging || undefined}
       data-testid={controlled ? 'controlled-player' : undefined}
       data-x={player.position.x.toFixed(4)}
       data-y={player.position.y.toFixed(4)}
       aria-hidden="true"
     >
       {controlled ? <circle className="genna-player__focus-ring" r="17" /> : null}
+      {swinging && <g transform={`scale(${direction} 1)`}>
+        <path className="genna-contact" d="M17 -22 Q36 -7 23 12 Q29 -6 17 -22" fill="#fff6bd" />
+      </g>}
       <ellipse className="genna-player__shadow" cx="2" cy="8" rx="12" ry="5" />
       <g stroke="#281d22" strokeWidth="4" strokeLinecap="round">
         <path d={`M-5 5l-2 ${7 + stride}M5 5l2 ${7 - stride}`} />
@@ -197,6 +202,13 @@ export function GennaField({
         ) : null}
         {state.phase === 'goal' ? (
           <g className="genna-field-overlay genna-field-overlay--goal" aria-hidden="true">
+            {!reducedMotion && <g transform="translate(450 108)">
+              {Array.from({ length: 24 }, (_, i) =>
+                <g key={i} transform={`rotate(${i * 15})`}>
+                  <path className="genna-celebration" d="M0 0h14l-6 4H0Z"
+                    fill={i % 2 ? '#ffe27a' : '#fffef6'} style={{ animationDelay: (i % 4) * 36 + 'ms' }} />
+                </g>)}
+            </g>}
             <rect x="340" y="76" width="220" height="64" rx="22" />
             <text x="450" y="116" textAnchor="middle">GOAL! · ጎል</text>
           </g>

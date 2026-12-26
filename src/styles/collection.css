@@ -1,58 +1,40 @@
-.game-page .back-link { margin-bottom: .65rem }
-.game-page__header { padding: 1.2rem 2rem 1.8rem }
-.game-page__header h1 { font-size: clamp(2rem,4vw,3rem) }
-.game-toolbar { border: 0; padding: .65rem 0; background: transparent }
-.game-toolbar__help { font-size: .78rem }
 .game-background { margin-block: 2rem }
 .game-page .game-stage { padding: 0; border: 0; background: none; margin-top: 0 }
-.game-page[data-game="lamlameta"] .game-stage { background: var(--paper); padding: 1rem }
 .game-page[data-game="gebeta"] { --art: url(/art/gebeta.webp) }
 .game-page[data-game="genna"] { --art: url(/art/genna.webp) }
 .gebeta-section-heading, .genna-setup__intro {
   padding: 1.6rem;
-  background: linear-gradient(90deg,#0b1929 52%,transparent 78%), var(--art) right center / 40% auto no-repeat #0b1929;
+  border: 1px solid #fff2;
+  background: linear-gradient(90deg,#0c1523 39%,#0c1523d9 52%,transparent 83%),
+    var(--art) right center / 56% auto no-repeat #0b1929;
   border-radius: 1rem;
 }
 :is(.gebeta-section-heading,.genna-setup__intro) > * { max-width: 58%; color: #fff3dc }
 :is(.gebeta-section-heading,.genna-setup__intro) .eyebrow { color: #ffca70 }
 .gebeta-section-heading p:not(.eyebrow) { color: #e8e5cc }
 :is(.gebeta-profile-card,.genna-profile-card)[data-selected="true"] {
-  background: #fff5d8;
-  border-color: #a25e22;
-  box-shadow: inset 0 0 0 3px #ffdc90, var(--shadow-md);
+  background: #31291f;
+  border-color: var(--brass);
+  box-shadow: 0 8px 30px #0002;
 }
-:is(.gebeta-profile-card,.genna-profile-card):hover { border-color: var(--forest) }
+:is(.gebeta-profile-card,.genna-profile-card):hover { border-color: var(--brass) }
 :is(.genna-setup,.gebeta-setup) { gap: .8rem }
 :is(.genna-setup-options,.genna-start-panel) { padding: .85rem }
-@media (min-width: 850px) {
-  .game-page { position: relative }
-  .game-toolbar { position: absolute; top: 4.2rem; right: 1.25rem }
-  .game-toolbar__help { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
-  .game-page .game-stage { margin-top: 1rem }
-}
 @media (max-width: 760px) {
-  .game-page__header { padding: .8rem 1rem 1.3rem }
-  .game-toolbar { gap: .4rem }
-  .game-toolbar .button { flex: auto; padding: .5rem; font-size: .83rem }
-  .game-toolbar__help { display: none }
-  :is(.gebeta-section-heading,.genna-setup__intro) { padding: 1rem; background-size: auto, auto 100%; background-position: center, right -30vw center }
-  :is(.gebeta-section-heading,.genna-setup__intro) > * { max-width: 75%; font-size: .78rem }
+  :is(.gebeta-section-heading,.genna-setup__intro) {
+    padding: 1rem;
+    background-image: linear-gradient(90deg,#0c1523 42%,#0c1523df 60%,transparent),var(--art);
+    background-size: cover,auto 100%;
+    background-position: center, right -20vw center;
+  }
+  :is(.gebeta-section-heading,.genna-setup__intro) > * { max-width: 66%; font-size: .78rem }
   :is(.gebeta-section-heading,.genna-setup__intro) h2 { font-size: 1.55rem }
 }
-html:has(.game-page) { scroll-padding-top: .75rem }
 .skip-link:not(:focus) { clip-path: inset(50%) }
-.game-toolbar .button[aria-pressed=true] { background: #ffcf73; color: #112e31 }
 .game-page .status-bar__message > span { display: block }
 .game-page .status-bar__message > span + span { margin-top: .25rem }
-.gebeta-game .scoreboard caption { display: block; width: max-content; max-width: 100% }
 .gebeta-board { overflow: clip; overflow-clip-margin: 9px }
-.gebeta-game .scoreboard th { text-align: left }
 @media (max-width: 760px) {
-  .game-toolbar .button { font-size: .76rem; padding-inline: .35rem }
-  :is(.gebeta-section-heading,.genna-setup__intro) {
-    background-image: linear-gradient(90deg,#0b1929 56%,#0b1929ef 64%, transparent 94%),var(--art);
-  }
-  :is(.gebeta-section-heading,.genna-setup__intro) > * { max-width: 66% }
   .game-page .status-bar { padding: .55rem .7rem; gap: .2rem; font-size: .88rem }
   .senterej-game { grid-template-columns: minmax(0,1fr) }
   .senterej-play-layout { display: contents }
@@ -72,49 +54,234 @@ html:has(.game-page) { scroll-padding-top: .75rem }
   .genna-game .genna-play-header__actions .button { padding-inline: .6rem }
 }
 
-.site-main:has(.game-page) { padding-top: .8rem }
-.game-page__header {
-  position: relative;
-  overflow: hidden;
-  border-radius: .75rem;
-  background: linear-gradient(90deg,#0a1728 5%,#0a1728b8 42%,#0a172830), url(/art/highlands.webp) center 40% / cover;
+/* An uninterrupted play surface in the document and in browser fullscreen. */
+.site-main:has(.game-page) { width: min(94%,80rem); padding-top: 0 }
+.site:has(.game-page) .shuffle { visibility: hidden }
+.game-page {
+  --bar-size: 4.4rem;
+  --gutter: max(3%, (100% - 80rem) / 2);
+  padding-bottom: 2rem;
+  background: transparent;
 }
-.game-page[data-game="senterej"] .game-page__header {
-  background-image: linear-gradient(90deg,#170e19 10%,#31102266 60%,#170e19a8),url(/art/senterej.webp);
-  background-position: center 34%;
+html:has(.game-page), .game-page { scroll-padding-top: 5rem }
+html:has(.game-page[data-screen]) { overflow: hidden }
+.game-page[data-screen], .game-page:fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--room);
+  padding-inline: var(--gutter);
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
 }
-.game-page[data-game="lamlameta"] .game-page__header {
-  background-image: linear-gradient(90deg,#081621 12%,#08162166 60%,#08162199),url(/art/lamlameta.webp);
+.game-bar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: var(--bar-size);
+  margin-bottom: 1rem;
+  background: var(--night);
+  color: white;
+  box-shadow: 0 0 0 100vmax var(--night);
+  clip-path: inset(0 -100vmax);
+  padding-block: .45rem;
 }
-.game-page__header h1 { color: var(--cream); margin: 0; letter-spacing: -.025em }
-.game-page__header .eyebrow { color: var(--brass) }
-.game-page__header::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 10px;
-  background: #081320 url(/art/interlace.svg) center / 60px 10px;
+.game-bar h1 { margin: 0; font: 780 1.4rem/1.25 var(--ui); letter-spacing: -.045em; color: inherit }
+.game-bar h1 span { color: #b9c2ce; font-size: .82em }
+.game-toolbar { margin-left: auto; padding: 0; flex-wrap: nowrap; gap: .5rem; background: transparent; border: 0 }
+.game-toolbar .button, .screen-button, .game-back {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  background: #ffffff0c;
+  border: 1px solid #ffffff23;
+  color: #f6f7fe;
+  border-radius: .85rem;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 .9rem;
+  cursor: pointer;
+  font: 630 .87rem var(--ui);
 }
-.game-toolbar .button { font-weight: 650 }
-.game-background { border-top: 1px solid var(--line); padding-top: 1.25rem }
+.game-toolbar .button[aria-pressed], .screen-button, .game-back { padding: 0 }
+.game-toolbar .button[aria-pressed=true] { color: var(--brass); border-color: #f5c78270 }
+.game-toolbar .button:hover, .game-back:hover { background: #263448; color: white }
+.screen-button { color: #161822; background: var(--brass); border: 0 }
+.screen-button:hover { background: #ffce88 }
+.game-bar :focus-visible { outline: 2px solid white; outline-offset: 2px }
 .game-page .game-stage { grid-template-columns: minmax(0,1fr) }
-.game-page .game-stage :is(.button,.genna-direction) { font-family: "DM Sans", "Ethiopic", sans-serif }
+.game-page :is(h2,h3,h4) { font-family: var(--ui); letter-spacing: -.04em }
+.game-page [class*="-play-header"] h2 { font-size: clamp(1.2rem,2vw,1.65rem) }
+.game-page .status-bar { border-radius: .8rem; border: 1px solid #18344720; align-items: center }
+.game-page .status-bar--turn { color: #f3f6fa }
+.game-page .status-bar--turn .status-bar__label { color: var(--brass) }
+.game-page .scoreboard { border-radius: .8rem; border-collapse: separate; border-spacing: 0; box-shadow: var(--shadow-sm) }
+.game-page .scoreboard td { font-weight: 800; font-size: 1.3rem; font-variant-numeric: tabular-nums }
+.game-page .scoreboard td span { display: inline-block }
+.back-to-board { display: inline-flex; margin-top: 1rem; padding: .7rem 1.2rem; background: var(--brass); border-radius: 2rem; color: var(--night); text-decoration: none }
+.back-to-board:hover { background: var(--forest); color: white }
+@media (prefers-reduced-motion:no-preference) {
+  .game-toolbar .icon, .game-back .icon { transition: transform .35s var(--ease) }
+  .game-back:hover .icon { transform: translateX(-3px) }
+  .screen-button:hover .icon { transform: scale(1.18) }
+  .game-toolbar [data-testid="restart-button"]:hover .icon { transform: rotate(-42deg) }
+  .scoreboard td span { animation: count-up .42s var(--ease) }
+  @keyframes count-up { from { transform: translateY(5px) scale(.8); opacity: .2 } 45% { transform: translateY(-2px) scale(1.18) } }
+}
+@media (max-width:760px) {
+  .game-bar { --bar-size: 3.8rem; gap: .4rem; margin-bottom: .7rem }
+  .game-bar h1 { font-size: clamp(1rem,5vw,1.3rem) }
+  .game-bar h1 span, .game-toolbar .button span { display: none }
+  .game-toolbar { gap: .15rem }
+  .game-toolbar .button, .game-back { padding: 0; border-color: transparent; background: transparent }
+}
+@media (max-width:365px) {
+  .game-bar { gap: .1rem }
+  .game-toolbar { gap: 0 }
+  .game-bar h1 { font-size: .92rem }
+  .game-back { min-width: 36px }
+}
+.site:has(.game-page) {
+  --room: radial-gradient(ellipse 100% 52rem at 33% 0,#1e2c3c,transparent 95%),#0d131e;
+  background: var(--room);
+}
+.game-bar { border-bottom: 1px solid #ffffff18 }
+.game-page :is(.game-background,.rules-sources) { background: var(--paper); border-radius: 1rem; padding: clamp(1rem,3vw,2.2rem) }
+.game-stage > div > header, .game-stage :is(.gebeta-setup,.genna-setup) > :is(fieldset,.genna-setup-options,.genna-start-panel,.gebeta-start-row) {
+  --ink-soft: #bec8d5;
+  --ink: #ecf1f7;
+  --gold: var(--brass);
+  --forest-deep: #fffaf0;
+  --line: #ffffff25;
+  --paper: #192331;
+  color: var(--ink);
+}
+.game-stage > div > header :is(h2,h3), .game-stage :is(.gebeta-profile-card,.genna-profile-card) strong { color: white; font-family: var(--ui) }
+.game-stage > div > header .button,.genna-clock-rates button { background: #ffffff0f; border: 1px solid #ffffff26; color: #e8edf3; border-radius: .72rem }
+.game-stage > div > header .button:hover, .genna-clock-rates button:hover { background: #334258 }
+.game-stage :is(.gebeta-profile-card,.genna-profile-card) { border-width: 1px; border-radius: 1rem }
+.game-stage :is(.gebeta-profile-card,.genna-profile-card) input, .genna-ending-picker input { accent-color: var(--brass); color-scheme: dark }
+.genna-profile-card em, .genna-profile-card__mark, .genna-start-panel strong, .gebeta-start-row a { color: #ffcf82 }
+.genna-profile-card__mark { background: #ffffff0d; border: 1px solid #ffffff25 }
+.genna-setup-options, .genna-start-panel { background: #121c29; border-color: var(--line) }
+.genna-setup-options h3, .genna-start-panel span, .genna-clock-rates { color: #c3cdda }
+.genna-match-sheet > div { background: #ffffff0a }
+.genna-clock-rates button[aria-pressed=true], .game-stage [data-testid=start-game] {
+  background: var(--brass); border-color: transparent; color: #16110a; font-weight: 780;
+}
+.game-stage [data-testid=start-game] { padding-inline: 1.65rem; border-radius: .8rem; min-height: 52px; box-shadow: 0 5px 20px #ff990017 }
+.game-stage [data-testid=start-game]::after { content: "▶"; margin-left: .35rem; font-size: .75em }
+.game-stage [data-testid=start-game]:hover { background: #ffda93 }
+.game-page .status-bar--turn {
+  background: #1a2738; border-color: #334155; box-shadow: 0 8px 20px #0001;
+}
+.game-page .status-bar--turn .status-bar__message > span + span { color: #c3cfdd }
+.game-page .status-bar--turn .status-bar__label { display: inline-flex; align-items: center; gap: .45rem; letter-spacing: .08em }
+.status-bar--turn .status-bar__label::before { content: ""; border-radius: 50%; width: 7px; height: 7px; background: currentColor; box-shadow: 0 0 10px #ffbf6080 }
+.game-page .scoreboard { display: block; background: none; overflow: visible }
+.game-page .scoreboard caption { display: block; width: auto; margin-bottom: .35rem; font-size: .8rem; color: #c3cfdd }
+.game-page .scoreboard thead { position: absolute; clip-path: inset(50%) }
+.game-page .scoreboard tbody { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem }
+.game-page .scoreboard tr { display: flex; align-items: center; justify-content: space-between; background: #1a2433; color: #d2dbe5; border-radius: .8rem; border: 1px solid #ffffff1c }
+.game-page .scoreboard :is(th,td) { padding: .45rem .5rem; border: none; text-align: left }
+.game-page .scoreboard th { font-size: .88rem }
+.game-page .scoreboard td { font: 750 1.65rem var(--ui) }
+.game-page .scoreboard tr[aria-current] { border-color: #ffcc70; background: #392d20; color: white }
+.game-page .scoreboard span { color: inherit }
+.game-page .scoreboard tr[aria-current] :is(td,.scoreboard__turn) { color: #ffd082 }
+.game-page .scoreboard .scoreboard__detail { font-size: .66rem; color: #d6dae0 }
+.game-page :is(.gebeta-log,.genna-event-log,.lamlameta-log) { border-radius: .85rem }
+.game-page :focus-visible { outline: 3px solid #ffad3d; outline-offset: 2px }
+.game-page .game-stage:focus { outline: none }
+.game-page[data-screen] .game-bar { padding-top: max(.35rem, env(safe-area-inset-top)) }
+@media (max-width:760px) {
+  .game-stage > div > header { gap: .35rem }
+  .game-stage > div > header .eyebrow { font-size: .59rem; margin-bottom: .2rem }
+  .game-stage > div > header h2 { margin-bottom: .15rem }
+  .game-stage > div > header p:not(.eyebrow) { font-size: .77rem }
+  .game-stage > div[data-profile] { gap: .6rem }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .game-stage :is(.gebeta-profile-card,.genna-profile-card), .game-stage .button {
+    transition: border-color .22s, background-color .22s, transform .36s var(--ease);
+  }
+  .game-stage .button:active { transform: scale(.96) }
+  .game-stage .result-panel { animation: result-in .52s var(--ease) }
+  @keyframes result-in { from { opacity: 0; transform: scale(.94) translateY(10px) } }
+}
 
-.game-page[data-game="genna"] .game-page__header {
-  background-image: linear-gradient(90deg,#061726 12%,#06172688 60%,#06172633),var(--art);
-  background-position: center 30%;
-}
-.game-page:has(.genna-setup,.gebeta-setup) .game-page__header {
-  background: none;
-  padding: .4rem 0;
-  border-radius: 0;
-}
-.game-page:has(.genna-setup,.gebeta-setup) .game-page__header::after { content: none }
-.game-page:has(.genna-setup,.gebeta-setup) .game-page__header h1 { color: var(--forest-deep) }
-.game-page:has(.genna-setup,.gebeta-setup) .game-page__header .eyebrow { color: var(--gold) }
-@media (min-width: 850px) {
-  .game-page:has(.genna-setup,.gebeta-setup) .game-toolbar { top: 3.4rem; right: 0 }
-}
-@media (min-width: 460px) and (max-width: 760px) {
-  :is(.gebeta-section-heading,.genna-setup__intro) { background-position: center,right -10vw center }
+/* Keep the live surface in reach on short landscape screens. */
+@media (min-width: 600px) and (max-height: 540px) {
+  .game-page[data-screen] {
+    --gutter: max(1.3%, env(safe-area-inset-left), env(safe-area-inset-right));
+    scroll-padding-top: 3.5rem;
+  }
+  .game-page[data-screen] .game-bar { min-height: 50px; padding-block: .15rem; margin-bottom: .35rem }
+  .game-page[data-screen] .game-stage > div { gap: .4rem; align-items: start }
+  .game-page[data-screen] .status-bar { padding: .45rem .55rem; gap: .2rem; font-size: .78rem }
+  .game-page[data-screen] .status-bar__message > span + span { font-size: .7rem }
+  .game-page[data-screen] :is(.senterej-game,.gebeta-game[data-profile]) {
+    grid-template-columns: minmax(0,1fr) minmax(15rem,35%);
+  }
+  [data-screen] :is(.senterej-game,.gebeta-game[data-profile]) > * { grid-column: 1/-1 }
+  [data-screen] .senterej-play-layout { display: contents }
+  [data-screen] :is(.senterej-game,.gebeta-game[data-profile]) :is(.status-bar,.scoreboard,.senterej-seats,.gebeta-actions,.senterej-play-header,.gebeta-play-header,.senterej-side-panel) { grid-column: 2; grid-row: auto }
+  .game-page[data-screen] .senterej-game { grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+  [data-screen] .senterej-game .senterej-board-column, [data-screen] .gebeta-game[data-profile] .gebeta-board-wrap { grid-area: 1/1/6/2 }
+  [data-screen] .senterej-game .senterej-board-column { width: min(100%,100dvh - 4rem); position: sticky; top: 3.4rem }
+  [data-screen] .senterej-board-wrap, [data-screen] .senterej-board-frame { padding: .2rem }
+  [data-screen] :is(.senterej-board-heading,.senterej-side-label,.senterej-board-help,.gebeta-board-help,.lamlameta-scroll-hint,.lamlameta-board-help) { display: none }
+  [data-screen] .gebeta-board-wrap { padding: .65rem }
+  [data-screen] .gebeta-pit { min-height: clamp(4rem,24dvh,6.5rem) }
+  [data-screen] :is(.gebeta-play-header,.senterej-play-header) :is(h2,p:not(.eyebrow)) { margin: 0; font-size: .92rem }
+  [data-screen] :is(.gebeta-play-header,.senterej-play-header) p:not(.eyebrow) { display: none }
+  [data-screen] .gebeta-play-header .button { padding-inline: .45rem }
+  [data-screen] .lamlameta-game { grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+  [data-screen] .lamlameta-game > .status-bar { grid-column: 1 }
+  [data-screen] .lamlameta-game > .scoreboard { grid-column: 2 }
+  [data-screen] .lamlameta-play-header { grid-row: 3 }
+  [data-screen] .lamlameta-board-wrap { grid-row: 1; padding: .55rem }
+  [data-screen] .lamlameta-board-heading { gap: .3rem }
+  [data-screen] .lamlameta-board-heading .lamlameta-motion-status { flex-basis: auto; flex: 1; min-height: 1.8rem; font-size: .66rem }
+  [data-screen] .lamlameta-board { min-width: 39rem }
+  [data-screen] .lamlameta-row { grid-template-columns: repeat(12,minmax(0,1fr)); gap: .3rem }
+  [data-screen] .lamlameta-pit { min-height: 4.8rem; padding: .55rem .1rem .25rem; gap: .1rem }
+  [data-screen] .lamlameta-seeds:has(> :nth-child(3)) > span { width: .42rem; height: .52rem }
+  [data-screen] .lamlameta-pit__number { top: .1rem }
+  [data-screen] .lamlameta-pit__owner { display: none }
+  [data-screen] .lamlameta-pit__custom { bottom: .12rem; font-size: .43rem }
+  [data-screen] .lamlameta-row-label, [data-screen] .lamlameta-board__direction { padding-block: .05rem }
+  [data-screen] .scoreboard :is(td,th) { padding-block: .15rem }
+  [data-screen] .scoreboard .scoreboard__detail { display: none }
+  [data-screen] .game-stage .genna-game[data-profile] {
+    grid-template-columns: 8.8rem minmax(0,1fr) 9rem;
+    grid-template-rows: auto auto;
+    max-width: min(100%, 200dvh + 3rem);
+    gap: .35rem;
+  }
+  [data-screen] .genna-game[data-profile] > * { grid-column: 1/-1 }
+  [data-screen] .genna-arena, [data-screen] .genna-game .genna-controls { display: contents }
+  [data-screen] .genna-game .genna-dpad { grid-area: 2/1; align-self: center; grid-template-columns: repeat(3,44px); grid-template-rows: repeat(3,44px) }
+  [data-screen] .genna-game .genna-action-pad { grid-area: 2/3; align-self: center; grid-template-columns: repeat(2,minmax(0,1fr)) }
+  [data-screen] .genna-controls kbd { display: none }
+  [data-screen] .genna-controls .genna-action { min-height: 4rem; font-size: .72rem; padding: .2rem }
+  [data-screen] .genna-game .genna-field-frame { grid-area: 2/2 }
+  [data-screen] .genna-game .genna-score-strip { grid-area: 1/2; grid-template-columns: 1fr 1.5fr 1fr }
+  [data-screen] .genna-game :is(.genna-clock-panel,.genna-score-team) { grid-area: auto; padding: .2rem }
+  [data-screen] .genna-clock-panel small, [data-screen] .genna-field-caption { display: none }
+  [data-screen] .genna-game :is(.genna-score-team strong,.genna-clock-panel output) { font-size: 1.15rem }
+  [data-screen] .genna-game .genna-play-header { display: contents }
+  [data-screen] .genna-game .genna-play-header > div:first-child { grid-column: 1/-1; grid-row: 5 }
+  [data-screen] .genna-game .genna-play-header__actions { display: contents }
+  [data-screen] .genna-game [data-testid=pause-button] { grid-area: 1/1 }
+  [data-screen] .genna-game [data-testid=genna-restart] { grid-area: 1/3 }
+  [data-screen] .genna-game [data-testid=change-profile] { grid-area: 4/3 }
+  [data-screen] .genna-game .genna-clock-rates { grid-area: 4/1/5/3 }
 }

@@ -1,4 +1,5 @@
 import { createContext, useCallback, useEffect, useRef, useState } from 'react';
+import { Icon } from './Icon';
 import { Button } from './Button';
 
 type Cue = 'seed' | 'piece' | 'capture' | 'tap' | 'goal';
@@ -55,8 +56,9 @@ export function useGameSound() {
     }
   };
   const control = typeof AudioContext === 'undefined' ? null :
-    <Button variant="secondary" onClick={toggle} aria-pressed={enabled}>
-      Sound {enabled ? 'on' : 'off'}
+    <Button variant="secondary" onClick={toggle} aria-pressed={enabled}
+      title={enabled ? 'Mute sound' : 'Enable sound'} aria-label={enabled ? 'Sound on' : 'Sound off'}>
+      <Icon name={enabled ? 'volume' : 'mute'} />
     </Button>;
   return { control, play };
 }

@@ -1,3 +1,5 @@
+import { useGameFullscreen } from './useGameFullscreen';
+import { Icon } from './Icon';
 import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
@@ -24,43 +26,42 @@ export function GameShell({
   announcement,
 }: GameShellProps) {
   const titleId = useId();
+  const [name, script] = game.title.split(' (');
   const sound = useGameSound();
+  const screen = useGameFullscreen();
+  function restart() {
+    screen.page.current?.querySelector('#play-area')?.scrollIntoView?.({ block: 'start' });
+    onRestart();
+  }
+  const action = screen.mode ? 'Exit fullscreen' : 'Enter fullscreen';
 
   return (
-    <article data-game={game.id} className="game-page" data-testid="game-page" aria-labelledby={titleId}>
-      <Link className="back-link" to="/">
-        <span aria-hidden="true">←</span> Back to game catalog
-      </Link>
-
-      <header className="game-page__header">
-        <p className="eyebrow">{game.category}</p>
-        <h1 id={titleId}>{game.title}</h1>
+    <article ref={screen.page} data-screen={screen.mode ?? undefined} data-game={game.id}
+      className="game-page" data-testid="game-page" aria-labelledby={titleId}>
+      <header className="game-bar">
+        <Link className="game-back" to="/" aria-label="Back to game catalog" title="Back to game catalog">
+          <Icon name="back" />
+        </Link>
+        <h1 id={titleId}>{name}{script && <span lang="am"> ({script}</span>}</h1>
+        <div className="game-toolbar" role="group" aria-label="Game controls" data-testid="game-toolbar">
+          {sound.control}
+          <a className={buttonClassName('secondary', 'md')} href="#rules-and-sources"
+            aria-label="Rules &amp; sources" title="Rules &amp; sources" data-testid="rules-button">
+            <Icon name="book" /><span>Rules</span>
+          </a>
+          <Button variant="secondary" onClick={restart} data-testid="restart-button"
+            aria-label="Restart game" title="Restart game">
+            <Icon name="restart" /><span>Restart</span>
+          </Button>
+          <button className="screen-button" type="button" ref={screen.button} data-testid="fullscreen"
+            aria-label={action} title={action} onClick={screen.toggle}>
+            <Icon name={screen.mode ? 'shrink' : 'expand'} size={23} />
+          </button>
+        </div>
       </header>
 
-      <div className="game-toolbar" role="group" aria-label="Game controls" data-testid="game-toolbar">
-        {game.id === 'lamlameta' ? null : sound.control}
-        <a
-          className={buttonClassName('secondary', 'md')}
-          href="#rules-and-sources"
-          data-testid="rules-button"
-        >
-          Rules &amp; sources
-        </a>
-        <Button
-          variant="primary"
-          onClick={onRestart}
-          data-testid="restart-button"
-          aria-describedby="restart-help"
-        >
-          Restart game
-        </Button>
-        <span className="game-toolbar__help" id="restart-help">
-          Restarts the current game immediately.
-        </span>
-      </div>
-
       <div
-        className="game-stage"
+        className="game-stage" id="play-area" tabIndex={-1}
         data-testid="game-root"
         data-game-id={game.id}
         aria-label={`${game.title} play area`}
@@ -98,6 +99,7 @@ export function GameShell({
         </dl>
       </section>
       <RulesSourcesPanel game={game} />
+      <a className="back-to-board" href="#play-area">Back to play ↑</a>
     </article>
   );
 }

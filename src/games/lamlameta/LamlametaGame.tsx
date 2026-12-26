@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { GameSound } from '../../components/GameSound';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/Button';
 import { ResultPanel } from '../../components/ResultPanel';
@@ -432,11 +433,15 @@ export default function LamlametaGame({ onAnnounce, initialState }: LamlametaGam
     setFeedback(result.events.at(-1)?.message ?? 'Move applied. Hand the board to the next player.');
   };
 
+  const play = useContext(GameSound);
   const handleSow = (pit: number): boolean => {
     // Rapid input policy: reject additional moves until this presentation settles.
     if (!canAcceptMove()) return false;
     const before = stateRef.current;
     const result = sow(before, pit);
+    if (result.ok) {
+      play(result.state.captured[before.currentPlayer] > before.captured[before.currentPlayer] ? 'capture' : 'seed');
+    }
     commit(before, result);
     return result.ok;
   };
@@ -479,13 +484,6 @@ export default function LamlametaGame({ onAnnounce, initialState }: LamlametaGam
       </StatusBar>
 
       <Scoreboard label="Captured seeds · highest final total wins" players={players} />
-      <p className="lamlameta-ledger" data-testid="seed-ledger">
-        Seed ledger · Player 1: {visibleCaptured[0]} captured + {rowSeedTotal(visiblePits, 0)} on board ·
-        Player 2: {visibleCaptured[1]} captured + {rowSeedTotal(visiblePits, 1)} on board ·{' '}
-        {travelling > 0 ? <span>{travelling} seeds in hand or travelling · </span> : null}
-        <strong>{accounted} seeds accounted for{accounted === PIT_COUNT * 2 ? ' (complete set)' : ''}</strong>
-      </p>
-
       <Board
         state={state}
         pits={visiblePits}
@@ -496,6 +494,13 @@ export default function LamlametaGame({ onAnnounce, initialState }: LamlametaGam
         onSow={handleSow}
         onPreview={handlePreview}
       />
+
+      <p className="lamlameta-ledger" data-testid="seed-ledger">
+        Seed ledger · Player 1: {visibleCaptured[0]} captured + {rowSeedTotal(visiblePits, 0)} on board ·
+        Player 2: {visibleCaptured[1]} captured + {rowSeedTotal(visiblePits, 1)} on board ·{' '}
+        {travelling > 0 ? <span>{travelling} seeds in hand or travelling · </span> : null}
+        <strong>{accounted} seeds accounted for{accounted === PIT_COUNT * 2 ? ' (complete set)' : ''}</strong>
+      </p>
 
       {previewResult !== null && !previewResult.ok ? (
         <section className="lamlameta-move-details lamlameta-move-details--warning" data-testid="move-preview">

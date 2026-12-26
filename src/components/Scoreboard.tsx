@@ -38,7 +38,7 @@ export function Scoreboard({ label, players, className }: ScoreboardProps) {
                 <span className="scoreboard__detail">{player.detail}</span>
               )}
             </th>
-            <td>{player.score}</td>
+            <td><span key={player.score}>{player.score}</span></td>
           </tr>
         ))}
       </tbody>

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { buttonClassName } from '../components/Button';
 import { EmptyState } from '../components/EmptyState';
+import { Showcase } from '../components/Showcase';
+import { Icon } from '../components/Icon';
 import { GameCard } from '../components/GameCard';
 import { PendingGameCard } from '../components/PendingGameCard';
 import { gameRegistry, getGameById } from '../games/registry';
@@ -15,6 +17,24 @@ import type { EvidenceLevel } from '../types/game';
 export function HomePage() {
   usePageTitle('Game catalog');
 
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [saved, setSaved] = useState<string[]>(() => {
+    try {
+      const value: unknown = JSON.parse(localStorage.getItem('saved-games') ?? '[]');
+      return Array.isArray(value) ? value.filter((item) => typeof item === 'string') : [];
+    } catch {
+      return [];
+    }
+  });
+  function toggleSaved(id: string) {
+    const next = saved.includes(id) ? saved.filter((key) => key !== id) : [...saved, id];
+    setSaved(next);
+    try {
+      localStorage.setItem('saved-games', JSON.stringify(next));
+    } catch {
+      // Keep bookmarks available in memory when storage is disabled.
+    }
+  }
   const [showFilters, setShowFilters] = useState(false);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
@@ -27,15 +47,16 @@ export function HomePage() {
     (entry) => getGameById(gameRegistry, entry.id) === undefined,
   );
 
-  const filteredGames = filterGames(games, {
+  const filteredGames = filterGames(savedOnly ? games.filter((game) => saved.includes(game.id)) : games, {
     ...(query.trim() === '' ? {} : { query }),
     ...(category === '' ? {} : { category }),
     ...(evidence === '' ? {} : { evidence }),
   });
 
-  const hasFilters = query.trim() !== '' || category !== '' || evidence !== '';
+  const hasFilters = savedOnly || query.trim() !== '' || category !== '' || evidence !== '';
 
   const clearFilters = (): void => {
+    setSavedOnly(false);
     setQuery('');
     setCategory('');
     setEvidence('');
@@ -43,27 +64,15 @@ export function HomePage() {
 
   return (
     <div className="home-page" data-testid="home-page">
-      <section className="panorama" aria-labelledby="home-title">
-        <div className="panorama__copy container">
-          <p className="inscription" lang="am">ባህላዊ ጨዋታዎች</p>
-          <h1 id="home-title">Ethiopian <em>Traditional Games</em></h1>
-          <p className="panorama__intro">Share a board with a friend, take the field in Genna, or explore the stories behind each game.</p>
-          <div className="panorama__actions">
-            <a className="button button--primary" href="#catalog">Choose a game <span aria-hidden="true">↓</span></a>
-            <Link to="/research">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                <path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20" />
-              </svg>
-              Explore the archive
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Showcase games={games} />
 
       <section className="section" id="catalog" aria-labelledby="catalog-title">
         <div className="collection-heading">
-          <h2 id="catalog-title">The collection</h2>
+          <h2 id="catalog-title">Game library</h2>
           <span className="collection-count">{games.length} available</span>
+          <button type="button" className="saved-filter" aria-pressed={savedOnly} onClick={() => setSavedOnly(!savedOnly)}>
+            <Icon name="bookmark" size={17} filled={savedOnly} /> Saved{saved.length ? ` (${saved.length})` : ''}
+          </button>
           <div className="collection-search" role="search" aria-label="Filter games">
             <label htmlFor="catalog-query">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
@@ -136,7 +145,7 @@ export function HomePage() {
             {filteredGames.length === 0 ? (
               <EmptyState
                 eyebrow="No matches"
-                title="No games match these filters"
+                title={savedOnly && !saved.length ? 'No saved games yet' : 'No games match these filters'}
                 actions={
                   <button
                     type="button"
@@ -147,13 +156,13 @@ export function HomePage() {
                   </button>
                 }
               >
-                <p>Try a broader search, another category or a different evidence level.</p>
+                <p>{savedOnly && !saved.length ? 'Use the bookmark on a game to save it here.' : 'Try a broader search, another category or a different evidence level.'}</p>
               </EmptyState>
             ) : (
               <ul className="game-grid">
                 {filteredGames.map((game) => (
                   <li key={game.id}>
-                    <GameCard game={game} />
+                    <GameCard game={game} saved={saved.includes(game.id)} onSave={() => toggleSaved(game.id)} />
                   </li>
                 ))}
               </ul>

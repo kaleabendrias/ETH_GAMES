@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { Icon } from './Icon';
 import { Link } from 'react-router-dom';
 import type { GameMeta } from '../types/game';
 
@@ -9,12 +10,15 @@ const genres: Record<string, string> = {
   senterej: 'Ethiopian chess',
 };
 
-export function GameCard({ game }: { readonly game: GameMeta }) {
+export function GameCard({ game, saved, onSave }: { game: GameMeta; saved: boolean; onSave: () => void }) {
   const titleId = useId();
   const [name, script] = game.title.split(' (');
   return (
     <article className="game-card" aria-labelledby={titleId} data-testid="game-card">
       <img src={`/art/${game.id}.webp`} alt="" width="762" height="506" />
+      <button type="button" className="bookmark" aria-label={`Save ${name}`} aria-pressed={saved} onClick={onSave}>
+        <Icon name="bookmark" filled={saved} />
+      </button>
       <div className="game-card__copy">
         <div className="game-card__type">
           {genres[game.id] ?? game.category}
@@ -23,7 +27,9 @@ export function GameCard({ game }: { readonly game: GameMeta }) {
         <h3 id={titleId} className="game-card__title">
           <Link to={`/games/${game.id}`}>{name}</Link>
         </h3>
-        <p>{game.id === 'genna' ? '1 player · vs computer' : '2 players · pass and play'}</p>
+        <p><Icon name={game.id === 'genna' ? 'user' : 'users'} size={16} />
+          {game.id === 'genna' ? '1 player · vs computer' : '2 players · local'}
+        </p>
         <Link className="game-card__action" aria-label={`Play game · ${name}`} to={`/games/${game.id}`}>
           <span className="visually-hidden">Play game</span>
           <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
