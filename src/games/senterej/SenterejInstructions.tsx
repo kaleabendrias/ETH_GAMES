@@ -5,6 +5,17 @@ import {
   SENTEREJ_RULES_URL,
   WIKIPEDIA_URL,
 } from './constants';
+import { PieceMark } from './SenterejBoard';
+import type { PieceKind } from './types';
+
+function PiecePair({ kind }: { readonly kind: PieceKind }) {
+  return (
+    <span className="senterej-examples" aria-hidden="true">
+      <PieceMark piece={{ kind, player: 'light' }} />
+      <PieceMark piece={{ kind, player: 'dark' }} />
+    </span>
+  );
+}
 
 function SourceLink({ href, children }: { readonly href: string; readonly children: string }) {
   return (
@@ -37,12 +48,12 @@ export function SenterejInstructions() {
               <caption>Six piece types per side; sixteen pieces in total</caption>
               <thead><tr><th scope="col">Piece</th><th scope="col">Movement</th><th scope="col">Initial files</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Negus <span>king</span></th><td>One square in any direction; never left attacked.</td><td>Light e1, Dark d8</td></tr>
-                <tr><th scope="row">Fers / ferz <span>minister</span></th><td>Exactly one square diagonally—not a modern queen.</td><td>Light d1, Dark e8</td></tr>
-                <tr><th scope="row">Fil <span>elephant</span></th><td>Leaps exactly two squares diagonally, over any intervening piece.</td><td>c/f on each back rank</td></tr>
-                <tr><th scope="row">Feresenya <span>horse</span></th><td>The familiar knight’s L-shaped leap.</td><td>b/g on each back rank</td></tr>
-                <tr><th scope="row">Der <span>rook</span></th><td>Any distance along an unobstructed rank or file.</td><td>a/h on each back rank</td></tr>
-                <tr><th scope="row">Medeq <span>pawn</span></th><td>One square forward; diagonal capture; fers-only promotion.</td><td>Light rank 2, Dark rank 7</td></tr>
+                <tr><th scope="row"><PiecePair kind="negus" />Negus <span>king</span></th><td>One square in any direction; never left attacked.</td><td>Light e1, Dark d8</td></tr>
+                <tr><th scope="row"><PiecePair kind="fers" />Fers / ferz <span>minister</span></th><td>Exactly one square diagonally—not a modern queen.</td><td>Light d1, Dark e8</td></tr>
+                <tr><th scope="row"><PiecePair kind="fil" />Fil <span>elephant</span></th><td>Leaps exactly two squares diagonally, over any intervening piece.</td><td>c/f on each back rank</td></tr>
+                <tr><th scope="row"><PiecePair kind="feresenya" />Feresenya <span>horse</span></th><td>The familiar knight’s L-shaped leap.</td><td>b/g on each back rank</td></tr>
+                <tr><th scope="row"><PiecePair kind="der" />Der <span>rook</span></th><td>Any distance along an unobstructed rank or file.</td><td>a/h on each back rank</td></tr>
+                <tr><th scope="row"><PiecePair kind="medeq" />Medeq <span>pawn</span></th><td>One square forward; diagonal capture; fers-only promotion.</td><td>Light rank 2, Dark rank 7</td></tr>
               </tbody>
             </table>
           </div>

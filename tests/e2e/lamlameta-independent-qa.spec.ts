@@ -210,14 +210,16 @@ async function observeKeyboardMove(
 test('independent browser QA: catalog, direct route, sources, desktop layout and keyboard accessibility', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await expect(page.getByText('4 available', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: /play game/i })).toHaveCount(4);
+  await expect(page.getByText('6 available', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: /play game/i })).toHaveCount(6);
   expect(await page.getByRole('link', { name: /play game/i }).evaluateAll((links) =>
     links.map((link) => link.getAttribute('href')))).toEqual([
     '/games/gebeta',
     '/games/genna',
     '/games/lamlameta',
+    '/games/leyla',
     '/games/senterej',
+    '/games/tapata',
   ]);
   await page.getByRole('searchbox', { name: 'Search games' }).fill('Lamlaleta');
   await expect(page.getByRole('link', { name: /play game/i })).toHaveCount(1);

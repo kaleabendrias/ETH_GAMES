@@ -41,7 +41,7 @@ describe('game module registry', () => {
     const definition = makeGameDefinition({ id: 'complete-game' });
     expect(getGameById([definition], 'complete-game')).toBe(definition);
     expect(getGameById([definition], 'pending-game')).toBeUndefined();
-    expect(gameRegistry.map((game) => game.id)).toEqual(['gebeta', 'senterej', 'genna', 'lamlameta']);
+    expect(gameRegistry.map((game) => game.id)).toEqual(['gebeta', 'senterej', 'genna', 'lamlameta', 'tapata', 'leyla']);
     expect(getGameById(gameRegistry, 'gebeta')?.rulesProfiles).toHaveLength(2);
     expect(getGameById(gameRegistry, 'senterej')?.rulesProfiles).toHaveLength(1);
     expect(getGameById(gameRegistry, 'genna')?.rulesProfiles).toHaveLength(2);

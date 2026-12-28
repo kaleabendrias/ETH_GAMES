@@ -116,7 +116,7 @@
     {
       "id": "tapata",
       "name": "Tapata",
-      "status": "implementing",
+      "status": "done",
       "playable": true,
       "evidence": "moderate",
       "category": "mancala / count-and-sow",
@@ -124,17 +124,19 @@
       "researchDoc": "research/tapata.md",
       "acceptanceCriteria": "research/tapata.md §10",
       "attempts": 0,
-      "qaReport": null,
+      "qaReport": "reports/tapata-qa.md",
       "blockedReason": null,
       "notes": [
         "2x12 alternating empty/three opening, final-counter redirection, continuation and opposite capture.",
-        "Five consecutive wins take the match. Label disputed move-legality restriction."
+        "Five consecutive wins take the match. Label disputed move-legality restriction.",
+        "Two labeled reconstructions implemented with the Digital Ludeme Project interpretation selected by default.",
+        "Independent QA PASS, 2026-12-28. Verified all eight criteria, including redirected travel, opposite capture, five consecutive full-game wins, reduced motion and touch/fullscreen."
       ]
     },
     {
       "id": "leyla",
       "name": "Leyla / Wegi",
-      "status": "implementing",
+      "status": "done",
       "playable": true,
       "evidence": "moderate",
       "category": "mancala / count-and-sow",
@@ -142,17 +144,18 @@
       "researchDoc": "research/leyla.md",
       "acceptanceCriteria": "research/leyla.md §10",
       "attempts": 0,
-      "qaReport": null,
+      "qaReport": "reports/leyla-qa.md",
       "blockedReason": null,
       "notes": [
         "2x6, four counters per hole, clockwise sowing, four-counter hole capture, captured-hole economy.",
-        "Refill rules (2-extra loan, 1-extra surrender, surplus retention) must be explained."
+        "Refill rules (2-extra loan, 1-extra surrender, surplus retention) must be explained.",
+        "Independent QA PASS, 2026-12-28. Verified all eight criteria, including clockwise travel, paired capture, bank and refill motion, loan and repayment, match end and replay, reduced motion and touch/fullscreen."
       ]
     },
     {
       "id": "dabuda",
       "name": "Dabuda",
-      "status": "pending",
+      "status": "implementing",
       "playable": true,
       "evidence": "moderate",
       "category": "mancala / count-and-sow",
@@ -170,7 +173,7 @@
     {
       "id": "shax",
       "name": "Shax",
-      "status": "pending",
+      "status": "implementing",
       "playable": true,
       "evidence": "strong",
       "category": "morris / alignment strategy",

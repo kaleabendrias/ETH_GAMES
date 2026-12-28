@@ -2,6 +2,7 @@ import type { GameDefinition } from '../types/game';
 import { gebetaMetadata } from './gebeta/metadata';
 import { gennaMetadata } from './genna/metadata';
 import { lamlametaMetadata } from './lamlameta/metadata';
+import { leylaMetadata } from './leyla/metadata';
 import { senterejMetadata } from './senterej/metadata';
 import { tapataMetadata } from './tapata/metadata';
 
@@ -101,5 +102,9 @@ export const gameRegistry: readonly GameDefinition[] = assertUniqueGameIds([
   defineGame({
     ...tapataMetadata,
     load: () => import('./tapata'),
+  }),
+  defineGame({
+    ...leylaMetadata,
+    load: () => import('./leyla'),
   }),
 ]);

@@ -7,6 +7,7 @@ const highlights: Record<string, string> = {
   gebeta: 'A handful of seeds. Twelve carved pits. Outthink your opponent in a game of counting and capture.',
   genna: 'Strike the rur across the highlands. Lead your team in Ethiopia’s festive stick-and-ball game.',
   lamlameta: 'Count each relay in this Konso game. One landing can capture every opposing pair of seeds.',
+  leyla: 'Sow clockwise to claim two holes at once. Play across rounds in this game from near Jigjiga.',
   tapata: 'Open from the right. Send your last stone across the board, then hunt for captures in this Konso game.',
   senterej: 'Mobilise freely in the opening, then take turns after the first capture in this reconstruction of Ethiopian chess.',
 };

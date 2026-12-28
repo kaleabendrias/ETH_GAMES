@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('the illustrated collection loads and filters by category, evidence and name', async ({ page }) => {
   await page.goto('/');
   const games = page.getByTestId('game-card');
-  await expect(games).toHaveCount(4);
+  await expect(games).toHaveCount(6);
   await expect.poll(() => games.locator('img').evaluateAll((images) =>
     images.every((image) => image instanceof HTMLImageElement && image.naturalWidth > 0),
   )).toBe(true);

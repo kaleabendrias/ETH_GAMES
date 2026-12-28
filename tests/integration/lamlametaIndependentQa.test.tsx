@@ -47,7 +47,7 @@ function captureFixture(): LamlametaState {
 
 describe('independent Lamlameta UI QA: registration, exact setup and evidence', () => {
   it('loads the registered module with Konso-specific metadata and all cited source links', async () => {
-    expect(gameRegistry.map(({ id }) => id)).toEqual(['gebeta', 'senterej', 'genna', 'lamlameta']);
+    expect(gameRegistry.map(({ id }) => id)).toEqual(['gebeta', 'senterej', 'genna', 'lamlameta', 'tapata', 'leyla']);
     const definition = getGameById(gameRegistry, 'lamlameta');
     expect(definition).toMatchObject({
       title: 'Lamlameta',

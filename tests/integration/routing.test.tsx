@@ -11,17 +11,19 @@ function renderRoute(initialEntry: string) {
 }
 
 describe('foundation routing', () => {
-  it('separates the playable modules from all 10 pending candidates', async () => {
+  it('separates the playable modules from all 8 pending candidates', async () => {
     renderRoute('/');
 
     expect(await screen.findByTestId('home-page')).toBeInTheDocument();
-    expect(screen.getByText('4 available')).toBeInTheDocument();
-    expect(screen.getAllByTestId('pending-game-card')).toHaveLength(10);
+    expect(screen.getByText('6 available')).toBeInTheDocument();
+    expect(screen.getAllByTestId('pending-game-card')).toHaveLength(8);
     expect(screen.getAllByRole('link', { name: /play game/i }).map((link) => link.getAttribute('href'))).toEqual([
       '/games/gebeta',
       '/games/genna',
       '/games/lamlameta',
+      '/games/leyla',
       '/games/senterej',
+      '/games/tapata',
     ]);
     expect(screen.queryByTestId('game-root')).not.toBeInTheDocument();
     expect(document.title).toContain('Game catalog');
@@ -62,13 +64,13 @@ describe('foundation routing', () => {
   });
 
   it('represents a researched candidate as pending rather than fake gameplay', async () => {
-    renderRoute('/games/tapata');
+    renderRoute('/games/dabuda');
 
     expect(await screen.findByTestId('pending-game-page')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'No playable module has been released yet.' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Read rules & acceptance criteria' })).toHaveAttribute(
       'href',
-      '/research/tapata#full-dossier',
+      '/research/dabuda#full-dossier',
     );
     expect(screen.queryByTestId('game-root')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /restart game/i })).not.toBeInTheDocument();

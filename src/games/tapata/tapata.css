@@ -203,3 +203,15 @@
   [data-screen] .ta-pit { min-height: 44px; gap: .1rem }
   [data-screen] .ta-well { max-width: 14dvh; aspect-ratio: 1 }
 }
+.ta-recap { font-size: .8rem; color: var(--muted); padding-inline: .35rem }
+.ta-recap b { color: #ffcf88 }
+.ta-info { min-height: 2.75rem }
+@media (max-width:680px) {
+  .ta-info { min-height: 3.75rem }
+  .ta-score small { white-space: nowrap }
+  .ta-seat { min-width: 0 }
+}
+@media (min-width:600px) and (max-height:540px) {
+  [data-screen] .ta-pit[aria-pressed=true] .ta-well { outline-offset: 1px }
+  [data-screen] .ta-info { font-size: .72rem; min-height: 1.3rem }
+}

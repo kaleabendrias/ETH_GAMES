@@ -9,6 +9,7 @@ const genres: Record<string, string> = {
   lamlameta: 'Konso mancala',
   senterej: 'Ethiopian chess',
   tapata: 'Konso relay',
+  leyla: 'Hole capture',
 };
 
 export function GameCard({ game, saved, onSave }: { game: GameMeta; saved: boolean; onSave: () => void }) {

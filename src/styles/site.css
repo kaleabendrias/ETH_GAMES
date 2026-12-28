@@ -75,7 +75,7 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: -.015em }
 .site-footer .site-footer__copyright { color: #aebac3; font-size: .8rem; border-top: 1px solid var(--hairline); padding-top: 1.2rem }
 .button { border-radius: .45rem }
 .site-main:has(.home-page, .about-page, .research-page) { padding-top: 0 }
-.site:has(.home-page) { background: var(--night) }
+body:has(.home-page), .site:has(.home-page) { background: var(--night) }
 .site-main:has(.home-page) { width: 100% }
 .home-page > :not(.panorama), .container { width: min(100% - 3rem, var(--content)); margin-inline: auto }
 .home-page { color: #d2d8de }
@@ -188,6 +188,7 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: -.015em }
   .game-card__type { font-size: .58rem; letter-spacing: .06em }
   .game-card__type span { display: none }
   .game-card__action { bottom: auto; top: -2.6rem }
+  .game-card img { object-position: 48% center }
 }
 .game-card:is(:hover,:focus-within) { border-color: var(--brass) }
 .game-card:is(:hover,:focus-within) .game-card__action { background: var(--brass); color: var(--night) }
@@ -210,7 +211,7 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: -.015em }
 @media (prefers-reduced-motion: no-preference) {
   .game-card, .game-card img, .game-card__action { transition: transform .45s ease, background .25s, color .25s, border-color .25s }
   .game-card:hover { transform: translateY(-4px) }
-  .game-card:hover img { transform: scale(1.045) }
+  .game-card:is(:hover,:focus-within) img { transform: scale(1.045) }
 }
 @media (max-width: 760px) {
   .home-page > :not(.panorama), .container { width: calc(100% - 2rem) }
@@ -464,7 +465,7 @@ h1,h2,h3,h4 { font-family: var(--display); letter-spacing: -.015em }
   .feature-links { margin: 1rem 0 .55rem; gap: .5rem }
   .feature-links a { font-size: .84rem; padding-inline: .85rem; min-height: 46px; gap: .4rem }
   .dust { bottom: 55% }
-  .feature-tracks button { width: 34px }
+  .feature-tracks button { width: clamp(29px,8.5vw,44px) }
   .feature-arrows span { font-size: .7rem; margin-right: .12rem }
   .feature-arrows b { font-size: .8rem }
   .feature-arrows { gap: .35rem }

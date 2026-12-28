@@ -31,22 +31,24 @@ function Seat({ state, player }: { state: TapataState; player: Player }) {
 
 function describe(flights: readonly Flight[], choice: number | undefined) {
   const drops = flights.filter((f) => f.kind !== 'capture');
-  const via = drops.find((f) => f.via !== null)?.via;
+  const redirect = drops.find((f) => f.via !== null);
   const target = choice ?? drops.at(-1)?.to;
   const taken = flights.find((f) => f.kind === 'capture');
   if (target === undefined) return '';
   if (choice !== undefined) return `Relay choice at pit ${choice + 1}`;
-  if (via !== undefined && via !== null) return `Redirect from pit ${via + 1} to pit ${target + 1}`;
+  if (redirect && redirect.via !== null && !taken) return `Redirect from pit ${redirect.via + 1} to pit ${redirect.to + 1}`;
   return `${drops.length} ${drops.length === 1 ? 'drop' : 'drops'} → pit ${target + 1}${taken ? ' · Capture ' + taken.amount : ''}`;
 }
 
 export default function TapataGame({ onAnnounce }: GameComponentProps) {
   const [state, setState] = useState(() => createGame());
+  const [before, setBefore] = useState(state);
   const [selected, setSelected] = useState<number | null>(null);
   const [previous, setPrevious] = useState<readonly Flight[]>([]);
   const [history, setHistory] = useState<string[]>([]);
   const { begin, current, layer } = useFlight();
   const moveButton = useRef<HTMLButtonElement>(null);
+  const score = current ? before : state;
   const legal = legalPits(state);
   const active = !current && legal.length > 0;
   const chosen = selected !== null && legal.includes(selected) ? selected : legal[0];
@@ -62,6 +64,7 @@ export default function TapataGame({ onAnnounce }: GameComponentProps) {
     const { state: next, flights } = result;
     setHistory((items) => [`Player ${player + 1} · Pit ${id + 1} · ${describe(flights, next.choice?.landing)}`, ...items]);
     setSelected(null);
+    setBefore(state);
     setState(next);
     setPrevious(flights);
     begin(flights);
@@ -101,18 +104,19 @@ export default function TapataGame({ onAnnounce }: GameComponentProps) {
   }
   const phase = state.choice ? 'Relay choice' : opening ? 'Opening' : 'Sow';
   const previewLabel = preview?.ok ? describe(preview.flights, preview.state.choice?.landing) : preview?.error;
+  const last = previous.find((f) => f.via !== null);
   const inMotion = current?.kind === 'capture' ? `Taking ${current.amount} from pit ${current.from + 1}`
     : current && (current.via !== null ? `Redirect · ${current.via + 1} → ${current.to + 1}` : `Sowing into pit ${current.to + 1}`);
   return (
     <div className="tapata-game" data-testid="tapata-game" data-phase={state.phase} data-busy={!!current}>
       <div className="ta-score" data-testid="scoreboard" aria-label="Match score">
-        <Seat state={state} player={0} />
-        <div className="ta-round"><small>Game {number(state.game)}</small><strong>Turn {number(state.turn)}</strong></div>
-        <Seat state={state} player={1} />
+        <Seat state={score} player={0} />
+        <div className="ta-round"><small>Game {number(state.game)}</small><strong>Turn {number(score.turn)}</strong></div>
+        <Seat state={score} player={1} />
       </div>
       <div className="ta-info" role="status" data-testid="status-bar">
         <strong>{current ? 'In play' : active ? `Player ${player + 1} · ${phase}` : 'Game over'}</strong>
-        <span>{inMotion ?? (active && state.turn === 1 && !state.choice ? 'Pick a glowing pit on your right.' : state.message)}</span>
+        <span>{inMotion ?? (active && opening ? player === 0 ? 'Pick a glowing pit on your right.' : 'Choose from the glowing pits at top left.'  : state.message)}</span>
       </div>
       <div className="ta-board" data-testid="tapata-board" role="group" aria-label="Tapata, two rows of twelve pits">
         <div className="ta-rim"><span>Player 2</span><b>←</b><span>Far row</span></div>
@@ -122,7 +126,7 @@ export default function TapataGame({ onAnnounce }: GameComponentProps) {
         <div className="ta-rim"><span>Player 1</span><b>→</b><span>Near row</span></div>
         {layer}
       </div>
-      {state.winner === null && state.phase !== 'blocked' || current ? (
+      {(state.winner === null && state.phase !== 'blocked') || current ? (
         <div className="ta-controls" onKeyDown={(e) => {
           if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
             e.preventDefault(); cycle(e.key === 'ArrowRight' ? 1 : -1);
@@ -146,6 +150,10 @@ export default function TapataGame({ onAnnounce }: GameComponentProps) {
           {state.winner === null ? state.message : `${state.streak[state.winner]} of 5 consecutive wins. The opposing row is empty.`}
         </ResultPanel>
       )}
+      {previous.length > 0 && !current && <p className="ta-recap" data-testid="last-move">
+        {last && last.via !== null && <b>Redirect · {last.via + 1} → {last.to + 1} </b>}
+        {opening ? state.message : describe(previous, undefined)}
+      </p>}
       <div className="ta-foot">
         <label>
           <input type="checkbox" checked={state.restricted} data-testid="disputed-restriction"
@@ -164,7 +172,7 @@ export default function TapataGame({ onAnnounce }: GameComponentProps) {
           <li>On later turns, relay from an occupied landing by lifting the entire pile and continuing. An empty opposing pit ends your turn. An empty home pit also captures all stones opposite.</li>
           <li>Empty the other row to win. Taken stones track the board, not points. Five wins in a row win the match.</li>
         </ol>
-        <p><strong>Choose before opening.</strong> {tapataMetadata.rulesProfiles[1].description}</p>
+        <p><strong>Choose before the first game. Disputed restriction on.</strong> {tapataMetadata.rulesProfiles[1].description}</p>
         <p><strong>With the disputed restriction off.</strong> {tapataMetadata.rulesProfiles[0].description}</p>
         <p>Player 1 starts each board here. Stone colours mark rows. Large piles show up to eight stones and the exact count. A repeating automatic relay is rejected. If no permitted lift remains with both rows occupied, start a fresh board without changing the streak. These are digital conventions.</p>
       </details>

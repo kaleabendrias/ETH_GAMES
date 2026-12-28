@@ -98,33 +98,35 @@ function PlayerMark({
       data-y={player.position.y.toFixed(4)}
       aria-hidden="true"
     >
-      <path className="genna-player__shadow" d="M-7 7L4 5 12 8 27 17 24 20Q36 26 31 30T20 27L14 31Z" />
-      {controlled && <>
-        <circle stroke="#221e17" strokeWidth="5" fill="none" r="21" />
-        <circle className="genna-player__focus-ring" r="21" />
-      </>}
-      {swinging && <g transform={`scale(${direction} 1)`}>
-        <path className="genna-contact" d="M17 -22 Q36 -7 23 12 Q29 -6 17 -22" fill="#fff6bd" />
-      </g>}
-      <ellipse className="genna-player__shadow" cx="2" cy="8" rx="12" ry="5" />
-      <g stroke="#281d22" strokeWidth="4" strokeLinecap="round">
-        <path d={`M-5 5l-2 ${7 + stride}M5 5l2 ${7 - stride}`} />
-        <path d="M-10-4l-4 6M10-4l4 6" stroke="#743f27" />
-      </g>
-      <path className="genna-player__body" d="M-8-9Q0-13 8-9L15-4 11 2 9 1 9 9Q0 13-9 9L-9 1-11 2-15-4Z" />
-      <path d="M-12-5L-8-1M12-5L8-1M-8 7Q0 9 8 7" stroke="#fffada9a" strokeWidth="1.45" fill="none" />
-      <path d="M-8 10Q0 12 8 10" stroke="#100e2077" strokeWidth="2.5" fill="none" />
-      <circle cy="-10" r="6.4" fill="#874627" stroke="#422015" />
-      <circle cy="-12" r="5.6" fill="#24191d" />
-      <path d="M-4-14Q-1-18 3-15" stroke="#ffffff44" fill="none" />
-      <g transform={`scale(${direction} 1)`}>
-        <g className="genna-player__stick">
-          <path d="M7 -5Q19 -17 22 0Q23 10 14 8" />
-          <path d="M8 -6Q19 -18 22 0Q23 9 14 7" stroke="#e4aa62" strokeWidth="1.5" />
+      <g className="genna-player__figure">
+        <path className="genna-player__shadow" d="M-7 7L4 5 12 8 27 17 24 20Q36 26 31 30T20 27L14 31Z" />
+        {controlled && <>
+          <circle stroke="#221e17" strokeWidth="5" fill="none" r="21" />
+          <circle className="genna-player__focus-ring" r="21" />
+        </>}
+        {swinging && <g transform={`scale(${direction} 1)`}>
+          <path className="genna-contact" d="M17 -22 Q36 -7 23 12 Q29 -6 17 -22" fill="#fff6bd" />
+        </g>}
+        <ellipse className="genna-player__shadow" cx="2" cy="8" rx="12" ry="5" />
+        <g stroke="#281d22" strokeWidth="4" strokeLinecap="round">
+          <path d={`M-5 5l-2 ${7 + stride}M5 5l2 ${7 - stride}`} />
+          <path d="M-10-4l-4 6M10-4l4 6" stroke="#743f27" />
         </g>
+        <path className="genna-player__body" d="M-8-9Q0-13 8-9L15-4 11 2 9 1 9 9Q0 13-9 9L-9 1-11 2-15-4Z" />
+        <path d="M-12-5L-8-1M12-5L8-1M-8 7Q0 9 8 7" stroke="#fffada9a" strokeWidth="1.45" fill="none" />
+        <path d="M-8 10Q0 12 8 10" stroke="#100e2077" strokeWidth="2.5" fill="none" />
+        <circle cy="-10" r="6.4" fill="#874627" stroke="#422015" />
+        <circle cy="-12" r="5.6" fill="#24191d" />
+        <path d="M-4-14Q-1-18 3-15" stroke="#ffffff44" fill="none" />
+        <g transform={`scale(${direction} 1)`}>
+          <g className="genna-player__stick">
+            <path d="M7 -5Q19 -17 22 0Q23 10 14 8" />
+            <path d="M8 -6Q19 -18 22 0Q23 9 14 7" stroke="#e4aa62" strokeWidth="1.5" />
+          </g>
+        </g>
+        <text className="genna-player__number" textAnchor="middle" dominantBaseline="central">{player.index + 1}</text>
+        {controlled ? <path className="genna-player__marker" d="M -7 -30 L 0 -20 L 7 -30 Z" /> : null}
       </g>
-      <text className="genna-player__number" textAnchor="middle" dominantBaseline="central">{player.index + 1}</text>
-      {controlled ? <path className="genna-player__marker" d="M -7 -30 L 0 -20 L 7 -30 Z" /> : null}
     </g>
   );
 }
@@ -169,7 +171,10 @@ export function GennaField({
         <desc id="genna-field-description">{description}</desc>
         <FieldSurface profile={state.config.profile} centreY={centreY} goalHalf={goalHalf} />
 
-        {state.players.map((player) => <PlayerMark key={player.id} player={player} state={state} reducedMotion={reducedMotion} />)}
+        {/* Draw the controlled player above close challenges and keep the ball on top. */}
+        {state.players.map((player) => player === controlled ? null :
+          <PlayerMark key={player.id} player={player} state={state} reducedMotion={reducedMotion} />)}
+        {controlled && <PlayerMark player={controlled} state={state} reducedMotion={reducedMotion} />}
 
         <g
           className={`genna-ball${state.phase === 'captains' ? ' genna-ball--ceremony' : ''}`}

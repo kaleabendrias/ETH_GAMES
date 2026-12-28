@@ -1152,8 +1152,14 @@
   .genna-game .genna-score-team { padding-block: 1rem }
 }
 
-.genna-field-frame { border: 1px solid #67907a99; box-shadow: 0 12px 25px #03091155 }
+.genna-field-frame { container-type: inline-size; border: 1px solid #67907a99; box-shadow: 0 12px 25px #03091155 }
 .genna-player__focus-ring { stroke-width: 3.25 }
+@container (max-width: 30rem) {
+  .genna-player__figure { transform: scale(1.17) }
+  .genna-ball__body { r: 10.5px; stroke-width: 2.7px }
+  .genna-field-overlay text { font-size: 22px }
+  .genna-field-overlay .genna-field-overlay__small { font-size: 13px }
+}
 .genna-player--controlled .genna-player__marker { stroke: #112420; stroke-width: 1.2; fill: #ffed74 }
 .genna-score-strip { border-color: #45505e; box-shadow: none }
 .genna-game .genna-controls { background: #162333; border: 1px solid #ffffff1c; box-shadow: none }

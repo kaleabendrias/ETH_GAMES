@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-for (const game of ['gebeta', 'genna', 'lamlameta', 'senterej']) {
+for (const game of ['gebeta', 'genna', 'lamlameta', 'leyla', 'senterej', 'tapata']) {
   test(`${game} can play in fullscreen and keep the match on exit`, async ({ page }) => {
     await page.goto('/games/' + game);
     if (game === 'gebeta' || game === 'genna') await page.getByTestId('start-game').click();
@@ -13,6 +13,9 @@ for (const game of ['gebeta', 'genna', 'lamlameta', 'senterej']) {
     } else if (game === 'senterej') {
       await page.getByTestId('square-e2').click();
       await page.getByTestId('square-e3').click();
+    } else if (game === 'leyla' || game === 'tapata') {
+      await page.getByTestId(game === 'leyla' ? 'pit-3' : 'pit-7').click();
+      await expect(page.getByTestId('status-bar')).toContainText('Player 2');
     } else {
       await page.getByTestId('pit-0').click();
       await expect(page.getByTestId('status-bar')).toContainText('Player 2 to move');
@@ -24,6 +27,9 @@ for (const game of ['gebeta', 'genna', 'lamlameta', 'senterej']) {
       await expect(page.getByTestId('pause-button')).toHaveText('Resume match');
     } else if (game === 'senterej') {
       await expect(page.getByTestId('square-e3')).toHaveAccessibleName(/Light medeq/);
+    } else if (game === 'leyla' || game === 'tapata') {
+      await expect(page.getByTestId(game === 'leyla' ? 'pit-1' : 'pit-12')).toHaveAttribute('data-count', '1');
+      await expect(page.getByTestId('status-bar')).toContainText('Player 2');
     } else {
       await expect(page.getByTestId('status-bar')).toContainText('Player 2 to move');
     }
@@ -56,18 +62,18 @@ test('saved games persist locally and each featured scene launches its game', as
   await page.getByRole('button', { name: 'Saved (1)' }).click();
   await expect(page.getByTestId('game-card')).toHaveCount(1);
   await expect(page.getByTestId('game-card')).toContainText('Lamlameta');
-  for (const id of ['gebeta', 'genna', 'lamlameta', 'senterej']) {
+  for (const id of ['gebeta', 'genna', 'lamlameta', 'leyla', 'senterej', 'tapata']) {
     await expect(page.locator('.play-now')).toHaveAttribute('href', '/games/' + id);
     await page.getByRole('button', { name: 'Next game' }).click();
   }
   await page.getByRole('button', { name: 'Previous game' }).click();
-  await page.getByRole('link', { name: 'Play Senterej now' }).click();
-  await expect(page.getByTestId('senterej-board')).toBeVisible();
+  await page.getByRole('link', { name: 'Play Tapata now' }).click();
+  await expect(page.getByTestId('tapata-board')).toBeVisible();
 });
 
 test('a landscape phone fits the game surfaces and Genna controls in fullscreen', async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 });
-  for (const id of ['lamlameta', 'senterej', 'gebeta', 'genna']) {
+  for (const id of ['lamlameta', 'senterej', 'gebeta', 'genna', 'leyla', 'tapata']) {
     await page.goto('/games/' + id);
     if (id === 'genna' || id === 'gebeta') await page.getByTestId('start-game').click();
     await page.getByTestId('fullscreen').click();

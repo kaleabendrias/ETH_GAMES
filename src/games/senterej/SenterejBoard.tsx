@@ -31,7 +31,7 @@ export interface SenterejBoardHandle {
   readonly focusSquare: (square: number) => void;
 }
 
-function PieceMark({ piece }: { readonly piece: Piece }) {
+function PieceMark({ piece }: { readonly piece: Pick<Piece, 'player' | 'kind'> }) {
   return (
     <span className="senterej-piece" data-piece={piece.kind} data-player={piece.player} aria-hidden="true">
       <PieceEmblem kind={piece.kind} />
